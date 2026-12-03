@@ -1,0 +1,152 @@
+---
+import Base from "../layouts/Base.astro";
+
+type Row = {
+  name: string;
+  examples: { label: string; href: string }[];
+  does: string;
+  good: string;
+  differs: string;
+};
+
+const rows: Row[] = [
+  {
+    name: "Citations from model providers",
+    examples: [
+      {
+        label: "Anthropic Citations",
+        href: "https://platform.claude.com/docs/en/build-with-claude/citations",
+      },
+      {
+        label: "Gemini grounding",
+        href: "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/reference/rest/v1/GroundingMetadata",
+      },
+    ],
+    does: "The model answers from your documents and attaches the passages it says it used.",
+    good: "Built in, no extra call, and cited text points at real places in your documents.",
+    differs:
+      "Works only with that provider's models. Whether the passage supports the sentence is the model's own judgement, and sentences without a citation get no label at all.",
+  },
+  {
+    name: "Cloud grounding checks",
+    examples: [
+      {
+        label: "Vertex AI check grounding",
+        href: "https://docs.cloud.google.com/generative-ai-app-builder/docs/check-grounding",
+      },
+      {
+        label: "Azure groundedness detection",
+        href: "https://learn.microsoft.com/azure/ai-services/content-safety/concepts/groundedness",
+      },
+      {
+        label: "Bedrock contextual grounding",
+        href: "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
+      },
+    ],
+    does: "A managed API scores how well an answer, or each claim in it, is supported by the facts you pass in.",
+    good: "Fast enough to run on every answer, with thresholds to block or flag weak answers.",
+    differs:
+      "Tied to one cloud account, and built to score or block for the developer. They give a support score or grounded/ungrounded, not a three-way label with the quote shown to the reader.",
+  },
+  {
+    name: "Evaluation libraries",
+    examples: [
+      {
+        label: "Ragas faithfulness",
+        href: "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/",
+      },
+      { label: "DeepEval faithfulness", href: "https://deepeval.com/docs/metrics-faithfulness" },
+    ],
+    does: "Splits answers into claims and reports the share the context supports (Ragas) or doesn't contradict (DeepEval), usually offline over a test set.",
+    good: "Mature, with many other RAG metrics and integrations, and good for comparing prompts or models.",
+    differs:
+      "The output is a score for developers. Nothing reaches the person reading the answer, sentence by sentence.",
+  },
+  {
+    name: "Citation UI components",
+    examples: [
+      {
+        label: "AI Elements inline citation",
+        href: "https://elements.ai-sdk.dev/components/inline-citation",
+      },
+    ],
+    does: "Shows sources next to AI text, with a hover card for each citation.",
+    good: "Polished, easy to drop into a React chat UI.",
+    differs:
+      "Display only. Your app has to produce the citations, and nothing checks that a source supports the sentence it's attached to.",
+  },
+];
+---
+
+<Base
+  title="How it compares"
+  description="How Wherefrom differs from model citations, cloud grounding checks, evaluation libraries and citation components."
+>
+  <div class="prose">
+    <h1>How it compares</h1>
+    <p class="lead">
+      Model providers cite, eval tools score, Wherefrom shows the reader which sentence is sourced,
+      interpreted or the model's own reasoning, for any model, checked in code rather than
+      trusted.
+    </p>
+    <p>
+      The tools below are good at what they do, and several work well alongside Wherefrom. This
+      page is about what each one is for.
+    </p>
+  </div>
+
+  <div class="compare-table">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Kind of tool</th>
+          <th scope="col">What it does</th>
+          <th scope="col">What it does well</th>
+          <th scope="col">How Wherefrom differs</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((r) => (
+            <tr>
+              <th scope="row">
+                {r.name}
+                <span class="compare-examples">
+                  {r.examples.map((e) => (
+                    <a href={e.href}>{e.label}</a>
+                  ))}
+                </span>
+              </th>
+              <td>{r.does}</td>
+              <td>{r.good}</td>
+              <td>{r.differs}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="prose">
+    <h2>What Wherefrom does</h2>
+    <ul>
+      <li>Labels every sentence as sourced, interpreted, AI reasoning or none, with the quote behind it.</li>
+      <li>Checks the model's answer in code: a quote must exist in its passage and numbers must match, or the label is weakened.</li>
+      <li>Works with any model: OpenAI-compatible APIs, Anthropic, the Vercel AI SDK, or a local model.</li>
+      <li>Ships a reader-facing React component, and publishes its accuracy on a test set anyone can rerun.</li>
+    </ul>
+
+    <h2>Where Wherefrom is weaker</h2>
+    <ul>
+      <li>It costs one extra model call per answer; built-in citations cost none.</li>
+      <li>It finds passages by keywords, so heavy paraphrase or sources in another language can be missed. See <a href="/limits">Limits</a>.</li>
+      <li>Accuracy is measured for English and German only so far.</li>
+      <li>The library alone is easy to copy. What's harder to copy is published, reproducible accuracy and independence from any one model.</li>
+    </ul>
+
+    <p class="legal-meta">
+      Last checked: December 2026. Products change quickly; if something here is out of date,{" "}
+      <a href="https://github.com/wherefromtech/wherefrom/issues">open an issue</a>.
+    </p>
+  </div>
+</Base>

@@ -1,0 +1,73 @@
+{
+  "name": "@wherefromtech/react",
+  "version": "0.0.0",
+  "description": "React component that shows where every sentence of an AI answer comes from: sourced, interpreted or AI reasoning.",
+  "license": "MIT",
+  "author": "Aleksandar Boskovski",
+  "homepage": "https://wherefrom.tech",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wherefromtech/wherefrom.git",
+    "directory": "packages/react"
+  },
+  "bugs": "https://github.com/wherefromtech/wherefrom/issues",
+  "keywords": [
+    "react",
+    "ai",
+    "llm",
+    "rag",
+    "provenance",
+    "citations"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "dependencies": {
+    "@wherefromtech/core": "workspace:^"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.13",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "^31.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

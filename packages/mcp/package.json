@@ -1,0 +1,53 @@
+{
+  "name": "@wherefromtech/mcp",
+  "version": "0.0.0",
+  "description": "MCP server for Wherefrom: a label_answer tool that shows where every sentence of an AI answer comes from.",
+  "license": "MIT",
+  "author": "Aleksandar Boskovski",
+  "homepage": "https://wherefrom.tech",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wherefromtech/wherefrom.git",
+    "directory": "packages/mcp"
+  },
+  "bugs": "https://github.com/wherefromtech/wherefrom/issues",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai",
+    "llm",
+    "rag",
+    "provenance"
+  ],
+  "type": "module",
+  "bin": {
+    "wherefrom-mcp": "./dist/server.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/tool.d.ts",
+      "default": "./dist/tool.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@wherefromtech/core": "workspace:^",
+    "wherefrom": "workspace:^",
+    "zod": "^4.6.7"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

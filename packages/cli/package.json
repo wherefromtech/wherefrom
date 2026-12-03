@@ -1,0 +1,50 @@
+{
+  "name": "wherefrom",
+  "version": "0.0.0",
+  "description": "Command line for Wherefrom: label AI answers and measure label accuracy against a hand-checked test set.",
+  "license": "MIT",
+  "author": "Aleksandar Boskovski",
+  "homepage": "https://wherefrom.tech",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wherefromtech/wherefrom.git",
+    "directory": "packages/cli"
+  },
+  "bugs": "https://github.com/wherefromtech/wherefrom/issues",
+  "keywords": [
+    "ai",
+    "llm",
+    "rag",
+    "provenance",
+    "eval",
+    "cli"
+  ],
+  "type": "module",
+  "bin": {
+    "wherefrom": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@wherefromtech/core": "workspace:^"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

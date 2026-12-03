@@ -1,0 +1,44 @@
+# Wherefrom
+
+> Open-source TypeScript library and React component that labels every sentence of an AI answer as sourced, interpreted or AI reasoning, each linked to the source passage behind it. MIT licensed, model-agnostic, no telemetry.
+
+Wherefrom checks an answer only against the sources passed in. It is not a fact-checker and does not search the web. One model call per answer; the developer brings their own model (any OpenAI-compatible API, Anthropic, or the Vercel AI SDK).
+
+Labels:
+- sourced: a passage states it directly; numbers and dates must match
+- interpreted: follows from passages but isn't stated
+- reasoning: no passage supports it, or a passage contradicts it (conflict: true)
+- none: nothing to check
+
+## Docs
+
+- [Docs](https://wherefrom.tech/docs): install, labelAnswer, adapters, result format, React component, CLI, agents
+- [Accuracy](https://wherefrom.tech/eval): published per-label precision, recall and macro-F1, and how to reproduce them
+- [Evaluation limits](https://wherefrom.tech/limits): what the labels don't mean
+- [Expert review](https://wherefrom.tech/docs#review): confirm, reject or correct labels; reviews stored in the result, exported as test cases, or reused as verified sources
+- [How it compares](https://wherefrom.tech/compare): model citations, cloud grounding checks, eval libraries, citation components
+- [Examples](https://wherefrom.tech/gallery): labelled answers
+- [Schnellstart auf Deutsch](https://wherefrom.tech/de)
+
+## Packages
+
+- [@wherefromtech/core](https://www.npmjs.com/package/@wherefromtech/core): `labelAnswer({ answer, sources, model })` returns a ProvenanceResult (plain JSON); `addReview`, `reviewsToCase`, `verifiedSources` for expert review
+- [@wherefromtech/react](https://www.npmjs.com/package/@wherefromtech/react): `<ProvenanceText result sources locale reviewer onReview />` and `useProvenance(result)`
+- [wherefrom](https://www.npmjs.com/package/wherefrom): CLI, `npx wherefrom eval` and `npx wherefrom label`
+- [@wherefromtech/mcp](https://www.npmjs.com/package/@wherefromtech/mcp): MCP server with a `label_answer` tool
+
+## Minimal example
+
+```ts
+import { labelAnswer, openaiCompatible } from "@wherefromtech/core";
+const result = await labelAnswer({
+  answer,
+  sources: [{ id: "doc1", title: "Doc", text: "..." }],
+  model: openaiCompatible({ baseURL: "https://openrouter.ai/api/v1", apiKey, model: "openai/gpt-4.1-mini" }),
+});
+```
+
+## Optional
+
+- [Source code](https://github.com/wherefromtech/wherefrom)
+- [Agent skill](https://github.com/wherefromtech/wherefrom/blob/main/skills/wherefrom/SKILL.md)

@@ -1,0 +1,106 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  title="Privacy policy"
+  description="What data wherefrom.tech processes: server logs at the host and the pilot form, nothing else. No cookies, no analytics."
+  robots="noindex"
+>
+  <div class="prose legal">
+    <h1>Privacy policy</h1>
+    <p class="lead">
+      This site sets no cookies, runs no analytics and loads nothing from other servers. The only
+      personal data processed is what any web server needs to deliver a page, and what you choose
+      to send through the pilot form.
+    </p>
+    <p><a href="/datenschutz" lang="de">Diese Erklärung auf Deutsch</a></p>
+
+    <h2>Who is responsible</h2>
+    <address>
+      Aleksandar Boskovski<br />
+      c/o Pumacy Technologies AG<br />
+      Fahrenheitstr. 1, 28359 Bremen, Germany<br />
+      <a href="mailto:info@boskovski.com">info@boskovski.com</a>
+    </address>
+
+    <h2>Hosting and server logs</h2>
+    <p>
+      The site is hosted by Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, USA. When you
+      open a page, Netlify's servers receive the data your browser sends with every request: your
+      IP address, the date and time, the page you asked for, the referring page, and your browser
+      and operating system. Netlify needs this to deliver the page and to protect the service
+      against abuse, and keeps it only for a limited time.
+    </p>
+    <p>
+      The legal basis is my legitimate interest in running a secure, working website (Art. 6(1)(f)
+      GDPR). Netlify processes the data on my behalf under a data processing agreement. Netlify is
+      certified under the EU-US Data Privacy Framework, which the European Commission has
+      recognised as providing adequate protection (Art. 45 GDPR).
+    </p>
+
+    <h2>No cookies, analytics or third-party content</h2>
+    <p>
+      The site does not use cookies, browser storage, analytics, tracking pixels or embedded
+      content from other services. Fonts are served from this site, not from Google Fonts or a
+      similar service.
+    </p>
+
+    <h2>The playground</h2>
+    <p>
+      The <a href="/playground">playground</a> runs entirely in your browser. When you press
+      the button to label an answer, your browser sends the answer, the sources and your API key
+      directly to the provider you picked (OpenRouter, OpenAI or Anthropic), or to a server on
+      your own computer (Ollama, LM Studio). None of it passes through this site, and I never see
+      your key or your text. The key is kept only in the open page and is gone when you close or
+      reload it.
+    </p>
+    <p>
+      The provider you pick processes your request under its own privacy terms, as part of your
+      account with it. Don't paste personal data into the playground unless you are allowed to
+      share it with that provider.
+    </p>
+
+    <h2>The pilot form</h2>
+    <p>
+      If you fill in the <a href="/pilot">pilot form</a>, Netlify stores what you enter (name,
+      email address, what you do, your organisation and your message) on my behalf, under the
+      same data processing agreement as the hosting. I use it only to contact you about the pilot.
+      I delete it when the pilot is over, and at the latest 12 months after you sent it, or
+      earlier if you ask.
+    </p>
+    <p>
+      The legal basis is your consent, given with the checkbox (Art. 6(1)(a) GDPR). You can
+      withdraw it at any time by writing to the address above; that doesn't affect what happened
+      before.
+    </p>
+
+    <h2>Email</h2>
+    <p>
+      If you write to me, I use your message and address only to reply, and delete them once the
+      conversation is over, unless I am legally required to keep them. The legal basis is
+      Art. 6(1)(b) GDPR where your message concerns a contract, and Art. 6(1)(f) GDPR otherwise.
+    </p>
+
+    <h2>Links to other sites</h2>
+    <p>
+      Links to GitHub, npm and other sites only take effect when you click them. From then on,
+      that site's privacy policy applies.
+    </p>
+
+    <h2>Your rights</h2>
+    <p>
+      You have the right to access your data (Art. 15 GDPR), to have it corrected (Art. 16) or
+      deleted (Art. 17), to restrict its processing (Art. 18), to receive it in a portable format
+      (Art. 20) and to object to processing based on legitimate interest (Art. 21). Write to the
+      address above.
+    </p>
+    <p>
+      You can also complain to a data protection authority. The one responsible for me is Der
+      Landesbeauftragte für Datenschutz und Informationsfreiheit der Freien Hansestadt Bremen,
+      Georgstraße 122–124, 27570 Bremerhaven, Germany.
+    </p>
+
+    <p class="legal-meta">Last updated: December 2026</p>
+  </div>
+</Base>

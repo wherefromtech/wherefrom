@@ -1,0 +1,313 @@
+---
+import CodeBlock from "../components/CodeBlock.astro";
+import Base from "../layouts/Base.astro";
+
+const quickstart = `import { labelAnswer, openaiCompatible } from "@wherefromtech/core";
+
+const result = await labelAnswer({
+  answer: "The Bremen plant opened in 2019. It runs on solar power.",
+  sources: [
+    { id: "report", title: "Plant report", url: "https://example.com/report",
+      text: "The Bremen plant opened in 2019 with 120 staff." },
+  ],
+  model: openaiCompatible({
+    baseURL: "https://openrouter.ai/api/v1",
+    apiKey: process.env.OPENROUTER_API_KEY,
+    model: "openai/gpt-4.1-mini",
+  }),
+});
+
+result.claims[0].label; // "sourced"
+result.claims[1].label; // "reasoning"`;
+
+const render = `import { ProvenanceText } from "@wherefromtech/react";
+import "@wherefromtech/react/styles.css";
+
+export function Answer({ result, sources }) {
+  return <ProvenanceText result={result} sources={sources} locale="en" />;
+}`;
+
+const adapters = `import { openaiCompatible, anthropic, aiSdk } from "@wherefromtech/core";
+
+// OpenRouter, OpenAI, vLLM or any OpenAI-compatible server
+openaiCompatible({ baseURL: "https://openrouter.ai/api/v1", apiKey, model: "openai/gpt-4.1-mini" });
+
+// Local models: no key needed
+openaiCompatible({ baseURL: "http://localhost:11434/v1", model: "qwen3:8b", responseFormat: "json_object" }); // Ollama
+openaiCompatible({ baseURL: "http://localhost:1234/v1", model: "your-model" });                            // LM Studio
+
+// Anthropic
+anthropic({ apiKey, model: "your-model-id" });
+
+// Vercel AI SDK: pass generateObject and jsonSchema from the "ai" package
+import { generateObject, jsonSchema } from "ai";
+import { openai } from "@ai-sdk/openai";
+aiSdk({ model: openai("gpt-4.1-mini"), generateObject, jsonSchema });
+
+// Or your own: anything with a name and complete(messages, schema)
+const custom = { name: "my-model", complete: async (messages, schema) => ({ claims: [] }) };`;
+
+const types = `type Source = { id: string; title?: string; url?: string; text: string };
+type Label = "sourced" | "interpreted" | "reasoning" | "none";
+type Evidence = { sourceId: string; passageId: string; quote: string };
+
+type Claim = {
+  id: string;
+  start: number;        // character offset in the answer
+  end: number;          // exclusive
+  text: string;
+  label: Label;
+  evidence: Evidence[];
+  conflict?: boolean;   // a passage contradicts the sentence
+  rationale?: string;
+  confidence: number;   // 0..1
+};
+
+type ProvenanceResult = {
+  answer: string;
+  claims: Claim[];
+  summary: Record<Label, number>;
+  model: string;
+  version: string;      // library version that produced it
+};`;
+
+const options = `labelAnswer({
+  answer, sources, model,
+  options: {
+    topK: 5,                 // candidate passages per sentence
+    language: "auto",        // "en", "de" or "auto"
+    maxClaimsPerCall: 40,    // long answers are split into several calls
+    retries: 1,              // extra attempts when the reply can't be used
+    chunk: { maxSentences: 3, maxChars: 400 },
+  },
+});`;
+
+const saved = `import { parseProvenanceResult } from "@wherefromtech/core";
+
+// Label once, store the JSON next to the answer, render it any time without a model call.
+await db.answers.update(id, { provenance: JSON.stringify(result) });
+const saved = parseProvenanceResult(row.provenance); // throws if the JSON isn't a valid result`;
+
+const reviewUi = `<ProvenanceText
+  result={result}
+  sources={sources}
+  reviewer={{ id: user.id, name: user.name }}
+  onReview={(review, updated) => saveResult(answerId, updated)}
+/>`;
+
+const reviewData = `import { addReview, reviewsToCase, verifiedSources } from "@wherefromtech/core";
+
+// On the server: add a review to the stored result (one review per reviewer and sentence).
+const updated = addReview(stored, review);
+
+// Every confirmed or corrected sentence is a hand-checked test case for your own documents.
+const testCase = reviewsToCase(updated, sources, \`answer-\${answerId}\`);
+if (testCase) appendFileSync("reviews.jsonl", \`\${JSON.stringify(testCase)}\\n\`);
+// npx wherefrom eval --cases reviews.jsonl --model <model-id>
+
+// Confirmed sentences as sources: a later answer that repeats one is labelled sourced,
+// with "Confirmed by Ana, 3 Dec 2026" as its evidence.
+const verified = verifiedSources(allReviewedResults);
+const next = await labelAnswer({ answer, sources: [...verified, ...sources], model });`;
+
+const theming = `.wf-root {
+  --wf-sourced: #2e44d8;      /* solid dot, solid underline */
+  --wf-interpreted: #c98a00;  /* diamond, dashed underline */
+  --wf-reasoning: #e0452c;    /* open ring, dotted underline */
+  --wf-card-bg: #ffffff;
+  --wf-card-border: #dfe2e8;
+  --wf-radius: 14px;
+  --wf-font: inherit;
+}`;
+
+const headless = `import { useProvenance } from "@wherefromtech/react";
+
+const { runs, byLabel, share, summary } = useProvenance(result);
+// runs: the answer as labelled runs and plain text, in order — render them however you like`;
+
+const cli = `# Label one answer
+npx wherefrom label --model openai/gpt-4.1-mini --answer answer.txt --source report.txt
+
+# Measure accuracy on the published test set, or your own JSONL cases
+npx wherefrom eval --model openai/gpt-4.1-mini --cases eval/cases --out results.json
+
+# Local model
+npx wherefrom eval --provider ollama --model qwen3:8b`;
+
+const mcp = `{
+  "mcpServers": {
+    "wherefrom": {
+      "command": "npx",
+      "args": ["-y", "@wherefromtech/mcp"],
+      "env": { "OPENROUTER_API_KEY": "…", "WHEREFROM_MODEL": "openai/gpt-4.1-mini" }
+    }
+  }
+}`;
+---
+
+<Base
+  title="Docs"
+  description="Install Wherefrom, label an AI answer against its sources and render the result with the React component."
+>
+  <div class="docs">
+  <div class="prose">
+    <h1>Docs</h1>
+    <nav class="toc" aria-label="On this page">
+      <a href="#install">Install</a>
+      <a href="#label">Label an answer</a>
+      <a href="#render">Render it</a>
+      <a href="#models">Models</a>
+      <a href="#result">The result</a>
+      <a href="#options">Options</a>
+      <a href="#saved">Saved results</a>
+      <a href="#review">Expert review</a>
+      <a href="#theming">Theming</a>
+      <a href="#cli">CLI</a>
+      <a href="#agents">Agents</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <h2 id="install">Install</h2>
+    <CodeBlock code="npm install @wherefromtech/core @wherefromtech/react" lang="sh" />
+    <p>
+      <code>@wherefromtech/core</code> has no dependencies and runs in Node 20+, Deno, edge runtimes and the
+      browser. <code>@wherefromtech/react</code> needs React 18 or newer.
+    </p>
+
+    <h2 id="label">Label an answer</h2>
+    <p>
+      Pass the answer, the sources it was built from and a model. Run this on your server, where
+      your key is safe.
+    </p>
+    <CodeBlock code={quickstart} lang="ts" />
+    <p>
+      One answer costs one model call. Sentences with nothing to check (greetings, questions,
+      lead-ins) are labelled <code>none</code> without asking the model.
+    </p>
+
+    <h2 id="render">Render it</h2>
+    <CodeBlock code={render} lang="tsx" />
+    <p>
+      Each labelled sentence gets a mark and an underline style. Hover, tap, or tab to it and press
+      Enter to open a card with the label, the quote and the source; Escape closes it, also from inside the card. Pass{" "}
+      <code>locale="de"</code> for German.
+    </p>
+
+    <h2 id="models">Models</h2>
+    <p>Wherefrom never ships a model or a key. You bring your own:</p>
+    <CodeBlock code={adapters} lang="ts" />
+    <p>
+      Smaller models are cheaper and usually good enough for this task. The{" "}
+      <a href="/eval">accuracy page</a> shows how the tested models do.
+    </p>
+
+    <h2 id="result">The result</h2>
+    <CodeBlock code={types} lang="ts" />
+    <table>
+      <thead><tr><th>Label</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>sourced</td><td>A passage states it directly. Paraphrase is fine; numbers and dates must match.</td></tr>
+        <tr><td>interpreted</td><td>Follows from one or more passages but isn't stated: a combination, generalisation or conclusion.</td></tr>
+        <tr><td>reasoning</td><td>No passage supports it: model knowledge or invention. Contradicted sentences get this label plus <code>conflict: true</code>.</td></tr>
+        <tr><td>none</td><td>Nothing to check: greetings, transitions, questions.</td></tr>
+      </tbody>
+    </table>
+    <p>
+      Code checks the model's work before you see it: a quote that isn't in its passage is
+      removed, a sourced or interpreted sentence with no quote left becomes reasoning, and a
+      sourced sentence whose numbers don't all appear in its passages becomes interpreted.
+    </p>
+
+    <h2 id="options">Options</h2>
+    <CodeBlock code={options} lang="ts" />
+
+    <h2 id="saved">Saved results</h2>
+    <CodeBlock code={saved} lang="ts" />
+
+    <h3>Component props</h3>
+    <table>
+      <thead><tr><th>Prop</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>result</code></td><td>The result from <code>labelAnswer</code>, or saved JSON of one.</td></tr>
+        <tr><td><code>sources</code></td><td>Titles and links for the source ids, shown in the card.</td></tr>
+        <tr><td><code>locale</code></td><td><code>"en"</code> or <code>"de"</code>. Override any string with <code>strings</code>.</td></tr>
+        <tr><td><code>cardMode</code></td><td><code>"popover"</code> (default) opens the card under the sentence; <code>"panel"</code> shows it in a column beside the answer, good for chat layouts.</td></tr>
+        <tr><td><code>theme</code></td><td><code>"auto"</code> (default) follows a <code>data-theme</code> attribute on the page, else the system; or force <code>"light"</code> or <code>"dark"</code>.</td></tr>
+        <tr><td><code>showLegend</code></td><td>The bar with each label's share and the counts. Default true.</td></tr>
+        <tr><td><code>initialOpen</code></td><td>A claim id whose card starts open, for demos.</td></tr>
+        <tr><td><code>reviewer</code></td><td>Turns on expert review for this person: <code>{"{ id, name? }"}</code>. See <a href="#review">Expert review</a>.</td></tr>
+        <tr><td><code>onReview</code></td><td>Called with each review and the updated result, so you can save it.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="review">Expert review</h2>
+    <p>
+      An expert can confirm, reject or correct any label, with an optional note. The sentence then
+      shows a check or a cross, and its card says who reviewed it and when. A correction changes
+      the label shown and counted; the model's original label stays in the result, so
+      "AI reasoning, confirmed by an expert" and "sourced" stay different statements.
+    </p>
+    <CodeBlock code={reviewUi} lang="tsx" />
+    <p>
+      Reviews are stored in the result itself, in <code>reviews</code>, so they travel with the
+      JSON you already save. Wherefrom has no server: who may review, and where results live, is
+      up to your app. Two helpers turn reviews into something more:
+    </p>
+    <CodeBlock code={reviewData} lang="ts" />
+    <p>
+      This is a first version. The <a href="/roadmap#review">roadmap</a> says where it goes next.
+    </p>
+
+    <h2 id="theming">Theming</h2>
+    <p>Override the CSS variables on <code>.wf-root</code> or any parent:</p>
+    <CodeBlock code={theming} lang="css" />
+    <p>Building your own UI? Use the headless hook:</p>
+    <CodeBlock code={headless} lang="tsx" />
+
+    <h2 id="cli">CLI</h2>
+    <CodeBlock code={cli} lang="sh" />
+    <p>
+      The CLI reads <code>OPENROUTER_API_KEY</code>, <code>OPENAI_API_KEY</code> or{" "}
+      <code>ANTHROPIC_API_KEY</code> from the environment or a <code>.env</code> file.
+    </p>
+
+    <h2 id="agents">Agents</h2>
+    <p>
+      <strong>Agent skill.</strong> Coding agents that support Agent Skills can add provenance
+      labels to your app: <code>npx skills add wherefromtech/wherefrom</code>.
+    </p>
+    <p><strong>MCP server.</strong> Gives any MCP client a <code>label_answer</code> tool:</p>
+    <CodeBlock code={mcp} lang="json" />
+    <p>
+      Machine-readable docs live at <a href="/llms.txt">/llms.txt</a>.
+    </p>
+
+    <h2 id="privacy">Privacy</h2>
+    <ul>
+      <li>The library sends the answer and the candidate passages to the model you configure, and nowhere else.</li>
+      <li>No telemetry, no accounts, no hosted service.</li>
+      <li>The <a href="/playground">playground</a> calls your provider straight from your browser; your key never reaches wherefrom.tech.</li>
+    </ul>
+
+    <h2 id="faq">FAQ</h2>
+    <h3>Is this a fact-checker?</h3>
+    <p>
+      No. It tells you whether your sources support a sentence, not whether the sentence is true.
+      A sentence labelled AI reasoning may well be correct; it just isn't backed by what you
+      passed in. See <a href="/limits">evaluation limits</a>.
+    </p>
+    <h3>Does it search the web?</h3>
+    <p>No. Only the sources you pass in are checked.</p>
+    <h3>How much does it cost to run?</h3>
+    <p>
+      One model call per answer, with only the best-matching passages in the prompt. With a small
+      hosted model that's usually a fraction of a cent; with a local model it's free.
+    </p>
+    <h3>Can I use it with streaming answers?</h3>
+    <p>Label the answer once it's complete. Streaming labels are on the <a href="/roadmap">roadmap</a>.</p>
+    <h3>Which languages work?</h3>
+    <p>English and German are built in and tested. Other languages often work, but aren't measured yet.</p>
+  </div>
+  </div>
+</Base>

@@ -1,0 +1,39 @@
+{
+  "name": "wherefrom-monorepo",
+  "private": true,
+  "description": "Wherefrom: see where every sentence of an AI answer comes from.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter \"./packages/*\" build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "pnpm -r --filter \"./packages/*\" typecheck",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "verify": "pnpm lint && pnpm build && pnpm check:packages && pnpm typecheck && pnpm test && pnpm build:site",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "pnpm build && node scripts/publish.mjs",
+    "build:site": "pnpm --filter @wherefromtech/site build",
+    "review": "node eval/review.mjs",
+    "eval:build": "node eval/build.mjs",
+    "eval:run": "node eval/run.mjs",
+    "check:packages": "pnpm -r --filter \"./packages/*\" exec publint --strict && attw --pack packages/core && attw --pack packages/react --exclude-entrypoints styles.css && attw --pack packages/cli --profile esm-only && attw --pack packages/mcp --profile esm-only"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@biomejs/biome": "2.6.9",
+    "@changesets/changelog-github": "^2.0.0",
+    "@changesets/cli": "^3.1.0",
+    "@types/node": "^22.0.0",
+    "publint": "^0.3.25",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

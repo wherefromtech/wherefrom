@@ -1,0 +1,92 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  title="Roadmap"
+  description="Where Wherefrom goes next: the open-source library, and paid products for expert work built on it."
+>
+  <div class="prose">
+    <h1>Roadmap</h1>
+    <p class="lead">
+      Wherefrom stays free and open source under the MIT licence. The goal: showing where each
+      sentence comes from becomes the default in AI apps.
+    </p>
+
+    <h2>Now: v0.1</h2>
+    <ul>
+      <li>Core library with OpenAI-compatible, Anthropic and Vercel AI SDK adapters</li>
+      <li>React component and headless hook, English and German</li>
+      <li>CLI and a published, reproducible eval</li>
+      <li>Agent skill and MCP server</li>
+      <li>Expert review, first version: confirm, reject or correct any label</li>
+    </ul>
+
+    <h2>Next: v0.2</h2>
+    <ul>
+      <li>Streaming: label sentences as they arrive</li>
+      <li>Optional embedding retrieval for heavy paraphrase and cross-language sources</li>
+      <li>A larger, community-extended test set and more languages</li>
+      <li>Python package, if enough people ask for it</li>
+    </ul>
+
+    <h2>Then: v1.0</h2>
+    <ul>
+      <li>Stable result format and API</li>
+      <li>Components for Vue and Svelte</li>
+      <li>A browser extension for answers in tools you don't control</li>
+    </ul>
+
+    <h2 id="review">Expert review</h2>
+    <p>
+      People who know the subject can confirm, reject or correct each label. The aim is that
+      every review makes Wherefrom more useful on your own documents: as a measure of how well it
+      labels them, and as a growing set of statements an expert has vouched for.
+    </p>
+    <h3>In v0.1</h3>
+    <ul>
+      <li>Confirm, reject or correct a label, with an optional note, right in the card</li>
+      <li>Reviews travel inside the result JSON; your app decides who reviews and where it's stored</li>
+      <li>Reviewed answers become test cases, so <code>wherefrom eval</code> can score your own data</li>
+      <li>Confirmed sentences can be passed back in as sources, so a repeated statement is labelled sourced, with the expert as its evidence</li>
+    </ul>
+    <h3>Next</h3>
+    <ul>
+      <li>Verified sources searched first, and shown in the card as an expert's confirmation rather than a document</li>
+      <li>Several reviewers per sentence: agreement, disagreement and who changed what</li>
+      <li>Staleness: a verified statement remembers the source version it rests on, is flagged for a recheck when that source changes, and a newer document that contradicts it raises a conflict</li>
+      <li>Reviews straight into the CLI: score any model on your reviewed answers without exporting first</li>
+    </ul>
+    <h3>Later</h3>
+    <ul>
+      <li>Scope: a confirmation that holds for one client, project or jurisdiction, not everywhere</li>
+      <li>Roles for teams that want a second pair of eyes before a statement counts as verified</li>
+      <li>In the expert tools built on Wherefrom, a firm's library of verified statements that grows with every report</li>
+    </ul>
+
+    <h2>Built on Wherefrom: tools for expert work</h2>
+    <p>
+      The library will always do the labelling for free. The plan for a business sits on top of it:
+      paid products for work where an AI answer has to cite the law, a standard or a source
+      document, and where a wrong citation is expensive.
+    </p>
+    <p>
+      The first idea is a tool for writing expert reports, starting with building surveyors. It's
+      a concept for now. In 2027 we want to test it with a small group of experts before building
+      more. <a href="/pilot">Register interest in the pilot</a>.
+    </p>
+    <p>
+      If teams using the library ask for a history of labels across their app, or alerts when a
+      model change makes answers less grounded, a hosted service for that could follow.{" "}
+      <a href="https://github.com/wherefromtech/wherefrom/discussions">Tell us what you'd need</a>.
+    </p>
+
+    <h2>Where it came from</h2>
+    <p>
+      Wherefrom grew out of a provenance system Aleks Boskovski first built as a personal project.
+      Earlier versions of it run in production in two products: Alchemyst, for food-regulation
+      research, and Benetiq, for German tax and benefit rules. Wherefrom is its standalone,
+      model-agnostic, open-source version.
+    </p>
+  </div>
+</Base>

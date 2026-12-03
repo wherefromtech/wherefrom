@@ -1,0 +1,44 @@
+name: Eval
+
+# Runs the eval on a small subset whenever the labelling logic or prompts change,
+# so a change can't silently make labels worse. Needs the repository secret
+# OPENROUTER_API_KEY and the repository variable EVAL_MODEL (an OpenRouter model id).
+
+on:
+  pull_request:
+    paths:
+      - "packages/core/src/**"
+      - "eval/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  eval:
+    name: Eval subset (20 claims)
+    runs-on: ubuntu-latest
+    if: ${{ vars.EVAL_MODEL != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: node eval/build.mjs
+      - name: Run eval
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: >
+          node packages/cli/dist/cli.js eval
+          --provider openrouter
+          --model "${{ vars.EVAL_MODEL }}"
+          --subset 20
+          --markdown eval-summary.md
+          --min-macro-f1 0.6
+      - name: Add the results to the job summary
+        if: always()
+        run: test -f eval-summary.md && cat eval-summary.md >> "$GITHUB_STEP_SUMMARY" || true

@@ -1,0 +1,29 @@
+---
+import PilotForm from "../../components/PilotForm.astro";
+import Base from "../../layouts/Base.astro";
+---
+
+<Base
+  title="Pilot: Gutachten mit Quellenangabe"
+  description="Ein Konzept für KI-gestützte Gutachten, in denen jeder Satz seine Quelle zeigt. Interesse am Pilot 2027 melden."
+  lang="de"
+>
+  <div class="prose">
+    <h1>Pilot: Gutachten mit Quellenangabe</h1>
+    <p class="lead">
+      Wir entwickeln auf Basis von Wherefrom die Idee für ein Werkzeug zum Schreiben von
+      Gutachten, zuerst für Bausachverständige. Jeder Satz eines Entwurfs würde zeigen, ob er aus
+      einer Norm, dem Gesetz, Ihren eigenen Feststellungen oder vom Modell stammt.
+    </p>
+    <p>
+      Es ist ein Konzept, kein fertiges Produkt. 2027 möchten wir es mit einer kleinen Gruppe von
+      Sachverständigen aus der Praxis testen. Teilnehmen heißt: ein Gespräch von 30 Minuten
+      darüber, wie Sie heute Gutachten schreiben, und später einen Prototyp an einem Ihrer
+      früheren Gutachten ausprobieren, ohne Daten Ihrer Auftraggeber. Sie kaufen nichts.
+    </p>
+    <p><a href="/pilot" lang="en">This page in English</a></p>
+
+    <h2>Interesse melden</h2>
+    <PilotForm lang="de" />
+  </div>
+</Base>

@@ -1,0 +1,110 @@
+---
+import "@fontsource/schibsted-grotesk/latin-700.css";
+import "@fontsource/schibsted-grotesk/latin-800.css";
+import "@fontsource/inter/latin-400.css";
+import "@fontsource/inter/latin-500.css";
+import "@fontsource/inter/latin-600.css";
+import "@fontsource/jetbrains-mono/latin-400.css";
+import "@wherefromtech/react/styles.css";
+import "../styles/site.css";
+import Triad from "../components/Triad.astro";
+
+type Props = {
+  title: string;
+  description: string;
+  lang?: "en" | "de";
+  home?: boolean;
+  robots?: string;
+};
+
+const { title, description, lang = "en", home = false, robots } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const de = lang === "de";
+const nav = [
+  { href: "/docs", label: de ? "Doku" : "Docs" },
+  { href: "/gallery", label: de ? "Beispiele" : "Examples" },
+  { href: "/playground", label: "Playground" },
+  { href: "/eval", label: de ? "Genauigkeit" : "Accuracy" },
+  { href: "/compare", label: de ? "Vergleich" : "Compare" },
+  { href: "/roadmap", label: "Roadmap" },
+  { href: "https://github.com/wherefromtech/wherefrom", label: "GitHub" },
+];
+const fullTitle = path === "/" ? title : `${title} · Wherefrom`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL("/og-image.png", Astro.site);
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {robots ? <meta name="robots" content={robots} /> : null}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-512.png" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+    <meta property="og:site_name" content="Wherefrom" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
+  </head>
+  <body>
+    <a class="skip" href="#main">{de ? "Zum Inhalt" : "Skip to content"}</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label="Wherefrom, home">
+          <Triad size={34} />
+          <span class="brand-word">wherefrom</span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          {
+            nav.map((item) => (
+              <a href={item.href} aria-current={path === item.href ? "page" : undefined}>
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+    </header>
+    <main id="main" class={home ? "home" : undefined}>
+      <div class="wrap">
+        <slot />
+      </div>
+      <slot name="full" />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-about">
+          <span class="brand-word">wherefrom</span>
+          <p>
+            {de ? "Open Source unter MIT-Lizenz. Gebaut in Bremen von " : "Open source under the MIT licence. Built in Bremen by "}
+            <a href="https://boskovski.com">Aleks Boskovski</a>.
+          </p>
+        </div>
+        <nav class="footer-links" aria-label={de ? "Weitere Seiten" : "More"}>
+          <a href="/limits">{de ? "Grenzen" : "Limits"}</a>
+          {de ? <a href="/de/pilot">Pilot für Gutachten</a> : <a href="/pilot">Expert reports pilot</a>}
+          <a href="/llms.txt">llms.txt</a>
+          <a href="https://github.com/wherefromtech/wherefrom">GitHub</a>
+          {de ? <a href="/" lang="en">English</a> : <a href="/de" lang="de">Deutsch</a>}
+        </nav>
+        <nav class="footer-links footer-legal" aria-label={de ? "Rechtliches" : "Legal"}>
+          <a href="/impressum" lang="de">Impressum</a>
+          {de ? <a href="/datenschutz">Datenschutz</a> : <a href="/privacy">Privacy</a>}
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
