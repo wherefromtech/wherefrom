@@ -1,0 +1,22 @@
+---
+type Props = { items: string[]; label: string };
+const { items, label } = Astro.props;
+---
+
+<div class="ticker">
+  <p class="sr-only">{label}: {items.join(", ")}.</p>
+  <div class="ticker-track" aria-hidden="true">
+    {
+      [0, 1].map(() => (
+        <div class="ticker-run">
+          {items.map((item, i) => (
+            <>
+              <span class:list={["ticker-item", { outline: i % 3 === 0 }]}>{item}</span>
+              <span class="ticker-slash">/</span>
+            </>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</div>

@@ -1,7 +1,10 @@
 ---
 import CodeBlock from "../components/CodeBlock.astro";
-import Example from "../components/Example.tsx";
-import Triad from "../components/Triad.astro";
+import HeroDemo from "../components/HeroDemo.tsx";
+import HeroField from "../components/HeroField.astro";
+import Pipeline from "../components/Pipeline.astro";
+import Threads from "../components/Threads.astro";
+import Ticker from "../components/Ticker.astro";
 import { gallery } from "../data/gallery";
 import Base from "../layouts/Base.astro";
 
@@ -16,9 +19,16 @@ const result = await labelAnswer({
 <ProvenanceText result={result} sources={sources} />`;
 
 const demo = gallery.find((g) => g.id === "hanse-01") ?? gallery[0];
-const firstSourced = demo?.result.claims.find(
-  (c) => c.label === "sourced" && c.evidence.length,
-)?.id;
+const models = [
+  "OpenRouter",
+  "OpenAI",
+  "Anthropic",
+  "Ollama",
+  "LM Studio",
+  "Vercel AI SDK",
+  "MCP",
+  "Any OpenAI-compatible API",
+];
 ---
 
 <Base
@@ -26,68 +36,80 @@ const firstSourced = demo?.result.claims.find(
   title="Wherefrom: see where every sentence of an AI answer comes from"
   description="Open-source TypeScript library and React component that marks every sentence of an AI answer as sourced, interpreted or AI reasoning, with the quote behind it."
 >
-  <section class="hero">
-    <h1>See where every sentence of an AI answer comes from.</h1>
-    <p class="lead">
-      An open-source library and React component that checks an answer against its sources and
-      marks each sentence as sourced, interpreted or AI reasoning, with the quote behind it.
-    </p>
-    <div class="cta">
-      <code class="install">npm i @wherefromtech/core @wherefromtech/react</code>
-      <a class="button" href="/docs">Read the docs</a>
-      <a class="button secondary" href="/playground">Try it with your own key</a>
+  <section slot="full" class="hero">
+    <HeroField />
+    <div class="wrap">
+      <div class="hero-meta" aria-hidden="true">
+        <span>/// Open source · MIT</span>
+        <span>v0.1 · TypeScript · React · CLI · MCP</span>
+        <span>53.08° N / 8.80° E · Bremen</span>
+      </div>
+      <h1 class="display">
+        <span class="line">Every sentence,</span>
+        <span class="line">traced to its <em>source</em>.</span>
+        <span class="line outline">Or flagged.</span>
+      </h1>
+      <div class="hero-foot">
+        <p class="lead">
+          Wherefrom checks an AI answer against the documents it was built from and marks every
+          sentence as sourced, interpreted or AI reasoning, with the quote behind it. An
+          open-source TypeScript library and React component.
+        </p>
+        <div class="cta">
+          <span class="install">
+            <code id="install-cmd">npm i @wherefromtech/core @wherefromtech/react</code>
+            <button type="button" class="copy" data-copy="install-cmd">Copy</button>
+          </span>
+          <a class="button" href="/docs">Read the docs</a>
+          <a class="button secondary" href="/playground">Try the playground</a>
+        </div>
+      </div>
+      {
+        demo && (
+          <section class="stage" aria-label="Live example">
+            <HeroDemo client:load result={demo.result} sources={demo.sources} />
+            <p class="stage-foot">
+              Hand-labelled example. Point at any marked sentence to see the quote.{" "}
+              <a href="/gallery">More examples →</a>
+            </p>
+          </section>
+        )
+      }
     </div>
   </section>
 
-  {
-    demo && (
-      <section class="stage" aria-label="Live example">
-        <span class="stage-label">
-          An answer about the Hanseatic League, checked against two sources. Point at any marked
-          sentence.
-        </span>
-        <Example
-          client:visible
-          result={demo.result}
-          sources={demo.sources}
-          locale={demo.language}
-          cardMode="panel"
-          {...(firstSourced ? { initialOpen: firstSourced } : {})}
-        />
-        <p class="stage-foot">
-          {demo.labelledBy === "model" ? `Labelled by ${demo.result.model}. ` : "Hand-labelled example. "}
-          <a href="/gallery">More examples</a>
-        </p>
-      </section>
-    )
-  }
+  <Ticker slot="full" items={models} label="Works with" />
 
-  <section class="specimen" aria-labelledby="labels-title">
-    <h2 id="labels-title">Three labels. When in doubt, the weaker one.</h2>
-    <p class="specimen-intro">
-      A sentence is only <em>sourced</em> if a passage says it and every number matches. Anything
-      less moves it down a step.
+  <section slot="full" class="wrap section" aria-labelledby="labels-title">
+    <p class="eyebrow" data-reveal>/// 01 — Three labels</p>
+    <h2 id="labels-title" data-reveal>When in doubt, <em>the weaker one</em>.</h2>
+    <p class="section-intro" data-reveal>
+      A sentence is only sourced if a passage says it and every number matches. Anything less moves
+      it down a step.
     </p>
-    <dl>
-      <div data-label="sourced">
+    <dl class="specimen">
+      <div data-label="sourced" data-reveal>
         <dt>
-          <svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.4"></circle></svg>
+          <span class="spec-num">01</span>
+          <svg width="16" height="16" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.4"></circle></svg>
           Sourced
         </dt>
         <dd class="rule">A passage states it. Paraphrase is fine; numbers and dates must match exactly.</dd>
         <dd class="sample"><span>Lübeck became its leading city.</span></dd>
       </div>
-      <div data-label="interpreted">
+      <div data-label="interpreted" data-reveal>
         <dt>
-          <svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true"><rect x="1.8" y="1.8" width="6.4" height="6.4" transform="rotate(45 5 5)"></rect></svg>
+          <span class="spec-num">02</span>
+          <svg width="16" height="16" viewBox="0 0 10 10" aria-hidden="true"><rect x="1.8" y="1.8" width="6.4" height="6.4" transform="rotate(45 5 5)"></rect></svg>
           Interpreted
         </dt>
         <dd class="rule">It follows from the passages, but none says it: a combination, a sum, a conclusion.</dd>
         <dd class="sample"><span>Because it lacked a permanent government, the league depended on cooperation.</span></dd>
       </div>
-      <div data-label="reasoning">
+      <div data-label="reasoning" data-reveal>
         <dt>
-          <svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.7" fill="none" stroke-width="1.6"></circle></svg>
+          <span class="spec-num">03</span>
+          <svg width="16" height="16" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.7" fill="none" stroke-width="1.6"></circle></svg>
           AI reasoning
         </dt>
         <dd class="rule">No passage supports it, or one contradicts it. It came from the model.</dd>
@@ -96,47 +118,79 @@ const firstSourced = demo?.result.claims.find(
     </dl>
   </section>
 
-  <section slot="full" class="band-dark" aria-labelledby="how-title">
-    <div class="wrap split">
-      <div>
-        <h2 id="how-title">One model call. Then code checks the model.</h2>
-        <ol class="steps">
-          <li><span><b>Split</b> the answer into sentences, keeping exact character offsets.</span></li>
-          <li><span><b>Find</b> the best passages per sentence with keyword ranking. No embeddings, no extra service.</span></li>
-          <li><span><b>Judge</b> every sentence in one call to the model you choose.</span></li>
-          <li><span><b>Verify</b>: quotes must appear in the passage and numbers must match, or the label is weakened.</span></li>
-          <li><span><b>Show</b> it with the component, or store the JSON and render it later.</span></li>
-        </ol>
-      </div>
-      <CodeBlock code={snippet} lang="tsx" dark />
+  <section slot="full" class="band" aria-labelledby="how-title">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>/// 02 — How it works</p>
+      <h2 id="how-title" data-reveal>One model call. <em>Then code checks the model.</em></h2>
+      <Pipeline />
     </div>
   </section>
 
-  <section slot="full" class="wrap trust" aria-labelledby="trust-title">
+  <section slot="full" class="wrap section code-section" aria-labelledby="code-title">
     <div>
-      <h2 id="trust-title">How far to trust it</h2>
-      <p>
-        Labels come from a model, so they can be wrong. Every release is scored against a test set
-        of 122 hand-checked sentences in English and German, which you can rerun with one command.
-        What the labels can't tell you is written down too.
+      <p class="eyebrow" data-reveal>/// 03 — In your app</p>
+      <h2 id="code-title" data-reveal>A few lines, <em>your model</em>, your key.</h2>
+      <p class="section-intro" data-reveal>
+        Pass the answer and the documents it was built from. You get plain JSON back, ready to
+        store with the answer and show later without another call. Agents can use the MCP server
+        instead.
       </p>
-      <div class="links">
-        <a href="/eval">Accuracy and test set →</a>
-        <a href="/limits">Limits →</a>
+      <div class="links" data-reveal>
+        <a href="/docs">Quick start →</a>
+        <a href="/docs#agents">MCP server and agent skill →</a>
       </div>
     </div>
-    <table class="spec">
-      <caption>At a glance</caption>
-      <tbody>
-        <tr><th scope="row">Models</th><td>OpenRouter, OpenAI, Anthropic, Ollama, LM Studio, or any model through the Vercel AI SDK</td></tr>
-        <tr><th scope="row">Cost</th><td>One model call per answer, with your own key</td></tr>
-        <tr><th scope="row">Output</th><td>Plain JSON. Store it with the answer and render it later without another call</td></tr>
-        <tr><th scope="row">Size</th><td>About 8&nbsp;kB for the library and 4&nbsp;kB for the component, minified and gzipped. No runtime dependencies</td></tr>
-        <tr><th scope="row">Languages</th><td>English and German; every string can be replaced</td></tr>
-        <tr><th scope="row">Accessibility</th><td>Shape and line style as well as colour; works with keyboard and screen readers</td></tr>
-        <tr><th scope="row">Agents</th><td>An MCP server and an agent skill with one tool, <code>label_answer</code>. <a href="/docs#agents">Setup</a></td></tr>
-        <tr><th scope="row">Data</th><td>No telemetry, no account, no hosted service. MIT licence</td></tr>
-      </tbody>
-    </table>
+    <div data-reveal>
+      <CodeBlock code={snippet} lang="tsx" />
+    </div>
+  </section>
+
+  <section slot="full" class="wrap section trust" aria-labelledby="trust-title">
+    <p class="eyebrow" data-reveal>/// 04 — How far to trust it</p>
+    <h2 id="trust-title" data-reveal>Labels come from a model. <em>So we measure them.</em></h2>
+    <p class="section-intro" data-reveal>
+      Every release is scored against a test set of hand-checked sentences in English and German,
+      which you can rerun with one command. What the labels can't tell you is written down too.
+    </p>
+    <ul class="stats" data-reveal>
+      <li><b><span data-count="122">122</span></b><span>hand-checked test sentences</span></li>
+      <li><b><span data-count="2">2</span></b><span>languages, every string replaceable</span></li>
+      <li><b>~<span data-count="8">8</span> kB</b><span>library, minified and gzipped</span></li>
+      <li><b><span data-count="0">0</span></b><span>telemetry, accounts or hosted services</span></li>
+    </ul>
+    <div class="trust-grid">
+      <div class="links" data-reveal>
+        <a href="/eval">Accuracy and test set →</a>
+        <a href="/limits">Limits →</a>
+        <a href="/compare">Compared with other tools →</a>
+      </div>
+      <table class="spec" data-reveal>
+        <caption>At a glance</caption>
+        <tbody>
+          <tr><th scope="row">Models</th><td>OpenRouter, OpenAI, Anthropic, Ollama, LM Studio, or any model through the Vercel AI SDK</td></tr>
+          <tr><th scope="row">Cost</th><td>One model call per answer, with your own key</td></tr>
+          <tr><th scope="row">Output</th><td>Plain JSON. Store it with the answer and render it later without another call</td></tr>
+          <tr><th scope="row">Size</th><td>About 8&nbsp;kB for the library and 4&nbsp;kB for the component, minified and gzipped. No runtime dependencies</td></tr>
+          <tr><th scope="row">Accessibility</th><td>Shape and line style as well as colour; works with keyboard and screen readers</td></tr>
+          <tr><th scope="row">Experts</th><td>Reviewers can confirm, reject or correct any label, right in the card</td></tr>
+          <tr><th scope="row">Data</th><td>No telemetry, no account, no hosted service. MIT licence</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section slot="full" class="finale" aria-labelledby="finale-title">
+    <Threads height={260} class="finale-threads" />
+    <div class="wrap">
+      <h2 id="finale-title" class="display small" data-reveal>
+        <span class="line">Show your users</span>
+        <span class="line outline">where it came from.</span>
+      </h2>
+      <div class="cta" data-reveal>
+        <a class="button" href="/docs">Read the docs</a>
+        <a class="button secondary" href="/playground">Try the playground</a>
+        <a class="button secondary" href="https://github.com/wherefromtech/wherefrom">Star on GitHub</a>
+      </div>
+    </div>
   </section>
 </Base>

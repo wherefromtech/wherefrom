@@ -1,4 +1,5 @@
 ---
+import CodeBlock from "../components/CodeBlock.astro";
 import Example from "../components/Example.tsx";
 import { gallery } from "../data/gallery";
 import Base from "../layouts/Base.astro";
@@ -31,6 +32,7 @@ import "@wherefromtech/react/styles.css";
   lang="de"
 >
   <div class="prose">
+    <p class="page-eyebrow">/// Schnellstart</p>
     <h1>Woher stammt dieser Satz?</h1>
     <p class="lead">
       Wherefrom prüft eine KI-Antwort gegen die Quellen, aus denen sie entstanden ist, und markiert
@@ -61,14 +63,14 @@ import "@wherefromtech/react/styles.css";
     </table>
 
     <h2>Installieren</h2>
-    <pre><code>npm install @wherefromtech/core @wherefromtech/react</code></pre>
+    <CodeBlock code="npm install @wherefromtech/core @wherefromtech/react" lang="sh" copy="Kopieren" copied="Kopiert" />
 
     <h2>Antwort labeln</h2>
     <p>Auf dem Server, damit dein API-Key sicher bleibt:</p>
-    <pre><code>{code}</code></pre>
+    <CodeBlock code={code} lang="ts" copy="Kopieren" copied="Kopiert" />
 
     <h2>Anzeigen</h2>
-    <pre><code>{react}</code></pre>
+    <CodeBlock code={react} lang="tsx" copy="Kopieren" copied="Kopiert" />
     <p>
       Mit <code>locale="de"</code> sind alle Texte der Komponente auf Deutsch. Jeder Satz lässt
       sich per Maus, Touch oder Tastatur öffnen und zeigt Label, Zitat und Quelle.
