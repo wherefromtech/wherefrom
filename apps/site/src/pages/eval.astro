@@ -1,0 +1,163 @@
+---
+import checked from "../../../../eval/checked.json";
+import Base from "../layouts/Base.astro";
+
+type LabelScore = { label: string; support: number; precision: number; recall: number; f1: number };
+type Report = {
+  model: string;
+  run?: { date: string; provider: string; model: string; wherefrom: string; prompt: string };
+  claims: number;
+  cases: number;
+  unchecked: number;
+  unmatched: number;
+  accuracy: number;
+  macroF1: number;
+  citationPrecision: number;
+  perLabel: LabelScore[];
+};
+
+// Every report written with `wherefrom eval --out eval/results/<name>.json` shows up here.
+// Runs of the same provider and model are grouped, so repeated runs show their spread.
+const files = import.meta.glob<{ report: Report }>("../../../../eval/results/*.json", {
+  eager: true,
+  import: "default",
+});
+const groups = new Map<string, Report[]>();
+for (const { report } of Object.values(files)) {
+  if (!report) continue;
+  const key = report.run ? `${report.run.provider} · ${report.run.model}` : report.model;
+  groups.set(key, [...(groups.get(key) ?? []), report]);
+}
+const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+const models = [...groups.entries()]
+  .map(([name, runs]) => ({
+    name,
+    runs: runs.sort((a, b) => (a.run?.date ?? "").localeCompare(b.run?.date ?? "")),
+    macroF1: mean(runs.map((r) => r.macroF1)),
+  }))
+  .sort((a, b) => b.macroF1 - a.macroF1);
+
+const labelRows = (runs: Report[]) =>
+  (runs[0]?.perLabel ?? [])
+    .filter((s) => s.support > 0)
+    .map((s) => {
+      const per = runs.map((r) => r.perLabel.find((p) => p.label === s.label) ?? s);
+      return {
+        label: s.label,
+        support: s.support,
+        precision: mean(per.map((p) => p.precision)),
+        recall: mean(per.map((p) => p.recall)),
+        f1s: per.map((p) => p.f1),
+      };
+    });
+
+const totalCases = 12;
+const checkedCount = (checked as string[]).length;
+const names: Record<string, string> = {
+  sourced: "Sourced",
+  interpreted: "Interpreted",
+  reasoning: "AI reasoning",
+  none: "None",
+};
+const pct = (n: number) => `${(n * 100).toFixed(1)}%`;
+---
+
+<Base
+  title="Accuracy"
+  description="How accurately Wherefrom labels AI answers, measured per label on a published, hand-checked test set."
+>
+  <div class="prose">
+    <h1>Accuracy</h1>
+    <p class="lead">
+      Labels are only useful if they're right. These numbers come from a published test set and
+      can be reproduced with one command.
+    </p>
+
+    {
+      models.length === 0 ? (
+        <p class="note">
+          The first published runs land here before v0.1 ships. Until then, run it yourself:{" "}
+          <code>npx wherefrom eval --model &lt;model-id&gt;</code>.
+        </p>
+      ) : (
+        models.map((m) => (
+          <section class="panel" style="margin: 20px 0">
+            <h2 class="model-name">{m.name}</h2>
+            <p>
+              <strong>Macro-F1 {m.macroF1.toFixed(2)}</strong>
+              {m.runs.length > 1
+                ? ` (average of ${m.runs.length} runs: ${m.runs.map((r) => r.macroF1.toFixed(2)).join(", ")})`
+                : ""}
+              . Accuracy {pct(mean(m.runs.map((r) => r.accuracy)))}, citation precision{" "}
+              {pct(mean(m.runs.map((r) => r.citationPrecision)))}, {m.runs[0]?.claims} sentences in{" "}
+              {m.runs[0]?.cases} cases.
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Label</th>
+                  <th>Sentences</th>
+                  <th>Precision</th>
+                  <th>Recall</th>
+                  <th>F1{m.runs.length > 1 ? " per run" : ""}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {labelRows(m.runs).map((s) => (
+                  <tr>
+                    <td>{names[s.label] ?? s.label}</td>
+                    <td>{s.support}</td>
+                    <td>{pct(s.precision)}</td>
+                    <td>{pct(s.recall)}</td>
+                    <td>{s.f1s.map((f) => f.toFixed(2)).join(" / ")}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p class="small muted">
+              {m.runs[0]?.run
+                ? `Wherefrom ${m.runs[0].run.wherefrom}, judge prompt ${m.runs[0].run.prompt}, run on ${[...new Set(m.runs.map((r) => r.run?.date.slice(0, 10)))].join(" and ")}.`
+                : ""}
+              {(m.runs[0]?.unchecked ?? 0) > 0
+                ? ` ${m.runs[0]?.unchecked} of ${m.runs[0]?.cases} cases still carried draft labels that no person had checked.`
+                : ""}
+            </p>
+          </section>
+        ))
+      )
+    }
+
+    <h2>The test set</h2>
+    <p>
+      Twelve answers with 122 sentences across four topics: Hanseatic history, the GDPR, the docs of
+      a fictional backup tool, and Bremen city history in German. Every answer mixes sentences the
+      sources state, sentences that follow from them, invented or contradicted sentences, and
+      sentences with nothing to check.{" "}
+      {checkedCount >= totalCases
+        ? "Each sentence has a gold label checked by a person."
+        : `A person has checked the gold labels of ${checkedCount} of the ${totalCases} answers so far.`}
+    </p>
+    <p>
+      All source texts were written for the test set and are MIT-licensed with the code, so anyone
+      can rerun and extend it: <a href="https://github.com/wherefromtech/wherefrom/tree/main/eval">eval/</a>.
+    </p>
+
+    <h2>The metrics</h2>
+    <ul>
+      <li><strong>Precision and recall per label</strong>: how often a label is right when given, and how often the right label is found.</li>
+      <li><strong>Macro-F1</strong>: the average F1 over the labels in the test set, so rare labels count as much as common ones.</li>
+      <li><strong>Citation precision</strong>: the share of cited sources that really support the sentence.</li>
+    </ul>
+
+    <h2>Reproduce it</h2>
+    <pre><code>git clone https://github.com/wherefromtech/wherefrom
+cd wherefrom && pnpm install && pnpm build
+node eval/build.mjs
+node eval/run.mjs --provider openrouter --model &lt;model-id&gt; --name &lt;name&gt;</code></pre>
+    <p>
+      The repository can also run a 20-sentence subset in CI whenever the labelling code or the
+      prompt changes, so a change can't silently make labels worse. Read the{" "}
+      <a href="/limits">limits</a> before relying on the numbers.
+    </p>
+  </div>
+</Base>

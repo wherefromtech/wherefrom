@@ -1,0 +1,16 @@
+---
+import Playground from "../components/Playground.tsx";
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  title="Playground"
+  description="Label your own AI answer with your own model key. Runs entirely in your browser."
+>
+  <h1>Playground</h1>
+  <p class="prose lead">
+    Paste an answer and its sources, pick a model and see every sentence labelled. It runs entirely
+    in your browser with your own key or a model on your own computer.
+  </p>
+  <Playground client:only="react" />
+</Base>

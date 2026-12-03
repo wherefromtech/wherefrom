@@ -1,0 +1,27 @@
+---
+import { Code } from "astro:components";
+import { triadDark, triadLight } from "../code/themes";
+
+type Props = {
+  code: string;
+  lang: "ts" | "tsx" | "css" | "json" | "sh";
+  /** Always dark, for dark sections of the page. */
+  dark?: boolean;
+};
+
+const { code, lang, dark = false } = Astro.props;
+---
+
+{
+  dark ? (
+    <Code code={code} lang={lang} theme={triadDark} class="code" />
+  ) : (
+    <Code
+      code={code}
+      lang={lang}
+      themes={{ light: triadLight, dark: triadDark }}
+      defaultColor={false}
+      class="code"
+    />
+  )
+}

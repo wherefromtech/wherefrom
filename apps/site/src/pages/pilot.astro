@@ -1,0 +1,28 @@
+---
+import PilotForm from "../components/PilotForm.astro";
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  title="Expert reports pilot"
+  description="A concept for AI-assisted expert reports where every sentence shows its source. Register interest in the 2027 pilot."
+>
+  <div class="prose">
+    <h1>Expert reports pilot</h1>
+    <p class="lead">
+      We're exploring a tool built on Wherefrom for writing expert reports, starting with building
+      surveyors. Every sentence of a draft would show whether it comes from a standard, the law,
+      your own findings, or the model.
+    </p>
+    <p>
+      It's a concept, not a product. In 2027 we want to test it with a small group of practising
+      experts. Taking part means a 30-minute conversation about how you write reports today, and
+      later trying a prototype on one of your past reports with the client details removed.
+      There's nothing to buy.
+    </p>
+    <p><a href="/de/pilot" lang="de">Diese Seite auf Deutsch</a></p>
+
+    <h2>Register interest</h2>
+    <PilotForm lang="en" />
+  </div>
+</Base>

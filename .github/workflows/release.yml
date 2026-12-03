@@ -1,0 +1,55 @@
+name: Release
+
+# On every push to main:
+# - if there are unreleased changesets, open or update a "Version packages" pull request;
+# - once that pull request is merged, publish every package whose version isn't on npm yet.
+#
+# Publishing uses npm trusted publishing: npm checks GitHub's OIDC token against the trusted
+# publisher set up for each package on npmjs.com, so no npm token is stored anywhere.
+# Provenance attestations are added automatically. See RELEASING.md for the one-time setup.
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write
+
+concurrency: release-${{ github.ref }}
+
+jobs:
+  release:
+    name: Version or publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Open or update the version pull request
+        id: changesets
+        uses: changesets/action@v1
+        with:
+          version: pnpm version-packages
+          commit: "chore: version packages"
+          title: "chore: version packages"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # Trusted publishing needs npm 11.5.1 or later; Node 22 ships with npm 10.
+      - name: Update npm
+        if: steps.changesets.outputs.hasChangesets == 'false'
+        run: npm install -g npm@latest
+
+      - name: Publish to npm
+        if: steps.changesets.outputs.hasChangesets == 'false'
+        run: |
+          pnpm build
+          node scripts/publish.mjs --tag
+          git push --tags

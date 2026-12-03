@@ -1,0 +1,88 @@
+---
+import Example from "../components/Example.tsx";
+import { gallery } from "../data/gallery";
+import Base from "../layouts/Base.astro";
+
+const demo = gallery.find((g) => g.language === "de");
+
+const code = `import { labelAnswer, openaiCompatible } from "@wherefromtech/core";
+
+const ergebnis = await labelAnswer({
+  answer: "Der Bremer Roland wurde 1404 aufgestellt. Er ist aus Gold.",
+  sources: [{ id: "roland", title: "Der Bremer Roland",
+    text: "Die steinerne Figur wurde 1404 aufgestellt." }],
+  model: openaiCompatible({
+    baseURL: "https://openrouter.ai/api/v1",
+    apiKey: process.env.OPENROUTER_API_KEY,
+    model: "openai/gpt-4.1-mini",
+  }),
+  options: { language: "de" },
+});`;
+
+const react = `import { ProvenanceText } from "@wherefromtech/react";
+import "@wherefromtech/react/styles.css";
+
+<ProvenanceText result={ergebnis} sources={quellen} locale="de" />`;
+---
+
+<Base
+  title="Schnellstart auf Deutsch"
+  description="Wherefrom zeigt für jeden Satz einer KI-Antwort, woher er stammt: belegt, abgeleitet oder KI-Schlussfolgerung."
+  lang="de"
+>
+  <div class="prose">
+    <h1>Woher stammt dieser Satz?</h1>
+    <p class="lead">
+      Wherefrom prüft eine KI-Antwort gegen die Quellen, aus denen sie entstanden ist, und markiert
+      jeden Satz als <strong>belegt</strong>, <strong>abgeleitet</strong> oder{" "}
+      <strong>KI-Schlussfolgerung</strong>, mit dem passenden Zitat aus der Quelle. Open Source,
+      MIT-Lizenz, ohne Telemetrie.
+    </p>
+  </div>
+
+  {
+    demo && (
+      <section class="stage" style="margin-top: 32px" aria-label="Beispiel">
+        <span class="stage-label">Sätze antippen, mit der Maus darauf zeigen oder mit Tab ansteuern.</span>
+        <Example client:visible result={demo.result} sources={demo.sources} locale="de" cardMode="panel" />
+      </section>
+    )
+  }
+
+  <div class="prose">
+    <h2>Die drei Labels</h2>
+    <table>
+      <thead><tr><th>Label</th><th>Bedeutung</th></tr></thead>
+      <tbody>
+        <tr><td>Belegt</td><td>Eine Quelle sagt es direkt. Umformulieren ist erlaubt, Zahlen und Daten müssen stimmen.</td></tr>
+        <tr><td>Abgeleitet</td><td>Folgt aus einer oder mehreren Quellen, steht aber so in keiner.</td></tr>
+        <tr><td>KI-Schlussfolgerung</td><td>Keine Quelle stützt es. Es stammt aus dem Wissen des Modells, ist erfunden oder widerspricht einer Quelle.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Installieren</h2>
+    <pre><code>npm install @wherefromtech/core @wherefromtech/react</code></pre>
+
+    <h2>Antwort labeln</h2>
+    <p>Auf dem Server, damit dein API-Key sicher bleibt:</p>
+    <pre><code>{code}</code></pre>
+
+    <h2>Anzeigen</h2>
+    <pre><code>{react}</code></pre>
+    <p>
+      Mit <code>locale="de"</code> sind alle Texte der Komponente auf Deutsch. Jeder Satz lässt
+      sich per Maus, Touch oder Tastatur öffnen und zeigt Label, Zitat und Quelle.
+    </p>
+
+    <h2>Gut zu wissen</h2>
+    <ul>
+      <li>Geprüft wird nur gegen die Quellen, die du mitgibst. Wherefrom ist kein Faktencheck.</li>
+      <li>Eigenes Modell: jede OpenAI-kompatible API (OpenRouter, Ollama, LM Studio), Anthropic oder das Vercel AI SDK.</li>
+      <li>Ein Modellaufruf pro Antwort. Mit einem lokalen Modell kostet es nichts.</li>
+    </ul>
+    <p>
+      Mehr in der <a href="/docs">Dokumentation (Englisch)</a>, den <a href="/gallery">Beispielen</a>{" "}
+      und im <a href="/playground">Playground</a>.
+    </p>
+  </div>
+</Base>

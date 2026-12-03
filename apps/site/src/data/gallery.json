@@ -1,0 +1,1337 @@
+[
+  {
+    "id": "hanse-01",
+    "title": "History: the Hanseatic League",
+    "blurb": "A mostly sourced answer with one wrong founding year and a few unsupported extras.",
+    "language": "en",
+    "labelledBy": "hand",
+    "sources": [
+      {
+        "id": "hanse-origins",
+        "title": "The Hanseatic League: origins",
+        "text": "The Hanseatic League was an association of merchant guilds and market towns in northern Europe. It grew out of agreements between German merchants in the twelfth and thirteenth centuries. Lübeck, founded in 1143 and refounded in 1159, became its leading city. At its height the league linked close to 200 towns, from the Baltic coast to the North Sea.\n\nThe league had no army and no permanent government. Its main body was the Hanseatic Diet, a meeting of town delegates that first gathered in 1356. Decisions of the Diet were not binding unless a town's own council agreed to them."
+      },
+      {
+        "id": "hanse-trade",
+        "title": "Trade in the Hanseatic world",
+        "text": "Hanseatic merchants traded furs and wax from Novgorod, grain from Prussia, fish from Norway and cloth from Flanders. They ran four large foreign trading posts, called Kontore, in Bruges, London, Bergen and Novgorod. The London Kontor was known as the Steelyard.\n\nThe cog, a broad single-masted ship, carried most of this trade. A cog could hold up to about 200 tonnes of cargo. From the fifteenth century the league lost ground to Dutch and English traders and to stronger territorial states. The last Diet met in 1669."
+      }
+    ],
+    "result": {
+      "answer": "Here is a short overview of the Hanseatic League. The Hanseatic League was an association of merchant guilds and market towns in northern Europe. Lübeck became its leading city. At its peak, close to 200 towns belonged to the network. The league had no army of its own. Because it lacked a permanent government, the league depended on cooperation between towns. Its delegates first met as the Hanseatic Diet in 1356. The Diet met every year in Lübeck's town hall. Lübeck was founded in 1158. Historians often call it the first European free-trade area.",
+      "model": "hand-labelled",
+      "version": "0.0.0",
+      "claims": [
+        {
+          "id": "c0",
+          "start": 0,
+          "end": 49,
+          "text": "Here is a short overview of the Hanseatic League.",
+          "label": "none",
+          "evidence": [],
+          "confidence": 1
+        },
+        {
+          "id": "c1",
+          "start": 50,
+          "end": 145,
+          "text": "The Hanseatic League was an association of merchant guilds and market towns in northern Europe.",
+          "label": "sourced",
+          "evidence": [
+            {
+              "sourceId": "hanse-origins",
+              "passageId": "hanse-origins#p0",
+              "quote": "Hanseatic League was an association of merchant guilds and market towns in northern Europe",
+              "context": {
+                "before": "The ",
+                "after": "."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c2",
+          "start": 146,
+          "end": 177,
+          "text": "Lübeck became its leading city.",
+          "label": "sourced",
+          "evidence": [
+            {
+              "sourceId": "hanse-origins",
+              "passageId": "hanse-origins#p0",
+              "quote": "Lübeck, founded in 1143 and refounded in 1159, became its leading city",
+              "context": {
+                "before": "",
+                "after": "."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c3",
+          "start": 178,
+          "end": 234,
+          "text": "At its peak, close to 200 towns belonged to the network.",
+          "label": "sourced",
+          "evidence": [
+            {
+              "sourceId": "hanse-origins",
+              "passageId": "hanse-origins#p1",
+              "quote": "close to 200 towns",
+              "context": {
+                "before": "At its height the league linked ",
+                "after": ", from the Baltic coast to the North Sea."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c4",
+          "start": 235,
+          "end": 269,
+          "text": "The league had no army of its own.",
+          "label": "sourced",
+          "evidence": [
+            {
+              "sourceId": "hanse-origins",
+              "passageId": "hanse-origins#p2",
+              "quote": "league had no army and no",
+              "context": {
+                "before": "The ",
+                "after": " permanent government."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c5",
+          "start": 270,
+          "end": 361,
+          "text": "Because it lacked a permanent government, the league depended on cooperation between towns.",
+          "label": "interpreted",
+          "evidence": [
+            {
+              "sourceId": "hanse-origins",
+              "passageId": "hanse-origins#p2",
+              "quote": "league had no army and no permanent government",
+              "context": {
+                "before": "The ",
+                "after": "."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c6",
+          "start": 362,
+          "end": 416,
+          "text": "Its delegates first met as the Hanseatic Diet in 1356.",
+          "label": "sourced",
+          "evidence": [
+            {
+              "sourceId": "hanse-origins",
+              "passageId": "hanse-origins#p2",
+              "quote": "Hanseatic Diet, a meeting of town delegates that first gathered in 1356",
+              "context": {
+                "before": "Its main body was the ",
+                "after": "."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c7",
+          "start": 417,
+          "end": 463,
+          "text": "The Diet met every year in Lübeck's town hall.",
+          "label": "reasoning",
+          "evidence": [],
+          "confidence": 1
+        },
+        {
+          "id": "c8",
+          "start": 464,
+          "end": 491,
+          "text": "Lübeck was founded in 1158.",
+          "label": "reasoning",
+          "evidence": [
+            {
+              "sourceId": "hanse-origins",
+              "passageId": "hanse-origins#p0",
+              "quote": "Lübeck, founded in 1143 and refounded in 1159, became its leading city."
+            }
+          ],
+          "conflict": true,
+          "confidence": 1
+        },
+        {
+          "id": "c9",
+          "start": 492,
+          "end": 552,
+          "text": "Historians often call it the first European free-trade area.",
+          "label": "reasoning",
+          "evidence": [],
+          "confidence": 1
+        }
+      ],
+      "summary": {
+        "sourced": 5,
+        "interpreted": 1,
+        "reasoning": 3,
+        "none": 1
+      }
+    }
+  },
+  {
+    "id": "gdpr-02",
+    "title": "Regulation: GDPR rights",
+    "blurb": "The answer gets the breach deadline wrong. The source says 72 hours.",
+    "language": "en",
+    "labelledBy": "hand",
+    "sources": [
+      {
+        "id": "gdpr-overview",
+        "title": "GDPR in brief",
+        "text": "The General Data Protection Regulation (GDPR) is a European Union law on the processing of personal data. It was adopted in April 2016 and has applied since 25 May 2018. It applies to organisations established in the EU, and also to organisations outside the EU that offer goods or services to people in the EU or monitor their behaviour.\n\nPersonal data means any information relating to an identified or identifiable natural person. Processing needs one of six legal bases, such as consent, a contract or a legitimate interest."
+      },
+      {
+        "id": "gdpr-rights",
+        "title": "Rights and enforcement under the GDPR",
+        "text": "People have the right to access their data, to have it corrected, to have it erased in certain cases and to receive it in a portable format. Organisations must report certain personal data breaches to the supervisory authority within 72 hours of becoming aware of them.\n\nFines can reach 20 million euros or 4 percent of a company's worldwide annual turnover, whichever is higher. Each EU member state has at least one independent supervisory authority that enforces the regulation."
+      }
+    ],
+    "result": {
+      "answer": "Under the GDPR, people can access the data held about them. They can also ask for it to be corrected and, in some cases, erased. Data portability lets people take their data with them in a portable format. Organisations must report certain breaches to the supervisory authority within 72 hours. Breaches must be reported within 48 hours of discovery. These rights give individuals more control over their personal data. Requests for access must be answered within one month. Every EU member state has at least one independent supervisory authority. Enforcement is therefore organised country by country rather than centrally. Is there a specific right you want to look at?",
+      "model": "hand-labelled",
+      "version": "0.0.0",
+      "claims": [
+        {
+          "id": "c0",
+          "start": 0,
+          "end": 59,
+          "text": "Under the GDPR, people can access the data held about them.",
+          "label": "sourced",
+          "evidence": [
+            {
+              "sourceId": "gdpr-rights",
+              "passageId": "gdpr-rights#p0",
+              "quote": "People have the right to access their data",
+              "context": {
+                "before": "",
+                "after": ", to have it corrected, to have it erased in certain cases and to receive it in a portable format."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c1",
+          "start": 60,
+          "end": 128,
+          "text": "They can also ask for it to be corrected and, in some cases, erased.",
+          "label": "sourced",
+          "evidence": [
+            {
+              "sourceId": "gdpr-rights",
+              "passageId": "gdpr-rights#p0",
+              "quote": "corrected, to have it erased in certain cases",
+              "context": {
+                "before": "People have the right to access their data, to have it ",
+                "after": " and to receive it in a portable format."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c2",
+          "start": 129,
+          "end": 205,
+          "text": "Data portability lets people take their data with them in a portable format.",
+          "label": "sourced",
+          "evidence": [
+            {
+              "sourceId": "gdpr-rights",
+              "passageId": "gdpr-rights#p0",
+              "quote": "People have the right to access their data, to have it corrected, to have it erased in certain cases and to receive it in a portable format",
+              "context": {
+                "before": "",
+                "after": "."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c3",
+          "start": 206,
+          "end": 294,
+          "text": "Organisations must report certain breaches to the supervisory authority within 72 hours.",
+          "label": "sourced",
+          "evidence": [
+            {
+              "sourceId": "gdpr-rights",
+              "passageId": "gdpr-rights#p0",
+              "quote": "Organisations must report certain personal data breaches to the supervisory authority within 72 hours",
+              "context": {
+                "before": "",
+                "after": " of becoming aware of them."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c4",
+          "start": 295,
+          "end": 350,
+          "text": "Breaches must be reported within 48 hours of discovery.",
+          "label": "reasoning",
+          "evidence": [
+            {
+              "sourceId": "gdpr-rights",
+              "passageId": "gdpr-rights#p0",
+              "quote": "Organisations must report certain personal data breaches to the supervisory authority within 72 hours of becoming aware of them."
+            }
+          ],
+          "conflict": true,
+          "confidence": 1
+        },
+        {
+          "id": "c5",
+          "start": 351,
+          "end": 419,
+          "text": "These rights give individuals more control over their personal data.",
+          "label": "interpreted",
+          "evidence": [
+            {
+              "sourceId": "gdpr-rights",
+              "passageId": "gdpr-rights#p0",
+              "quote": "right to access their data",
+              "context": {
+                "before": "People have the ",
+                "after": ", to have it corrected, to have it erased in certain cases and to receive it in a portable format."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c6",
+          "start": 420,
+          "end": 474,
+          "text": "Requests for access must be answered within one month.",
+          "label": "reasoning",
+          "evidence": [],
+          "confidence": 1
+        },
+        {
+          "id": "c7",
+          "start": 475,
+          "end": 548,
+          "text": "Every EU member state has at least one independent supervisory authority.",
+          "label": "sourced",
+          "evidence": [
+            {
+              "sourceId": "gdpr-rights",
+              "passageId": "gdpr-rights#p1",
+              "quote": "EU member state has at least one independent supervisory authority",
+              "context": {
+                "before": "Each ",
+                "after": " that enforces the regulation."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c8",
+          "start": 549,
+          "end": 625,
+          "text": "Enforcement is therefore organised country by country rather than centrally.",
+          "label": "interpreted",
+          "evidence": [
+            {
+              "sourceId": "gdpr-rights",
+              "passageId": "gdpr-rights#p0",
+              "quote": "Organisations",
+              "context": {
+                "before": "",
+                "after": " must report certain personal data breaches to the supervisory authority within 72 hours of becoming aware of them."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c9",
+          "start": 626,
+          "end": 672,
+          "text": "Is there a specific right you want to look at?",
+          "label": "none",
+          "evidence": [],
+          "confidence": 1
+        }
+      ],
+      "summary": {
+        "sourced": 5,
+        "interpreted": 2,
+        "reasoning": 2,
+        "none": 1
+      }
+    }
+  },
+  {
+    "id": "tidewater-02",
+    "title": "Software docs: how backups are encrypted",
+    "blurb": "Sensible conclusions, clearly separated from what the docs actually say.",
+    "language": "en",
+    "labelledBy": "hand",
+    "sources": [
+      {
+        "id": "tidewater-readme",
+        "title": "Tidewater README",
+        "text": "Tidewater is a command-line tool for encrypted, incremental backups. It is written in Rust and released under the Apache 2.0 licence. Version 2.4 is the current stable release.\n\nInstall it with `cargo install tidewater` or download a binary from the releases page. Binaries are provided for Linux, macOS and Windows. Run `tidewater init` to create a repository, then `tidewater backup <path>` to make a snapshot."
+      },
+      {
+        "id": "tidewater-design",
+        "title": "Tidewater design notes",
+        "text": "Each snapshot is split into chunks of 1 to 8 MiB using content-defined chunking, so unchanged data is stored only once. Chunks are encrypted with AES-256-GCM before they leave the machine. The key is derived from the repository password with Argon2id.\n\nRepositories can live on a local disk, an SFTP server or any S3-compatible object store. Tidewater keeps 7 daily, 4 weekly and 12 monthly snapshots by default when `tidewater prune` runs. Restores can target a single file or a whole snapshot."
+      }
+    ],
+    "result": {
+      "answer": "Tidewater stores data in chunks of 1 to 8 MiB. It uses content-defined chunking, so unchanged data is stored only once. This makes repeated backups of large, mostly unchanged folders cheap in storage. Chunks are encrypted with AES-256-GCM before they leave your machine. The storage provider therefore never sees your unencrypted data. The encryption key comes from your repository password via Argon2id. If you lose the password, your backups can't be recovered. Tidewater compresses every chunk with zstd before encrypting it. Chunks are encrypted with ChaCha20-Poly1305. Want me to explain how content-defined chunking works?",
+      "model": "hand-labelled",
+      "version": "0.0.0",
+      "claims": [
+        {
+          "id": "c0",
+          "start": 0,
+          "end": 46,
+          "text": "Tidewater stores data in chunks of 1 to 8 MiB.",
+          "label": "sourced",
+          "evidence": [
+            {
+              "sourceId": "tidewater-design",
+              "passageId": "tidewater-design#p0",
+              "quote": "chunks of 1 to 8 MiB using content-defined chunking, so unchanged data is stored",
+              "context": {
+                "before": "Each snapshot is split into ",
+                "after": " only once."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c1",
+          "start": 47,
+          "end": 119,
+          "text": "It uses content-defined chunking, so unchanged data is stored only once.",
+          "label": "sourced",
+          "evidence": [
+            {
+              "sourceId": "tidewater-design",
+              "passageId": "tidewater-design#p0",
+              "quote": "chunks of 1 to 8 MiB using content-defined chunking, so unchanged data is stored only once",
+              "context": {
+                "before": "Each snapshot is split into ",
+                "after": "."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c2",
+          "start": 120,
+          "end": 200,
+          "text": "This makes repeated backups of large, mostly unchanged folders cheap in storage.",
+          "label": "interpreted",
+          "evidence": [
+            {
+              "sourceId": "tidewater-design",
+              "passageId": "tidewater-design#p0",
+              "quote": "unchanged",
+              "context": {
+                "before": "Each snapshot is split into chunks of 1 to 8 MiB using content-defined chunking, so ",
+                "after": " data is stored only once."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c3",
+          "start": 201,
+          "end": 270,
+          "text": "Chunks are encrypted with AES-256-GCM before they leave your machine.",
+          "label": "sourced",
+          "evidence": [
+            {
+              "sourceId": "tidewater-design",
+              "passageId": "tidewater-design#p0",
+              "quote": "Chunks are encrypted with AES-256-GCM before they leave the machine",
+              "context": {
+                "before": "",
+                "after": "."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c4",
+          "start": 271,
+          "end": 335,
+          "text": "The storage provider therefore never sees your unencrypted data.",
+          "label": "interpreted",
+          "evidence": [
+            {
+              "sourceId": "tidewater-design",
+              "passageId": "tidewater-design#p0",
+              "quote": "data",
+              "context": {
+                "before": "Each snapshot is split into chunks of 1 to 8 MiB using content-defined chunking, so unchanged ",
+                "after": " is stored only once."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c5",
+          "start": 336,
+          "end": 404,
+          "text": "The encryption key comes from your repository password via Argon2id.",
+          "label": "sourced",
+          "evidence": [
+            {
+              "sourceId": "tidewater-design",
+              "passageId": "tidewater-design#p0",
+              "quote": "key is derived from the repository password with Argon2id",
+              "context": {
+                "before": "The ",
+                "after": "."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c6",
+          "start": 405,
+          "end": 463,
+          "text": "If you lose the password, your backups can't be recovered.",
+          "label": "interpreted",
+          "evidence": [
+            {
+              "sourceId": "tidewater-design",
+              "passageId": "tidewater-design#p0",
+              "quote": "password",
+              "context": {
+                "before": "The key is derived from the repository ",
+                "after": " with Argon2id."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c7",
+          "start": 464,
+          "end": 528,
+          "text": "Tidewater compresses every chunk with zstd before encrypting it.",
+          "label": "reasoning",
+          "evidence": [],
+          "confidence": 1
+        },
+        {
+          "id": "c8",
+          "start": 529,
+          "end": 573,
+          "text": "Chunks are encrypted with ChaCha20-Poly1305.",
+          "label": "reasoning",
+          "evidence": [
+            {
+              "sourceId": "tidewater-design",
+              "passageId": "tidewater-design#p0",
+              "quote": "Each snapshot is split into chunks of 1 to 8 MiB using content-defined chunking, so unchanged data is stored only once."
+            }
+          ],
+          "conflict": true,
+          "confidence": 1
+        },
+        {
+          "id": "c9",
+          "start": 574,
+          "end": 628,
+          "text": "Want me to explain how content-defined chunking works?",
+          "label": "none",
+          "evidence": [],
+          "confidence": 1
+        }
+      ],
+      "summary": {
+        "sourced": 4,
+        "interpreted": 3,
+        "reasoning": 2,
+        "none": 1
+      }
+    }
+  },
+  {
+    "id": "bremen-01",
+    "title": "Auf Deutsch: der Bremer Roland",
+    "blurb": "German answers work the same way, with German labels.",
+    "language": "de",
+    "labelledBy": "hand",
+    "sources": [
+      {
+        "id": "roland",
+        "title": "Der Bremer Roland",
+        "text": "Der Bremer Roland ist eine Statue auf dem Bremer Marktplatz. Die steinerne Figur wurde 1404 aufgestellt und ersetzte eine ältere Holzfigur, die 1366 verbrannt war. Sie ist mit Sockel etwa 10 Meter hoch.\n\nDer Roland gilt als Symbol der Freiheit und der Marktrechte der Stadt. Seit 2004 gehört er zusammen mit dem Rathaus zum Welterbe der UNESCO."
+      },
+      {
+        "id": "rathaus",
+        "title": "Das Bremer Rathaus",
+        "text": "Das Bremer Rathaus wurde von 1405 bis 1410 im gotischen Stil gebaut. Von 1595 bis 1612 erhielt es eine neue Fassade im Stil der Weserrenaissance. Im Rathaus sitzen der Senat und der Bürgermeister der Freien Hansestadt Bremen.\n\nIm Keller liegt der Bremer Ratskeller, einer der ältesten Weinkeller Deutschlands. Dort lagern heute rund 650 verschiedene deutsche Weine."
+      }
+    ],
+    "result": {
+      "answer": "Hier ist ein kurzer Überblick. Der Bremer Roland steht auf dem Marktplatz. Die steinerne Figur wurde 1404 aufgestellt. Sie ersetzte eine Holzfigur, die 1366 verbrannt war. Zwischen dem Brand und der neuen Figur lagen also fast 40 Jahre. Mit Sockel ist die Figur etwa 10 Meter hoch. Der Roland ist damit die größte Rolandfigur Deutschlands. Er steht für die Freiheit und die Marktrechte der Stadt. Sein Schwert zeigt auf das Rathaus. Seit 2004 gehört er zum Welterbe der UNESCO.",
+      "model": "hand-labelled",
+      "version": "0.0.0",
+      "claims": [
+        {
+          "id": "c0",
+          "start": 0,
+          "end": 30,
+          "text": "Hier ist ein kurzer Überblick.",
+          "label": "none",
+          "evidence": [],
+          "confidence": 1
+        },
+        {
+          "id": "c1",
+          "start": 31,
+          "end": 74,
+          "text": "Der Bremer Roland steht auf dem Marktplatz.",
+          "label": "sourced",
+          "evidence": [
+            {
+              "sourceId": "roland",
+              "passageId": "roland#p0",
+              "quote": "Bremer Roland ist eine Statue auf dem Bremer Marktplatz",
+              "context": {
+                "before": "Der ",
+                "after": "."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c2",
+          "start": 75,
+          "end": 118,
+          "text": "Die steinerne Figur wurde 1404 aufgestellt.",
+          "label": "sourced",
+          "evidence": [
+            {
+              "sourceId": "roland",
+              "passageId": "roland#p0",
+              "quote": "steinerne Figur wurde 1404 aufgestellt",
+              "context": {
+                "before": "Die ",
+                "after": " und ersetzte eine ältere Holzfigur, die 1366 verbrannt war."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c3",
+          "start": 119,
+          "end": 171,
+          "text": "Sie ersetzte eine Holzfigur, die 1366 verbrannt war.",
+          "label": "sourced",
+          "evidence": [
+            {
+              "sourceId": "roland",
+              "passageId": "roland#p0",
+              "quote": "ersetzte eine ältere Holzfigur, die 1366 verbrannt",
+              "context": {
+                "before": "Die steinerne Figur wurde 1404 aufgestellt und ",
+                "after": " war."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c4",
+          "start": 172,
+          "end": 236,
+          "text": "Zwischen dem Brand und der neuen Figur lagen also fast 40 Jahre.",
+          "label": "interpreted",
+          "evidence": [
+            {
+              "sourceId": "roland",
+              "passageId": "roland#p0",
+              "quote": "Figur",
+              "context": {
+                "before": "Die steinerne ",
+                "after": " wurde 1404 aufgestellt und ersetzte eine ältere Holzfigur, die 1366 verbrannt war."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c5",
+          "start": 237,
+          "end": 281,
+          "text": "Mit Sockel ist die Figur etwa 10 Meter hoch.",
+          "label": "sourced",
+          "evidence": [
+            {
+              "sourceId": "roland",
+              "passageId": "roland#p0",
+              "quote": "Sockel etwa 10 Meter hoch",
+              "context": {
+                "before": "Sie ist mit ",
+                "after": "."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c6",
+          "start": 282,
+          "end": 339,
+          "text": "Der Roland ist damit die größte Rolandfigur Deutschlands.",
+          "label": "reasoning",
+          "evidence": [],
+          "confidence": 1
+        },
+        {
+          "id": "c7",
+          "start": 340,
+          "end": 396,
+          "text": "Er steht für die Freiheit und die Marktrechte der Stadt.",
+          "label": "sourced",
+          "evidence": [
+            {
+              "sourceId": "roland",
+              "passageId": "roland#p1",
+              "quote": "Freiheit und der Marktrechte der Stadt",
+              "context": {
+                "before": "Der Roland gilt als Symbol der ",
+                "after": "."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c8",
+          "start": 397,
+          "end": 432,
+          "text": "Sein Schwert zeigt auf das Rathaus.",
+          "label": "reasoning",
+          "evidence": [],
+          "confidence": 1
+        },
+        {
+          "id": "c9",
+          "start": 433,
+          "end": 477,
+          "text": "Seit 2004 gehört er zum Welterbe der UNESCO.",
+          "label": "sourced",
+          "evidence": [
+            {
+              "sourceId": "roland",
+              "passageId": "roland#p1",
+              "quote": "Seit 2004 gehört er zusammen mit dem Rathaus zum Welterbe der UNESCO",
+              "context": {
+                "before": "",
+                "after": "."
+              }
+            }
+          ],
+          "confidence": 1
+        }
+      ],
+      "summary": {
+        "sourced": 6,
+        "interpreted": 1,
+        "reasoning": 2,
+        "none": 1
+      }
+    }
+  },
+  {
+    "id": "gdpr-03",
+    "title": "Regulation: GDPR fines",
+    "blurb": "Arithmetic on the sources counts as interpreted, not sourced.",
+    "language": "en",
+    "labelledBy": "hand",
+    "sources": [
+      {
+        "id": "gdpr-overview",
+        "title": "GDPR in brief",
+        "text": "The General Data Protection Regulation (GDPR) is a European Union law on the processing of personal data. It was adopted in April 2016 and has applied since 25 May 2018. It applies to organisations established in the EU, and also to organisations outside the EU that offer goods or services to people in the EU or monitor their behaviour.\n\nPersonal data means any information relating to an identified or identifiable natural person. Processing needs one of six legal bases, such as consent, a contract or a legitimate interest."
+      },
+      {
+        "id": "gdpr-rights",
+        "title": "Rights and enforcement under the GDPR",
+        "text": "People have the right to access their data, to have it corrected, to have it erased in certain cases and to receive it in a portable format. Organisations must report certain personal data breaches to the supervisory authority within 72 hours of becoming aware of them.\n\nFines can reach 20 million euros or 4 percent of a company's worldwide annual turnover, whichever is higher. Each EU member state has at least one independent supervisory authority that enforces the regulation."
+      }
+    ],
+    "result": {
+      "answer": "GDPR fines can be very large. The maximum is 20 million euros or 4 percent of worldwide annual turnover, whichever is higher. For a company with 1 billion euros in turnover, the cap would be 40 million euros. Small companies can never be fined more than 20 million euros. The largest fine so far was imposed on a social media company. Fines are set by the national supervisory authorities. Fines can reach 10 percent of annual turnover. The regulation applies to organisations both inside and outside the EU. Most companies appoint a data protection officer to manage compliance. In short, the GDPR combines broad reach with strong penalties.",
+      "model": "hand-labelled",
+      "version": "0.0.0",
+      "claims": [
+        {
+          "id": "c0",
+          "start": 0,
+          "end": 29,
+          "text": "GDPR fines can be very large.",
+          "label": "interpreted",
+          "evidence": [
+            {
+              "sourceId": "gdpr-rights",
+              "passageId": "gdpr-rights#p1",
+              "quote": "Fines",
+              "context": {
+                "before": "",
+                "after": " can reach 20 million euros or 4 percent of a company's worldwide annual turnover, whichever is higher."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c1",
+          "start": 30,
+          "end": 125,
+          "text": "The maximum is 20 million euros or 4 percent of worldwide annual turnover, whichever is higher.",
+          "label": "sourced",
+          "evidence": [
+            {
+              "sourceId": "gdpr-rights",
+              "passageId": "gdpr-rights#p1",
+              "quote": "20 million euros or 4 percent of a company's worldwide annual turnover, whichever is higher",
+              "context": {
+                "before": "Fines can reach ",
+                "after": "."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c2",
+          "start": 126,
+          "end": 208,
+          "text": "For a company with 1 billion euros in turnover, the cap would be 40 million euros.",
+          "label": "interpreted",
+          "evidence": [
+            {
+              "sourceId": "gdpr-rights",
+              "passageId": "gdpr-rights#p1",
+              "quote": "million euros or 4 percent of a company's worldwide annual turnover",
+              "context": {
+                "before": "Fines can reach 20 ",
+                "after": ", whichever is higher."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c3",
+          "start": 209,
+          "end": 271,
+          "text": "Small companies can never be fined more than 20 million euros.",
+          "label": "interpreted",
+          "evidence": [
+            {
+              "sourceId": "gdpr-rights",
+              "passageId": "gdpr-rights#p1",
+              "quote": "Fines can reach 20 million euros or 4 percent of a company's",
+              "context": {
+                "before": "",
+                "after": " worldwide annual turnover, whichever is higher."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c4",
+          "start": 272,
+          "end": 334,
+          "text": "The largest fine so far was imposed on a social media company.",
+          "label": "reasoning",
+          "evidence": [],
+          "confidence": 1
+        },
+        {
+          "id": "c5",
+          "start": 335,
+          "end": 389,
+          "text": "Fines are set by the national supervisory authorities.",
+          "label": "interpreted",
+          "evidence": [
+            {
+              "sourceId": "gdpr-rights",
+              "passageId": "gdpr-rights#p1",
+              "quote": "supervisory authority",
+              "context": {
+                "before": "Each EU member state has at least one independent ",
+                "after": " that enforces the regulation."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c6",
+          "start": 390,
+          "end": 436,
+          "text": "Fines can reach 10 percent of annual turnover.",
+          "label": "reasoning",
+          "evidence": [
+            {
+              "sourceId": "gdpr-rights",
+              "passageId": "gdpr-rights#p1",
+              "quote": "Fines can reach 20 million euros or 4 percent of a company's worldwide annual turnover, whichever is higher."
+            }
+          ],
+          "conflict": true,
+          "confidence": 1
+        },
+        {
+          "id": "c7",
+          "start": 437,
+          "end": 508,
+          "text": "The regulation applies to organisations both inside and outside the EU.",
+          "label": "interpreted",
+          "evidence": [
+            {
+              "sourceId": "gdpr-overview",
+              "passageId": "gdpr-overview#p0",
+              "quote": "applies to organisations established in the EU, and also to organisations outside the EU that offer goods or services to people in the EU",
+              "context": {
+                "before": "It ",
+                "after": " or monitor their behaviour."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c8",
+          "start": 509,
+          "end": 579,
+          "text": "Most companies appoint a data protection officer to manage compliance.",
+          "label": "reasoning",
+          "evidence": [],
+          "confidence": 1
+        },
+        {
+          "id": "c9",
+          "start": 580,
+          "end": 642,
+          "text": "In short, the GDPR combines broad reach with strong penalties.",
+          "label": "interpreted",
+          "evidence": [
+            {
+              "sourceId": "gdpr-overview",
+              "passageId": "gdpr-overview#p0",
+              "quote": "GDPR",
+              "context": {
+                "before": "The General Data Protection Regulation (",
+                "after": ") is a European Union law on the processing of personal data."
+              }
+            },
+            {
+              "sourceId": "gdpr-rights",
+              "passageId": "gdpr-rights#p1",
+              "quote": "reach",
+              "context": {
+                "before": "Fines can ",
+                "after": " 20 million euros or 4 percent of a company's worldwide annual turnover, whichever is higher."
+              }
+            }
+          ],
+          "confidence": 1
+        }
+      ],
+      "summary": {
+        "sourced": 1,
+        "interpreted": 6,
+        "reasoning": 3,
+        "none": 0
+      }
+    }
+  },
+  {
+    "id": "tidewater-01",
+    "title": "Software docs: getting started",
+    "blurb": "Lists work too: every item gets its own label.",
+    "language": "en",
+    "labelledBy": "hand",
+    "sources": [
+      {
+        "id": "tidewater-readme",
+        "title": "Tidewater README",
+        "text": "Tidewater is a command-line tool for encrypted, incremental backups. It is written in Rust and released under the Apache 2.0 licence. Version 2.4 is the current stable release.\n\nInstall it with `cargo install tidewater` or download a binary from the releases page. Binaries are provided for Linux, macOS and Windows. Run `tidewater init` to create a repository, then `tidewater backup <path>` to make a snapshot."
+      },
+      {
+        "id": "tidewater-design",
+        "title": "Tidewater design notes",
+        "text": "Each snapshot is split into chunks of 1 to 8 MiB using content-defined chunking, so unchanged data is stored only once. Chunks are encrypted with AES-256-GCM before they leave the machine. The key is derived from the repository password with Argon2id.\n\nRepositories can live on a local disk, an SFTP server or any S3-compatible object store. Tidewater keeps 7 daily, 4 weekly and 12 monthly snapshots by default when `tidewater prune` runs. Restores can target a single file or a whole snapshot."
+      }
+    ],
+    "result": {
+      "answer": "Tidewater is a command-line tool for encrypted, incremental backups. It is written in Rust. It is released under the MIT licence. The current stable release is version 2.4. You can install it with cargo or download a prebuilt binary. Binaries exist for Linux, macOS and Windows. Because binaries are provided, you don't need a Rust toolchain to use it. Run tidewater init first to create a repository. Tidewater also has a graphical interface for desktop users. Here are the basic commands:\n- tidewater backup makes a snapshot of a path\n- tidewater prune removes old snapshots",
+      "model": "hand-labelled",
+      "version": "0.0.0",
+      "claims": [
+        {
+          "id": "c0",
+          "start": 0,
+          "end": 68,
+          "text": "Tidewater is a command-line tool for encrypted, incremental backups.",
+          "label": "sourced",
+          "evidence": [
+            {
+              "sourceId": "tidewater-readme",
+              "passageId": "tidewater-readme#p0",
+              "quote": "Tidewater is a command-line tool for encrypted, incremental backups",
+              "context": {
+                "before": "",
+                "after": "."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c1",
+          "start": 69,
+          "end": 91,
+          "text": "It is written in Rust.",
+          "label": "sourced",
+          "evidence": [
+            {
+              "sourceId": "tidewater-readme",
+              "passageId": "tidewater-readme#p0",
+              "quote": "written in Rust",
+              "context": {
+                "before": "It is ",
+                "after": " and released under the Apache 2.0 licence."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c2",
+          "start": 92,
+          "end": 129,
+          "text": "It is released under the MIT licence.",
+          "label": "reasoning",
+          "evidence": [
+            {
+              "sourceId": "tidewater-readme",
+              "passageId": "tidewater-readme#p0",
+              "quote": "It is written in Rust and released under the Apache 2.0 licence."
+            }
+          ],
+          "conflict": true,
+          "confidence": 1
+        },
+        {
+          "id": "c3",
+          "start": 130,
+          "end": 172,
+          "text": "The current stable release is version 2.4.",
+          "label": "sourced",
+          "evidence": [
+            {
+              "sourceId": "tidewater-readme",
+              "passageId": "tidewater-readme#p0",
+              "quote": "Version 2.4 is the current stable release",
+              "context": {
+                "before": "",
+                "after": "."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c4",
+          "start": 173,
+          "end": 233,
+          "text": "You can install it with cargo or download a prebuilt binary.",
+          "label": "sourced",
+          "evidence": [
+            {
+              "sourceId": "tidewater-readme",
+              "passageId": "tidewater-readme#p1",
+              "quote": "Install it with `cargo install tidewater` or download a binary",
+              "context": {
+                "before": "",
+                "after": " from the releases page."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c5",
+          "start": 234,
+          "end": 278,
+          "text": "Binaries exist for Linux, macOS and Windows.",
+          "label": "sourced",
+          "evidence": [
+            {
+              "sourceId": "tidewater-readme",
+              "passageId": "tidewater-readme#p1",
+              "quote": "Binaries are provided for Linux, macOS and Windows",
+              "context": {
+                "before": "",
+                "after": "."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c6",
+          "start": 279,
+          "end": 352,
+          "text": "Because binaries are provided, you don't need a Rust toolchain to use it.",
+          "label": "interpreted",
+          "evidence": [
+            {
+              "sourceId": "tidewater-readme",
+              "passageId": "tidewater-readme#p1",
+              "quote": "Binaries are provided",
+              "context": {
+                "before": "",
+                "after": " for Linux, macOS and Windows."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c7",
+          "start": 353,
+          "end": 401,
+          "text": "Run tidewater init first to create a repository.",
+          "label": "sourced",
+          "evidence": [
+            {
+              "sourceId": "tidewater-readme",
+              "passageId": "tidewater-readme#p1",
+              "quote": "Run `tidewater init` to create a repository, then `tidewater",
+              "context": {
+                "before": "",
+                "after": " backup <path>` to make a snapshot."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c8",
+          "start": 402,
+          "end": 461,
+          "text": "Tidewater also has a graphical interface for desktop users.",
+          "label": "reasoning",
+          "evidence": [],
+          "confidence": 1
+        },
+        {
+          "id": "c9",
+          "start": 462,
+          "end": 490,
+          "text": "Here are the basic commands:",
+          "label": "none",
+          "evidence": [],
+          "confidence": 1
+        },
+        {
+          "id": "c10",
+          "start": 493,
+          "end": 536,
+          "text": "tidewater backup makes a snapshot of a path",
+          "label": "sourced",
+          "evidence": [
+            {
+              "sourceId": "tidewater-readme",
+              "passageId": "tidewater-readme#p1",
+              "quote": "tidewater init` to create a repository, then `tidewater backup <path>` to make a snapshot",
+              "context": {
+                "before": "Run `",
+                "after": "."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c11",
+          "start": 539,
+          "end": 576,
+          "text": "tidewater prune removes old snapshots",
+          "label": "interpreted",
+          "evidence": [
+            {
+              "sourceId": "tidewater-design",
+              "passageId": "tidewater-design#p1",
+              "quote": "Tidewater keeps 7 daily, 4 weekly and 12 monthly snapshots by default when `tidewater prune",
+              "context": {
+                "before": "",
+                "after": "` runs."
+              }
+            }
+          ],
+          "confidence": 1
+        }
+      ],
+      "summary": {
+        "sourced": 7,
+        "interpreted": 2,
+        "reasoning": 2,
+        "none": 1
+      }
+    }
+  },
+  {
+    "id": "bad-answer",
+    "title": "A confident answer that's mostly made up",
+    "blurb": "Sounds certain, but most of it isn't in the sources.",
+    "language": "en",
+    "labelledBy": "hand",
+    "sources": [
+      {
+        "id": "hanse-origins",
+        "title": "The Hanseatic League: origins",
+        "text": "The Hanseatic League was an association of merchant guilds and market towns in northern Europe. It grew out of agreements between German merchants in the twelfth and thirteenth centuries. Lübeck, founded in 1143 and refounded in 1159, became its leading city. At its height the league linked close to 200 towns, from the Baltic coast to the North Sea.\n\nThe league had no army and no permanent government. Its main body was the Hanseatic Diet, a meeting of town delegates that first gathered in 1356. Decisions of the Diet were not binding unless a town's own council agreed to them."
+      },
+      {
+        "id": "hanse-trade",
+        "title": "Trade in the Hanseatic world",
+        "text": "Hanseatic merchants traded furs and wax from Novgorod, grain from Prussia, fish from Norway and cloth from Flanders. They ran four large foreign trading posts, called Kontore, in Bruges, London, Bergen and Novgorod. The London Kontor was known as the Steelyard.\n\nThe cog, a broad single-masted ship, carried most of this trade. A cog could hold up to about 200 tonnes of cargo. From the fifteenth century the league lost ground to Dutch and English traders and to stronger territorial states. The last Diet met in 1669."
+      }
+    ],
+    "result": {
+      "answer": "The Hanseatic League was founded in 1241 by a treaty between Lübeck and Hamburg. It was led by an elected president who served for life. Its army defeated Denmark in several wars. At its height it linked close to 200 towns. Members paid a fixed annual tax to Lübeck. The league collapsed suddenly in 1500.",
+      "model": "hand-labelled",
+      "version": "0.0.0",
+      "claims": [
+        {
+          "id": "c0",
+          "start": 0,
+          "end": 80,
+          "text": "The Hanseatic League was founded in 1241 by a treaty between Lübeck and Hamburg.",
+          "label": "reasoning",
+          "evidence": [],
+          "confidence": 1
+        },
+        {
+          "id": "c1",
+          "start": 81,
+          "end": 136,
+          "text": "It was led by an elected president who served for life.",
+          "label": "reasoning",
+          "evidence": [],
+          "conflict": true,
+          "confidence": 1
+        },
+        {
+          "id": "c2",
+          "start": 137,
+          "end": 179,
+          "text": "Its army defeated Denmark in several wars.",
+          "label": "reasoning",
+          "evidence": [
+            {
+              "sourceId": "hanse-origins",
+              "passageId": "hanse-origins#p2",
+              "quote": "The league had no army and no permanent government."
+            }
+          ],
+          "conflict": true,
+          "confidence": 1
+        },
+        {
+          "id": "c3",
+          "start": 180,
+          "end": 223,
+          "text": "At its height it linked close to 200 towns.",
+          "label": "sourced",
+          "evidence": [
+            {
+              "sourceId": "hanse-origins",
+              "passageId": "hanse-origins#p1",
+              "quote": "height the league linked close to 200 towns",
+              "context": {
+                "before": "At its ",
+                "after": ", from the Baltic coast to the North Sea."
+              }
+            }
+          ],
+          "confidence": 1
+        },
+        {
+          "id": "c4",
+          "start": 224,
+          "end": 266,
+          "text": "Members paid a fixed annual tax to Lübeck.",
+          "label": "reasoning",
+          "evidence": [],
+          "confidence": 1
+        },
+        {
+          "id": "c5",
+          "start": 267,
+          "end": 305,
+          "text": "The league collapsed suddenly in 1500.",
+          "label": "reasoning",
+          "evidence": [
+            {
+              "sourceId": "hanse-trade",
+              "passageId": "hanse-trade#p1",
+              "quote": "From the fifteenth century the league lost ground to Dutch and English traders and to stronger territorial states."
+            }
+          ],
+          "conflict": true,
+          "confidence": 1
+        }
+      ],
+      "summary": {
+        "sourced": 1,
+        "interpreted": 0,
+        "reasoning": 5,
+        "none": 0
+      }
+    }
+  }
+]

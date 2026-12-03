@@ -1,0 +1,97 @@
+---
+// Netlify Forms picks this form up from the built HTML (form detection must be on for the
+// site), stores submissions and shows them in the Netlify dashboard. Both language versions
+// post to the same form, "pilot"; the hidden `lang` field says which page it came from.
+type Props = { lang: "en" | "de" };
+const { lang } = Astro.props;
+const de = lang === "de";
+const t = de
+  ? {
+      name: "Name",
+      email: "E-Mail",
+      role: "Tätigkeit",
+      roles: [
+        "Bausachverständige/r",
+        "Andere Sachverständige/r",
+        "Kanzlei oder Beratung",
+        "Anderes",
+      ],
+      org: "Büro oder Organisation (optional)",
+      reports: "Welche Gutachten schreiben Sie, und wo kostet es heute am meisten Zeit? (optional)",
+      consent:
+        "Ich bin einverstanden, dass meine Angaben genutzt werden, um mich zum Pilot zu kontaktieren.",
+      privacy: "Datenschutzerklärung",
+      privacyHref: "/datenschutz",
+      submit: "Interesse melden",
+      action: "/de/pilot/danke",
+    }
+  : {
+      name: "Name",
+      email: "Email",
+      role: "What you do",
+      roles: [
+        "Building surveyor",
+        "Other expert witness or assessor",
+        "Law or advisory firm",
+        "Something else",
+      ],
+      org: "Firm or organisation (optional)",
+      reports: "Which reports do you write, and where does the time go today? (optional)",
+      consent: "I agree that my details are used to contact me about the pilot.",
+      privacy: "Privacy policy",
+      privacyHref: "/privacy",
+      submit: "Register interest",
+      action: "/pilot/thanks",
+    };
+---
+
+<form
+  name="pilot"
+  method="POST"
+  action={t.action}
+  data-netlify="true"
+  netlify-honeypot="company-website"
+  class="pilot-form"
+>
+  <input type="hidden" name="form-name" value="pilot" />
+  <input type="hidden" name="lang" value={lang} />
+  <p class="honeypot" aria-hidden="true">
+    <label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off" /></label>
+  </p>
+
+  <div class="row">
+    <div class="field">
+      <label for="pilot-name">{t.name}</label>
+      <input id="pilot-name" name="name" required autocomplete="name" />
+    </div>
+    <div class="field">
+      <label for="pilot-email">{t.email}</label>
+      <input id="pilot-email" name="email" type="email" required autocomplete="email" />
+    </div>
+  </div>
+  <div class="row">
+    <div class="field">
+      <label for="pilot-role">{t.role}</label>
+      <select id="pilot-role" name="role" required>
+        {t.roles.map((r) => <option>{r}</option>)}
+      </select>
+    </div>
+    <div class="field">
+      <label for="pilot-org">{t.org}</label>
+      <input id="pilot-org" name="organisation" autocomplete="organization" />
+    </div>
+  </div>
+  <div class="field">
+    <label for="pilot-reports">{t.reports}</label>
+    <textarea id="pilot-reports" name="reports" rows="4"></textarea>
+  </div>
+  <div class="consent">
+    <input id="pilot-consent" name="consent" type="checkbox" value="yes" required />
+    <label for="pilot-consent">
+      {t.consent} <a href={t.privacyHref}>{t.privacy}</a>
+    </label>
+  </div>
+  <div>
+    <button class="button" type="submit">{t.submit}</button>
+  </div>
+</form>

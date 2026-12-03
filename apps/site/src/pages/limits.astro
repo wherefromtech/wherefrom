@@ -1,0 +1,47 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  title="Evaluation limits"
+  description="What Wherefrom can't do, and what its accuracy numbers don't tell you."
+>
+  <div class="prose">
+    <h1>Evaluation limits</h1>
+    <p class="lead">
+      Wherefrom is an aid for readers, not a guarantee. Here is what it can't do, and what the
+      accuracy numbers don't show.
+    </p>
+
+    <h2>What the labels mean, and don't</h2>
+    <ul>
+      <li><strong>Support, not truth.</strong> A label says whether your sources back a sentence. A sourced sentence is only as true as its source; an AI-reasoning sentence may still be correct.</li>
+      <li><strong>Only the sources you pass in.</strong> If the right source isn't included, a correct sentence will be labelled AI reasoning.</li>
+      <li><strong>The line between sourced and interpreted is a judgement.</strong> Paraphrases, unit conversions and summaries sit near it. Wherefrom leans to the weaker label when in doubt.</li>
+      <li><strong>Sentence by sentence.</strong> A sentence that mixes a sourced fact with an invented one gets one label for both.</li>
+    </ul>
+
+    <h2>Where it can go wrong</h2>
+    <ul>
+      <li><strong>Retrieval misses.</strong> Passages are found by keyword ranking. A sentence that shares no words with its source (heavy paraphrase, a different language) can miss its passage. It then borrows the passages of the sentence before it, or of the whole answer, but may still be under-labelled.</li>
+      <li><strong>The model judges.</strong> The label comes from the model you choose. Code verifies quotes and numbers, but it can't verify the model's reading of meaning.</li>
+      <li><strong>Number checks are literal.</strong> "120 staff" and "a hundred and twenty staff" don't match, so the second is labelled interpreted at best.</li>
+      <li><strong>Splitting.</strong> Unusual abbreviations or formatting can split a sentence in the wrong place.</li>
+    </ul>
+
+    <h2>What the test set doesn't cover</h2>
+    <ul>
+      <li>It is small: twelve answers and 122 sentences, written for the purpose. Real answers are messier.</li>
+      <li>Only English and German are measured.</li>
+      <li>Long documents, tables, code and PDFs with layout are not in it.</li>
+      <li>Results differ by model and change when providers update their models.</li>
+    </ul>
+
+    <h2>How to use it responsibly</h2>
+    <ul>
+      <li>Show the labels as guidance for readers, with the quotes, so people can check for themselves.</li>
+      <li>Don't hide or block answers based on labels alone.</li>
+      <li>Measure on your own data with <code>wherefrom eval</code> before relying on it in high-stakes settings.</li>
+    </ul>
+  </div>
+</Base>

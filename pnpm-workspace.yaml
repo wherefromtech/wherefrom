@@ -1,0 +1,9 @@
+packages:
+  - "packages/*"
+  - "apps/*"
+
+onlyBuiltDependencies:
+  - esbuild
+
+# Run package scripts through pnpm's cross-platform shell, so `VAR=1 command` works on Windows.
+shellEmulator: true

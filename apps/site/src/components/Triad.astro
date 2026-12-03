@@ -1,0 +1,10 @@
+---
+type Props = { size?: number };
+const { size = 30 } = Astro.props;
+---
+
+<svg class="triad" width={size} height={(size * 26) / 75} viewBox="0 0 75 26" aria-hidden="true">
+  <circle class="s" cx="12" cy="13" r="8"></circle>
+  <rect class="i" x="31.5" y="7.5" width="11" height="11" transform="rotate(45 37 13)"></rect>
+  <circle class="r" cx="62" cy="13" r="6.75" fill="none" stroke-width="3"></circle>
+</svg>

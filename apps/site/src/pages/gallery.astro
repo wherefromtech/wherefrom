@@ -1,0 +1,53 @@
+---
+import Example from "../components/Example.tsx";
+import { gallery } from "../data/gallery";
+import Base from "../layouts/Base.astro";
+
+const byHand = gallery.some((g) => g.labelledBy === "hand");
+---
+
+<Base
+  title="Examples"
+  description="Real AI answers labelled by Wherefrom: sourced, interpreted and AI reasoning, with the quote behind every label."
+>
+  <h1>Examples</h1>
+  <p class="prose lead">
+    Answers labelled sentence by sentence. Hover, tap or tab to a sentence to see its label, the
+    quote behind it and its source. Open "Sources" under each example to check for yourself.
+  </p>
+  {
+    byHand && (
+      <p class="note prose">
+        These examples are currently hand-labelled. Model-labelled versions replace them before
+        v0.1 ships.
+      </p>
+    )
+  }
+
+  {
+    gallery.map((item) => (
+      <section class="example" id={item.id}>
+        <header class="example-head">
+          <h2>{item.title}</h2>
+          <span class="badge">
+            {item.labelledBy === "model" ? item.result.model : "hand-labelled"}
+          </span>
+          <p>{item.blurb}</p>
+        </header>
+        <Example client:visible result={item.result} sources={item.sources} locale={item.language} />
+        <details class="sources">
+          <summary>
+            {item.language === "de" ? "Quellen" : "Sources"} ({item.sources.length})
+          </summary>
+          {item.sources.map((source) => (
+            <article>
+              <strong>{source.title ?? source.id}</strong>
+              {"\n"}
+              {source.text}
+            </article>
+          ))}
+        </details>
+      </section>
+    ))
+  }
+</Base>

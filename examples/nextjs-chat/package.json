@@ -1,0 +1,23 @@
+{
+  "name": "wherefrom-example-nextjs-chat",
+  "private": true,
+  "description": "Chat over documents with Next.js: every answer shows where each sentence comes from.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@wherefromtech/core": "^0.1.0",
+    "@wherefromtech/react": "^0.1.0",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^5.9.3"
+  }
+}
