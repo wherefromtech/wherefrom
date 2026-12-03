@@ -4,7 +4,7 @@
 
 Please don't open a public issue. Report it privately through
 [GitHub security advisories](https://github.com/wherefromtech/wherefrom/security/advisories/new)
-or by email to security@wherefrom.tech. You'll get a reply within a week.
+or by email to info@wherefrom.net with "Security" in the subject. You'll get a reply within a week.
 
 ## How Wherefrom handles data
 

@@ -1,27 +1,19 @@
 ---
 import { Code } from "astro:components";
-import { triadDark, triadLight } from "../code/themes";
+import { triadDark } from "../code/themes";
 
 type Props = {
   code: string;
   lang: "ts" | "tsx" | "css" | "json" | "sh";
-  /** Always dark, for dark sections of the page. */
-  dark?: boolean;
+  /** Label for the copy button, e.g. "Kopieren" on German pages. */
+  copy?: string;
+  copied?: string;
 };
 
-const { code, lang, dark = false } = Astro.props;
+const { code, lang, copy = "Copy", copied = "Copied" } = Astro.props;
 ---
 
-{
-  dark ? (
-    <Code code={code} lang={lang} theme={triadDark} class="code" />
-  ) : (
-    <Code
-      code={code}
-      lang={lang}
-      themes={{ light: triadLight, dark: triadDark }}
-      defaultColor={false}
-      class="code"
-    />
-  )
-}
+<div class="codewrap">
+  <Code code={code} lang={lang} theme={triadDark} class="code" />
+  <button type="button" class="copy" data-copy="" data-done={copied}>{copy}</button>
+</div>

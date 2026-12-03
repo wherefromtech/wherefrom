@@ -1,5 +1,6 @@
 # Netlify builds the docs site from this repo. Connect the repo in Netlify, keep these defaults,
-# then add wherefrom.tech under Domain management.
+# then add wherefrom.tech under Domain management, and wherefrom.net as a domain alias (Netlify
+# redirects aliases to the primary domain).
 # The pilot form (/pilot, /de/pilot) uses Netlify Forms: turn on Forms > "Enable form detection"
 # once in the Netlify UI and redeploy, or submissions are dropped. Add a notification email under
 # Forms > Form notifications so new sign-ups reach you.

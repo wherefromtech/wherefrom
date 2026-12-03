@@ -1,0 +1,62 @@
+---
+/* Signature illustration: many sentences on the left, threads running to a few sources on the
+   right. Line style follows the labels: solid sourced, dashed interpreted, dotted AI reasoning,
+   which ends without a source. Decorative. */
+type Props = { height?: number; class?: string };
+const { height = 220, class: className } = Astro.props;
+
+const W = 1200;
+const H = height;
+let seed = 7;
+const rand = () => {
+  seed = (seed * 16807) % 2147483647;
+  return (seed - 1) / 2147483646;
+};
+const targets = [0.28, 0.5, 0.72].map((f) => f * H);
+const labels = [
+  "sourced",
+  "sourced",
+  "interpreted",
+  "sourced",
+  "reasoning",
+  "sourced",
+  "interpreted",
+  "reasoning",
+] as const;
+const threads = Array.from({ length: 22 }, (_, i) => {
+  const label = labels[i % labels.length] ?? "sourced";
+  const y0 = 10 + rand() * (H - 20);
+  const x0 = 40 + rand() * 260;
+  const ty = targets[Math.floor(rand() * targets.length)] ?? H / 2;
+  const x1 = label === "reasoning" ? 560 + rand() * 260 : W - 120;
+  const y1 = label === "reasoning" ? y0 + (rand() - 0.5) * 60 : ty;
+  const g = (x1 - x0) * 0.5;
+  return {
+    label,
+    d: `M ${x0.toFixed(0)} ${y0.toFixed(0)} C ${(x0 + g).toFixed(0)} ${y0.toFixed(0)}, ${(x1 - g).toFixed(0)} ${y1.toFixed(0)}, ${x1.toFixed(0)} ${y1.toFixed(0)}`,
+    x0,
+    y0,
+    x1,
+    y1,
+    delay: (rand() * 6).toFixed(2),
+  };
+});
+---
+
+<svg
+  class:list={["threads", className]}
+  viewBox={`0 0 ${W} ${H}`}
+  preserveAspectRatio="xMidYMid slice"
+  aria-hidden="true"
+>
+  {
+    threads.map((t) => (
+      <g data-label={t.label}>
+        <path d={t.d} style={`animation-delay: -${t.delay}s`} />
+        <circle cx={t.x0} cy={t.y0} r="2.5" />
+        {t.label === "reasoning" ? <circle class="end" cx={t.x1} cy={t.y1} r="3" /> : null}
+      </g>
+    ))
+  }
+  {targets.map((y) => <rect class="target" x={W - 120} y={y - 9} width="80" height="18" rx="3" />)}
+</svg>

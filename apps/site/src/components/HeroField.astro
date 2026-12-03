@@ -1,0 +1,147 @@
+---
+/* The hero background: a faint grid, slow drifting points and passage fragments, and a pointer
+   ring with coordinates. Decorative only; it stops when off screen and for reduced motion. */
+---
+
+<div class="hfield" aria-hidden="true">
+  <canvas class="hfield-canvas"></canvas>
+  <div class="hfield-cursor"><span class="hfield-ring"></span><span class="hfield-xy">0000 / 0000</span></div>
+</div>
+
+<script>
+  const FRAGMENTS = ["[1]", "p. 12", "§ 5", "src:02", "“…”", "0.92", "1356", "quote ✓", "≠ 1143", "[3]"];
+  const COLORS = ["142 155 255", "242 182 48", "255 122 98"];
+
+  for (const field of document.querySelectorAll<HTMLElement>(".hfield")) {
+    const canvas = field.querySelector("canvas");
+    const ctx = canvas?.getContext("2d");
+    const host = field.parentElement;
+    if (!canvas || !ctx || !host) continue;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    type Dot = { x: number; y: number; vx: number; vy: number; c: string | null; f: string | null; p: number };
+    let dots: Dot[] = [];
+    let w = 0;
+    let h = 0;
+    let running = false;
+    let frame = 0;
+
+    const seed = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = field.clientWidth;
+      h = field.clientHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.round((w * h) / 16000);
+      dots = Array.from({ length: count }, (_, i) => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.12,
+        vy: (Math.random() - 0.5) * 0.12,
+        c: i % 9 === 0 ? (COLORS[i % 3] ?? null) : null,
+        f: i % 11 === 3 ? (FRAGMENTS[i % FRAGMENTS.length] ?? null) : null,
+        p: Math.random() * Math.PI * 2,
+      }));
+    };
+
+    const draw = (t: number) => {
+      ctx.clearRect(0, 0, w, h);
+      for (const d of dots) {
+        if (!still) {
+          d.x = (d.x + d.vx + w) % w;
+          d.y = (d.y + d.vy + h) % h;
+        }
+      }
+      // Coloured points pull a thin thread to their nearest coloured neighbour.
+      const coloured = dots.filter((d) => d.c);
+      for (const a of coloured) {
+        let best: Dot | null = null;
+        let bestDist = 220 * 220;
+        for (const b of coloured) {
+          if (a === b) continue;
+          const dist = (a.x - b.x) ** 2 + (a.y - b.y) ** 2;
+          if (dist < bestDist) {
+            bestDist = dist;
+            best = b;
+          }
+        }
+        if (best) {
+          ctx.strokeStyle = `rgb(${a.c} / ${0.18 * (1 - bestDist / (220 * 220))})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(best.x, best.y);
+          ctx.stroke();
+        }
+      }
+      ctx.font = "11px 'JetBrains Mono', monospace";
+      for (const d of dots) {
+        const pulse = still ? 0.6 : 0.5 + 0.5 * Math.sin(t / 1600 + d.p);
+        if (d.f) {
+          ctx.fillStyle = `rgb(154 160 171 / ${0.05 + 0.2 * pulse})`;
+          ctx.fillText(d.f, d.x + 6, d.y + 4);
+        }
+        ctx.fillStyle = d.c ? `rgb(${d.c} / ${0.35 + 0.45 * pulse})` : `rgb(154 160 171 / ${0.18 + 0.2 * pulse})`;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.c ? 1.8 : 1.1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    };
+
+    const loop = (t: number) => {
+      draw(t);
+      if (running) frame = requestAnimationFrame(loop);
+    };
+    const start = () => {
+      if (running || still) return;
+      running = true;
+      frame = requestAnimationFrame(loop);
+    };
+    const stop = () => {
+      running = false;
+      cancelAnimationFrame(frame);
+    };
+
+    seed();
+    draw(0);
+    new ResizeObserver(() => {
+      seed();
+      draw(performance.now());
+    }).observe(field);
+    new IntersectionObserver(([entry]) => (entry?.isIntersecting ? start() : stop())).observe(field);
+    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+
+    // Pointer ring with coordinates, for mouse and pen only.
+    const cursor = field.querySelector<HTMLElement>(".hfield-cursor");
+    const xy = field.querySelector<HTMLElement>(".hfield-xy");
+    if (cursor && xy && !still && window.matchMedia("(pointer: fine)").matches) {
+      let tx = 0;
+      let ty = 0;
+      let cx = 0;
+      let cy = 0;
+      let moving = false;
+      const follow = () => {
+        cx += (tx - cx) * 0.18;
+        cy += (ty - cy) * 0.18;
+        cursor.style.transform = `translate(${cx}px, ${cy}px)`;
+        if (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.5) requestAnimationFrame(follow);
+        else moving = false;
+      };
+      host.addEventListener("pointermove", (event) => {
+        const box = field.getBoundingClientRect();
+        tx = event.clientX - box.left;
+        ty = event.clientY - box.top;
+        xy.textContent = `${String(Math.round(tx)).padStart(4, "0")} / ${String(Math.round(ty)).padStart(4, "0")}`;
+        field.dataset.pointer = "on";
+        if (!moving) {
+          moving = true;
+          requestAnimationFrame(follow);
+        }
+      });
+      host.addEventListener("pointerleave", () => {
+        delete field.dataset.pointer;
+      });
+    }
+  }
+</script>

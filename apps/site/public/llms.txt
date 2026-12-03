@@ -42,3 +42,4 @@ const result = await labelAnswer({
 
 - [Source code](https://github.com/wherefromtech/wherefrom)
 - [Agent skill](https://github.com/wherefromtech/wherefrom/blob/main/skills/wherefrom/SKILL.md)
+- Contact: info@wherefrom.net (also at https://wherefrom.net)
