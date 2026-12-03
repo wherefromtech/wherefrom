@@ -8,5 +8,5 @@ in issues, pull requests, discussions or any other project space.
 
 ## Reporting
 
-Report unacceptable behaviour to the maintainer at conduct@wherefrom.tech. Reports are handled
+Report unacceptable behaviour to the maintainer at info@wherefrom.net. Reports are handled
 confidentially. The maintainer may remove content, or block people who break these rules.

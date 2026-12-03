@@ -1,0 +1,142 @@
+---
+/* "How it works" as a scroll story: the steps on one side, a small scene for the active step on
+   the other. Without JavaScript every scene is shown under its step. */
+const para = [
+  "The league had no army of its own.",
+  "Because it lacked a permanent government, the league depended on cooperation.",
+  "Historians often call it the first European free-trade area.",
+];
+let offset = 0;
+const pills = para.map((text) => {
+  const start = offset;
+  offset += text.length + 1;
+  return { text, start, end: start + text.length };
+});
+
+const steps = [
+  { title: "Split", text: "the answer into sentences, keeping exact character offsets." },
+  {
+    title: "Find",
+    text: "the best passages per sentence with keyword ranking. No embeddings, no extra service.",
+  },
+  { title: "Judge", text: "every sentence in one call to the model you choose." },
+  {
+    title: "Verify",
+    text: "quotes must appear in the passage and numbers must match, or the label is weakened.",
+  },
+  { title: "Show", text: "it with the component, or store the JSON and render it later." },
+];
+---
+
+<div class="pipe" data-step="1">
+  <ol class="pipe-steps">
+    {
+      steps.map((step, i) => (
+        <li data-step={i + 1}>
+          <span class="pipe-num">{String(i + 1).padStart(2, "0")}</span>
+          <span>
+            <b>{step.title}</b> {step.text}
+          </span>
+        </li>
+      ))
+    }
+  </ol>
+
+  <div class="pipe-visual" aria-hidden="true">
+    <div class="pipe-rail">{steps.map((s, i) => <span data-step={i + 1}>{s.title}</span>)}</div>
+
+    <div class="scene" data-scene="1">
+      <p class="sc-para">{para.join(" ")}</p>
+      <div class="sc-pills">
+        {
+          pills.map((p, i) => (
+            <span class="sc-pill" style={`--i:${i}`}>
+              <span class="sc-off">
+                {p.start}–{p.end}
+              </span>
+              {p.text}
+            </span>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="scene" data-scene="2">
+      <span class="sc-pill sc-query">At its peak, close to 200 towns belonged to the network.</span>
+      <ul class="sc-rank">
+        {
+          [
+            { t: "At its height the league linked close to 200 towns…", s: 0.92, keep: true },
+            { t: "Lübeck, founded in 1143 and refounded in 1159…", s: 0.61, keep: true },
+            { t: "The cog, a broad single-masted ship, carried…", s: 0.24, keep: false },
+            { t: "They ran four large foreign trading posts…", s: 0.11, keep: false },
+          ].map((r, i) => (
+            <li class:list={{ keep: r.keep }} style={`--w:${r.s};--i:${i}`}>
+              <span class="sc-text">{r.t}</span>
+              <span class="sc-bar">
+                <span />
+              </span>
+              <span class="sc-score">{r.s.toFixed(2)}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="scene" data-scene="3">
+      <span class="sc-meta">1 model call · your key · your model</span>
+      <ul class="sc-judge">
+        <li style="--i:0"><span>Lübeck became its leading city.</span><b data-label="sourced">Sourced</b></li>
+        <li style="--i:1"><span>The league depended on cooperation.</span><b data-label="interpreted">Interpreted</b></li>
+        <li style="--i:2"><span>The first European free-trade area.</span><b data-label="reasoning">AI reasoning</b></li>
+      </ul>
+    </div>
+
+    <div class="scene" data-scene="4">
+      <div class="sc-check ok">
+        <span class="sc-meta">Quote in passage?</span>
+        <p>“close to <mark>200 towns</mark>”</p>
+        <b>✓ Found</b>
+      </div>
+      <div class="sc-check bad">
+        <span class="sc-meta">Numbers match?</span>
+        <p>Lübeck was founded in <mark>1158</mark> · passage: <mark>1143</mark></p>
+        <span class="sc-swap"><b data-label="sourced">Sourced</b><span>→</span><b data-label="reasoning">AI reasoning</b></span>
+      </div>
+    </div>
+
+    <div class="scene" data-scene="5">
+      <p class="sc-render"><span>The Diet first met in 1356.</span><i></i></p>
+      <div class="sc-card">
+        <b data-label="sourced">Sourced</b>
+        <span>“…town delegates that first gathered in <mark>1356</mark>.”</span>
+      </div>
+      <pre class="sc-json">{`{ "label": "sourced",
+  "evidence": [{ "quote": "first gathered in 1356" }] }`}</pre>
+    </div>
+  </div>
+</div>
+
+<script>
+  for (const pipe of document.querySelectorAll<HTMLElement>(".pipe")) {
+    pipe.dataset.js = "on";
+    const items = [...pipe.querySelectorAll<HTMLElement>(".pipe-steps li")];
+    const set = (step: string) => {
+      pipe.dataset.step = step;
+      for (const li of items) li.toggleAttribute("data-active", li.dataset.step === step);
+    };
+    set("1");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) set((entry.target as HTMLElement).dataset.step ?? "1");
+        }
+      },
+      { rootMargin: "-45% 0px -45% 0px" },
+    );
+    for (const li of items) {
+      observer.observe(li);
+      li.addEventListener("mouseenter", () => set(li.dataset.step ?? "1"));
+    }
+  }
+</script>

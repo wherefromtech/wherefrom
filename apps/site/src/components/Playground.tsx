@@ -6,7 +6,7 @@ import {
   type ProvenanceResult,
 } from "@wherefromtech/core";
 import { ProvenanceText } from "@wherefromtech/react";
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useEffect, useRef, useState } from "react";
 
 type ProviderId = "openrouter" | "openai" | "anthropic" | "ollama" | "lmstudio";
 
@@ -99,6 +99,16 @@ export default function Playground() {
   const [result, setResult] = useState<ProvenanceResult | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const resultRef = useRef<HTMLElement>(null);
+  const resultModel = result?.model;
+
+  // A fresh result fades in sentence by sentence.
+  useEffect(() => {
+    if (!resultModel) return;
+    resultRef.current?.querySelectorAll<HTMLElement>(".wf-claim").forEach((el, i) => {
+      el.style.setProperty("--i", String(i));
+    });
+  }, [resultModel]);
 
   const config = PROVIDERS[provider];
 
@@ -158,6 +168,7 @@ export default function Playground() {
   return (
     <div>
       <form className="playground panel" onSubmit={run}>
+        <p className="pg-step">01 · Model</p>
         <div className="row">
           <div className="field">
             <label htmlFor="pg-provider">Provider</label>
@@ -202,6 +213,7 @@ export default function Playground() {
           {config.note} Nothing is stored, logged or sent to wherefrom.tech.
         </p>
 
+        <p className="pg-step">02 · Answer and sources</p>
         <div className="field">
           <label htmlFor="pg-answer">AI answer</label>
           <textarea
@@ -253,6 +265,12 @@ export default function Playground() {
             Load an example
           </button>
         </div>
+        {busy ? (
+          <p className="live-status pg-busy">
+            <span className="live-dot" />
+            Checking every sentence against your sources
+          </p>
+        ) : null}
         {error ? (
           <p className="error" role="alert">
             {error}
@@ -262,8 +280,8 @@ export default function Playground() {
 
       <div aria-live="polite">
         {result ? (
-          <section className="stage result">
-            <span className="stage-label">Result · {result.model}</span>
+          <section className="stage result" ref={resultRef}>
+            <span className="stage-label">03 · Result · {result.model}</span>
             <ProvenanceText
               result={result}
               cardMode="panel"

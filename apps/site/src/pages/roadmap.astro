@@ -7,35 +7,45 @@ import Base from "../layouts/Base.astro";
   description="Where Wherefrom goes next: the open-source library, and paid products for expert work built on it."
 >
   <div class="prose">
+    <p class="page-eyebrow">/// Where it goes next</p>
     <h1>Roadmap</h1>
     <p class="lead">
       Wherefrom stays free and open source under the MIT licence. The goal: showing where each
       sentence comes from becomes the default in AI apps.
     </p>
 
-    <h2>Now: v0.1</h2>
-    <ul>
+    <ol class="timeline">
+      <li data-state="now" data-reveal>
+        <span class="tl-tag">Now · shipped</span>
+        <h2>v0.1</h2>
+        <ul>
       <li>Core library with OpenAI-compatible, Anthropic and Vercel AI SDK adapters</li>
       <li>React component and headless hook, English and German</li>
       <li>CLI and a published, reproducible eval</li>
       <li>Agent skill and MCP server</li>
       <li>Expert review, first version: confirm, reject or correct any label</li>
     </ul>
-
-    <h2>Next: v0.2</h2>
-    <ul>
+      </li>
+      <li data-state="next" data-reveal>
+        <span class="tl-tag">Next</span>
+        <h2>v0.2</h2>
+        <ul>
       <li>Streaming: label sentences as they arrive</li>
       <li>Optional embedding retrieval for heavy paraphrase and cross-language sources</li>
       <li>A larger, community-extended test set and more languages</li>
       <li>Python package, if enough people ask for it</li>
     </ul>
-
-    <h2>Then: v1.0</h2>
-    <ul>
+      </li>
+      <li data-state="later" data-reveal>
+        <span class="tl-tag">Then</span>
+        <h2>v1.0</h2>
+        <ul>
       <li>Stable result format and API</li>
       <li>Components for Vue and Svelte</li>
       <li>A browser extension for answers in tools you don't control</li>
     </ul>
+      </li>
+    </ol>
 
     <h2 id="review">Expert review</h2>
     <p>
@@ -43,26 +53,34 @@ import Base from "../layouts/Base.astro";
       every review makes Wherefrom more useful on your own documents: as a measure of how well it
       labels them, and as a growing set of statements an expert has vouched for.
     </p>
-    <h3>In v0.1</h3>
-    <ul>
+    <ol class="timeline compact">
+      <li data-state="now" data-reveal>
+        <span class="tl-tag">In v0.1</span>
+        <ul>
       <li>Confirm, reject or correct a label, with an optional note, right in the card</li>
       <li>Reviews travel inside the result JSON; your app decides who reviews and where it's stored</li>
       <li>Reviewed answers become test cases, so <code>wherefrom eval</code> can score your own data</li>
       <li>Confirmed sentences can be passed back in as sources, so a repeated statement is labelled sourced, with the expert as its evidence</li>
     </ul>
-    <h3>Next</h3>
-    <ul>
+      </li>
+      <li data-state="next" data-reveal>
+        <span class="tl-tag">Next</span>
+        <ul>
       <li>Verified sources searched first, and shown in the card as an expert's confirmation rather than a document</li>
       <li>Several reviewers per sentence: agreement, disagreement and who changed what</li>
       <li>Staleness: a verified statement remembers the source version it rests on, is flagged for a recheck when that source changes, and a newer document that contradicts it raises a conflict</li>
       <li>Reviews straight into the CLI: score any model on your reviewed answers without exporting first</li>
     </ul>
-    <h3>Later</h3>
-    <ul>
+      </li>
+      <li data-state="later" data-reveal>
+        <span class="tl-tag">Later</span>
+        <ul>
       <li>Scope: a confirmation that holds for one client, project or jurisdiction, not everywhere</li>
       <li>Roles for teams that want a second pair of eyes before a statement counts as verified</li>
       <li>In the expert tools built on Wherefrom, a firm's library of verified statements that grows with every report</li>
     </ul>
+      </li>
+    </ol>
 
     <h2>Built on Wherefrom: tools for expert work</h2>
     <p>

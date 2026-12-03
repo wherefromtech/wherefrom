@@ -28,4 +28,4 @@ If you fork the project, please give the fork its own name and logo, and say tha
 Wherefrom.
 
 The logo files are in [`brand/`](./brand) and `apps/site/public/`. For anything not covered
-here, write to info@boskovski.com.
+here, write to info@wherefrom.net.
