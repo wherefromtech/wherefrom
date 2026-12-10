@@ -2393,12 +2393,36 @@ a.show-card:hover {
 }
 .maker-text .maker-sign {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  align-items: center;
+  gap: 18px;
   margin-top: 28px;
-  padding-top: 20px;
+  padding-top: 24px;
   border-top: 1px solid var(--line);
   font-size: 0.95rem;
+}
+.maker-sign img {
+  flex: none;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow:
+    0 0 0 1px var(--line-2),
+    0 0 0 5px var(--bg),
+    0 0 0 6px color-mix(in srgb, var(--reasoning) 45%, transparent);
+  transition: box-shadow 0.3s ease;
+}
+.maker-sign:hover img {
+  box-shadow:
+    0 0 0 1px var(--line-2),
+    0 0 0 5px var(--bg),
+    0 0 0 6px var(--sourced);
+}
+.maker-sign p {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
 }
 .maker-sign b {
   font: 700 1.15rem / 1.3 var(--display);
@@ -2419,5 +2443,88 @@ a.show-card:hover {
   }
   .page-head {
     margin-bottom: 36px;
+  }
+}
+
+/* Footer sign-off */
+.site-footer .made {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  max-width: none;
+  margin: 28px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-2);
+  color: var(--ink-3);
+  font-size: 0.9rem;
+}
+.made-line {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.made-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.made svg {
+  flex: none;
+  color: var(--ink-2);
+}
+.made .mi-coffee {
+  color: var(--interpreted);
+}
+.made .mi-bremen {
+  color: var(--sourced);
+}
+.made .mi-bridge {
+  color: var(--reasoning);
+}
+.made-clocks {
+  display: inline-flex;
+  gap: 14px;
+  font: 400 0.72rem / 1.6 var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+}
+.made-clocks b {
+  font-weight: 400;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.made-clocks .tick {
+  animation: blink 1s steps(1) infinite;
+}
+.mi-coffee .steam {
+  animation: steam 2.8s ease-in-out infinite;
+}
+.mi-coffee .steam-2 {
+  animation-delay: 1.4s;
+}
+@keyframes steam {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: translateY(1.5px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-1px);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mi-coffee .steam,
+  .made-clocks .tick {
+    animation: none;
   }
 }

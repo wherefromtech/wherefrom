@@ -8,6 +8,7 @@ import "@fontsource/inter/latin-600.css";
 import "@fontsource/jetbrains-mono/latin-400.css";
 import "@wherefromtech/react/styles.css";
 import "../styles/site.css";
+import MadeIn from "../components/MadeIn.astro";
 import Threads from "../components/Threads.astro";
 import Triad from "../components/Triad.astro";
 
@@ -94,7 +95,7 @@ const ogImage = new URL("/og-image.png", Astro.site);
         <div class="footer-grid">
           <div class="footer-about">
             <p>
-              {de ? "Open Source unter MIT-Lizenz. Gebaut in Bremen von " : "Open source under the MIT licence. Built in Bremen by "}
+              {de ? "Open Source unter MIT-Lizenz. Gemacht von " : "Open source under the MIT licence. Made by "}
               <a href="https://boskovski.com">Aleksandar Boskovski</a>.
             </p>
             <p>
@@ -114,6 +115,7 @@ const ogImage = new URL("/og-image.png", Astro.site);
             {de ? <a href="/datenschutz">Datenschutz</a> : <a href="/privacy">Privacy</a>}
           </nav>
         </div>
+        <MadeIn de={de} />
       </div>
     </footer>
     <script>
