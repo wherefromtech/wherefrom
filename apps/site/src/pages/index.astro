@@ -3,6 +3,7 @@ import CodeBlock from "../components/CodeBlock.astro";
 import HeroDemo from "../components/HeroDemo.tsx";
 import HeroField from "../components/HeroField.astro";
 import Pipeline from "../components/Pipeline.astro";
+import Showcase from "../components/Showcase.astro";
 import Threads from "../components/Threads.astro";
 import Ticker from "../components/Ticker.astro";
 import { gallery } from "../data/gallery";
@@ -177,6 +178,17 @@ const models = [
         </tbody>
       </table>
     </div>
+  </section>
+
+  <section slot="full" class="wrap section" aria-labelledby="runs-title">
+    <p class="eyebrow" data-reveal>/// 05 — Where it runs</p>
+    <h2 id="runs-title" data-reveal>Built for real products <em>first</em>.</h2>
+    <p class="section-intro" data-reveal>
+      Wherefrom grew out of a provenance system Aleks Boskovski first built as a personal project,
+      then adapted for these products. Each runs its own, heavily adapted version. This library is
+      the standalone, model-agnostic form of the same idea.
+    </p>
+    <Showcase />
   </section>
 
   <section slot="full" class="finale" aria-labelledby="finale-title">
