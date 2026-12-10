@@ -7,6 +7,7 @@ import Showcase from "../components/Showcase.astro";
 import Threads from "../components/Threads.astro";
 import Ticker from "../components/Ticker.astro";
 import { gallery } from "../data/gallery";
+import { allChecked, totalSentences } from "../data/testset";
 import Base from "../layouts/Base.astro";
 
 const snippet = `import { labelAnswer, openaiCompatible } from "@wherefromtech/core";
@@ -70,7 +71,8 @@ const models = [
           <section class="stage" aria-label="Live example">
             <HeroDemo client:load result={demo.result} sources={demo.sources} />
             <p class="stage-foot">
-              Hand-labelled example. Point at any marked sentence to see the quote.{" "}
+              {demo.labelledBy === "model" ? `Labelled by ${demo.result.model}.` : "Hand-labelled example."}{" "}
+              Point at any marked sentence to see the quote.{" "}
               <a href="/gallery">More examples →</a>
             </p>
           </section>
@@ -150,11 +152,14 @@ const models = [
     <p class="eyebrow" data-reveal>/// 04 — How far to trust it</p>
     <h2 id="trust-title" data-reveal>Labels come from a model. <em>So we measure them.</em></h2>
     <p class="section-intro" data-reveal>
-      Every release is scored against a test set of hand-checked sentences in English and German,
-      which you can rerun with one command. What the labels can't tell you is written down too.
+      Wherefrom is scored against a published test set of sentences in English and German, which
+      you can rerun with one command. What the labels can't tell you is written down too.
     </p>
     <ul class="stats" data-reveal>
-      <li><b><span data-count="122">122</span></b><span>hand-checked test sentences</span></li>
+      <li>
+        <b><span data-count={totalSentences}>{totalSentences}</span></b>
+        <span>{allChecked ? "hand-checked test sentences" : "test sentences, gold labels in review"}</span>
+      </li>
       <li><b><span data-count="2">2</span></b><span>languages, every string replaceable</span></li>
       <li><b>~<span data-count="8">8</span> kB</b><span>library, minified and gzipped</span></li>
       <li><b><span data-count="0">0</span></b><span>telemetry, accounts or hosted services</span></li>
@@ -180,8 +185,36 @@ const models = [
     </div>
   </section>
 
+  <section slot="full" class="wrap section" aria-labelledby="why-title">
+    <p class="eyebrow" data-reveal>/// 05 — Why three labels</p>
+    <h2 id="why-title" data-reveal>Not a score. <em>Which sentence to check.</em></h2>
+    <p class="section-intro" data-reveal>
+      Two moments from testing the products Wherefrom grew out of. Both people needed the same
+      thing, and a confidence score wouldn't have given it to them.
+    </p>
+    <ul class="moments">
+      <li class="moment" data-reveal>
+        <span class="moment-tag" data-label="sourced">Tax advisory · Germany</span>
+        <p>
+          A tax advisor at a German tax firm could see at a glance whether an answer came straight
+          from the law, and from which passage, or whether it needed a careful second look.
+        </p>
+      </li>
+      <li class="moment" data-reveal>
+        <span class="moment-tag" data-label="interpreted">Food R&amp;D</span>
+        <p>
+          A food scientist valued seeing which parts of an answer were quoted directly from a
+          research paper, with a link to the paper, and which were derived from the evidence.
+        </p>
+      </li>
+    </ul>
+    <p class="moments-close" data-reveal>
+      Not how confident the model is overall, but <b>which sentence to trust and which to check</b>.
+    </p>
+  </section>
+
   <section slot="full" class="wrap section" aria-labelledby="runs-title">
-    <p class="eyebrow" data-reveal>/// 05 — Where it runs</p>
+    <p class="eyebrow" data-reveal>/// 06 — Where it runs</p>
     <h2 id="runs-title" data-reveal>Built for real products <em>first</em>.</h2>
     <p class="section-intro" data-reveal>
       Wherefrom grew out of a provenance system Aleksandar Boskovski first built as a personal project,
@@ -191,16 +224,51 @@ const models = [
     <Showcase />
   </section>
 
+  <section slot="full" class="wrap section" aria-labelledby="going-title">
+    <p class="eyebrow" data-reveal>/// 07 — Where it's going</p>
+    <h2 id="going-title" data-reveal>Free at the core. <em>Paid where it matters most.</em></h2>
+    <p class="section-intro" data-reveal>
+      Wherefrom stays open source under the MIT licence, and the labelling will always be free. On
+      top of it come paid products for expert work, where every statement has to trace back to a
+      law, a standard or a source document.
+    </p>
+    <ol class="path">
+      <li data-reveal>
+        <span class="path-tag">Now · free</span>
+        <h3>The open-source library</h3>
+        <p>Labelling, the React component, the CLI and the MCP server. MIT licence, no account.</p>
+      </li>
+      <li data-reveal>
+        <span class="path-tag">2027 · pilot</span>
+        <h3>Expert reports</h3>
+        <p>
+          A tool for writing expert reports, starting with building surveyors. A concept we'll test
+          with practising experts in 2027.
+        </p>
+      </li>
+      <li data-reveal>
+        <span class="path-tag">Later</span>
+        <h3>More expert fields</h3>
+        <p>Wherever a signed statement has to point back to its source.</p>
+      </li>
+    </ol>
+    <div class="cta" data-reveal>
+      <a class="button secondary" href="/roadmap">See the roadmap</a>
+      <a class="button" href="/pilot">Join the expert reports pilot</a>
+    </div>
+  </section>
+
   <section slot="full" class="wrap section" aria-labelledby="maker-title">
-    <p class="eyebrow" data-reveal>/// 06 — A note from the maker</p>
+    <p class="eyebrow" data-reveal>/// 08 — A note from the maker</p>
     <div class="maker">
       <h2 id="maker-title" data-reveal>Why this <em>exists</em>.</h2>
       <div class="maker-text" data-reveal>
         <p>
           I'm from Bremen and run Alchemyst, an AI startup in San Francisco. Most of what I build is
           for people whose work has to hold up: food developers checking the rules, advisers
-          checking tax and benefit law, people deciding what to do with their health. In every one of those products, the same question came back: which part of this
-          AI answer can I actually rely on?
+          checking tax and benefit law, people deciding what to do with their health. In every one
+          of those products, the same question came back: which part of this AI answer can I
+          actually rely on?
         </p>
         <p>
           So I built a small system that answers it sentence by sentence. It started as a personal

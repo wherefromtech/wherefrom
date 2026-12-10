@@ -78,7 +78,7 @@ import "@wherefromtech/react/styles.css";
 
 - **Bring your own model.** Any OpenAI-compatible API (OpenRouter, OpenAI, Ollama, LM Studio), Anthropic, or the Vercel AI SDK.
 - **Checks against your sources only.** It judges whether the sources you pass in support a sentence, not whether it is true. It is not a fact-checker and doesn't search the web. See [evaluation limits](https://wherefrom.tech/limits).
-- **Measured.** A hand-checked test set of 122 sentences in English and German, and `npx @wherefromtech/cli eval` to score any model on it. Published results live on [wherefrom.tech/eval](https://wherefrom.tech/eval).
+- **Measured.** A published test set of 122 sentences in English and German, and `npx @wherefromtech/cli eval` to score any model on it. Published results live on [wherefrom.tech/eval](https://wherefrom.tech/eval).
 - **Plain JSON out.** Store the result next to the answer and render it later without another model call.
 - **Expert review.** Experts can confirm, reject or correct each label. Reviews stay in the JSON, become test cases for your own documents, and confirmed sentences can be fed back in as sources. First version; see the [roadmap](https://wherefrom.tech/roadmap#review).
 - **Accessible.** Labels never rely on colour alone; everything works by keyboard and screen reader. English and German built in.
@@ -87,7 +87,7 @@ import "@wherefromtech/react/styles.css";
 ## Accuracy
 
 Results per model are published on [wherefrom.tech/eval](https://wherefrom.tech/eval), scored against the
-hand-checked test set in [`eval/`](./eval). To reproduce them:
+test set in [`eval/`](./eval). To reproduce them:
 
 ```sh
 pnpm install && pnpm build && node eval/build.mjs

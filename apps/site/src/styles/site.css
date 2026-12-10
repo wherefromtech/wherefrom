@@ -2528,3 +2528,108 @@ a.show-card:hover {
     animation: none;
   }
 }
+
+/* Why three labels */
+.moments {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.moment {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-2);
+}
+.moment p {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+.moment-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 400 0.7rem / 1.6 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+}
+.moment-tag::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--sourced);
+}
+.moment-tag[data-label="interpreted"]::before {
+  background: var(--interpreted);
+}
+.moments-close {
+  margin: 32px 0 0;
+  max-width: 60ch;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.moments-close b {
+  color: var(--ink);
+}
+
+/* Where it's going */
+.path {
+  list-style: none;
+  margin: 0 0 36px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+.path li {
+  padding: 26px 24px 0 0;
+}
+.path li + li {
+  padding-left: 24px;
+  border-left: 1px solid var(--line);
+}
+.path h3 {
+  margin: 10px 0 8px;
+  font: 700 1.25rem / 1.3 var(--display);
+  color: var(--ink);
+}
+.path p {
+  margin: 0;
+  color: var(--ink-3);
+  line-height: 1.6;
+}
+.path-tag {
+  font: 400 0.7rem / 1.6 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sourced);
+}
+.path li:nth-child(2) .path-tag {
+  color: var(--interpreted);
+}
+.path li:nth-child(3) .path-tag {
+  color: var(--ink-3);
+}
+@media (max-width: 760px) {
+  .moments,
+  .path {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .path li,
+  .path li + li {
+    padding: 22px 0;
+    border-left: 0;
+    border-bottom: 1px solid var(--line);
+  }
+}
