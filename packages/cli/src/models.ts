@@ -37,13 +37,19 @@ export function createModel(flags: ModelFlags, env: NodeJS.ProcessEnv = process.
   if (!defaults) throw new Error(`Unknown provider "${flags.provider}".`);
   const apiKey = flags.apiKey ?? (defaults.env ? env[defaults.env] : undefined);
   if (defaults.env && !apiKey) throw new Error(`Set ${defaults.env} or pass --api-key.`);
-  const local = flags.provider === "ollama" || flags.provider === "lmstudio";
+  // Ollama follows a JSON object request more reliably than a strict schema. LM Studio accepts
+  // neither `json_object` nor every strict schema, so it gets the schema in the prompt only.
+  const responseFormat =
+    flags.provider === "ollama"
+      ? "json_object"
+      : flags.provider === "lmstudio"
+        ? "none"
+        : undefined;
   return openaiCompatible({
     baseURL: flags.baseURL ?? defaults.baseURL,
     model: flags.model,
     ...(apiKey ? { apiKey } : {}),
-    // Small local models follow a JSON object request more reliably than a strict schema.
-    ...(local ? { responseFormat: "json_object" as const } : {}),
+    ...(responseFormat ? { responseFormat } : {}),
     ...(flags.provider === "openrouter"
       ? { headers: { "HTTP-Referer": "https://wherefrom.tech", "X-Title": "Wherefrom CLI" } }
       : {}),
