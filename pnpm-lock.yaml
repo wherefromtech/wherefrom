@@ -89,12 +89,12 @@ importers:
       '@modelcontextprotocol/sdk':
         specifier: ^1.32.2
         version: 1.32.2(zod@4.6.7)
+      '@wherefromtech/cli':
+        specifier: workspace:^
+        version: link:../cli
       '@wherefromtech/core':
         specifier: workspace:^
         version: link:../core
-      wherefrom:
-        specifier: workspace:^
-        version: link:../cli
       zod:
         specifier: ^4.6.7
         version: 4.6.7

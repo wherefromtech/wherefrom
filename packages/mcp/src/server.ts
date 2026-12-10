@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { createModel, type Provider } from "@wherefromtech/cli";
 import { VERSION } from "@wherefromtech/core";
-import { createModel, type Provider } from "wherefrom";
 import { createServer } from "./tool";
 
 /**

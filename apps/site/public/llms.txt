@@ -24,7 +24,7 @@ Labels:
 
 - [@wherefromtech/core](https://www.npmjs.com/package/@wherefromtech/core): `labelAnswer({ answer, sources, model })` returns a ProvenanceResult (plain JSON); `addReview`, `reviewsToCase`, `verifiedSources` for expert review
 - [@wherefromtech/react](https://www.npmjs.com/package/@wherefromtech/react): `<ProvenanceText result sources locale reviewer onReview />` and `useProvenance(result)`
-- [wherefrom](https://www.npmjs.com/package/wherefrom): CLI, `npx wherefrom eval` and `npx wherefrom label`
+- [@wherefromtech/cli](https://www.npmjs.com/package/@wherefromtech/cli): CLI, `npx @wherefromtech/cli eval` and `npx @wherefromtech/cli label`
 - [@wherefromtech/mcp](https://www.npmjs.com/package/@wherefromtech/mcp): MCP server with a `label_answer` tool
 
 ## Minimal example

@@ -55,7 +55,7 @@ result records the date, provider, model, Wherefrom version and judge prompt ver
 accuracy page groups runs of the same model and shows each run's numbers next to the average.
 
 For a single run with your own options, call the CLI directly:
-`npx wherefrom eval --provider openrouter --model <model-id> --out eval/results/<name>.json`.
+`npx @wherefromtech/cli eval --provider openrouter --model <model-id> --out eval/results/<name>.json`.
 
 ## Publishing results
 

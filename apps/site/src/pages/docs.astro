@@ -103,7 +103,7 @@ const updated = addReview(stored, review);
 // Every confirmed or corrected sentence is a hand-checked test case for your own documents.
 const testCase = reviewsToCase(updated, sources, \`answer-\${answerId}\`);
 if (testCase) appendFileSync("reviews.jsonl", \`\${JSON.stringify(testCase)}\\n\`);
-// npx wherefrom eval --cases reviews.jsonl --model <model-id>
+// npx @wherefromtech/cli eval --cases reviews.jsonl --model <model-id>
 
 // Confirmed sentences as sources: a later answer that repeats one is labelled sourced,
 // with "Confirmed by Ana, 3 Dec 2026" as its evidence.
@@ -126,13 +126,13 @@ const { runs, byLabel, share, summary } = useProvenance(result);
 // runs: the answer as labelled runs and plain text, in order — render them however you like`;
 
 const cli = `# Label one answer
-npx wherefrom label --model openai/gpt-4.1-mini --answer answer.txt --source report.txt
+npx @wherefromtech/cli label --model openai/gpt-4.1-mini --answer answer.txt --source report.txt
 
 # Measure accuracy on the published test set, or your own JSONL cases
-npx wherefrom eval --model openai/gpt-4.1-mini --cases eval/cases --out results.json
+npx @wherefromtech/cli eval --model openai/gpt-4.1-mini --cases eval/cases --out results.json
 
 # Local model
-npx wherefrom eval --provider ollama --model qwen3:8b`;
+npx @wherefromtech/cli eval --provider ollama --model qwen3:8b`;
 
 const mcp = `{
   "mcpServers": {
