@@ -1787,7 +1787,6 @@ li[data-state="now"] ul li::before {
 }
 
 /* Playground and pilot form */
-form.playground,
 form.pilot-form {
   display: grid;
   gap: 18px;
@@ -1891,9 +1890,6 @@ a:focus-visible {
   margin-top: 0;
   padding-top: 0;
   border-top: 0;
-}
-.pg-busy {
-  margin: 0;
 }
 .result .wf-claim {
   animation: stream-in 500ms var(--ease) both;
@@ -2149,6 +2145,225 @@ a.show-card:hover {
 }
 @media (max-width: 960px) {
   .showcase {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Playground: form on the left, result on the right */
+.pg {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+.pg-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 8px 32px 32px;
+}
+.pg-group {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 28px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+.pg-group .pg-step {
+  float: left;
+  width: 100%;
+  margin: 0 0 4px;
+  padding: 0;
+  border: 0;
+}
+.pg-group .pg-step + * {
+  clear: both;
+}
+.pg-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 16px;
+}
+.pg .field label,
+.pg-source-label {
+  display: block;
+  margin-bottom: 8px;
+  font: 400 0.7rem / 1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+}
+.pg textarea {
+  min-height: 0;
+  line-height: 1.6;
+}
+.pg-hint {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+.pg-source {
+  display: grid;
+  gap: 10px;
+  padding: 18px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.pg-source-label {
+  margin-bottom: 0;
+  color: var(--interpreted);
+}
+.pg-add {
+  justify-self: start;
+  font: 500 0.9rem / 1 var(--sans);
+  color: var(--ink-2);
+  background: transparent;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  padding: 12px 16px;
+  min-height: 44px;
+  cursor: pointer;
+  transition:
+    color 200ms,
+    border-color 200ms;
+}
+.pg-add:hover {
+  color: var(--ink);
+  border-color: var(--ink-3);
+}
+.pg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 28px;
+}
+.pg-form .error {
+  margin: 16px 0 0;
+}
+.pg-output {
+  position: sticky;
+  top: 96px;
+}
+.pg-result,
+.pg-empty {
+  background: linear-gradient(180deg, rgb(25 29 37 / 0.85), rgb(18 21 27 / 0.92));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 32px;
+}
+.pg-result .stage-label,
+.pg-empty .stage-label {
+  margin-bottom: 20px;
+}
+.pg-result .wf-root {
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+.pg-result-foot {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.pg-empty {
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-style: dashed;
+  background: transparent;
+}
+.pg-empty .stage-label {
+  margin-bottom: auto;
+}
+.pg-empty-title {
+  margin: 0 0 8px;
+  font: 700 1.35rem / 1.3 var(--display);
+  color: var(--ink);
+}
+.pg-empty > :last-child {
+  margin-bottom: auto;
+}
+.pg-link {
+  font: inherit;
+  color: var(--accent);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+@media (max-width: 1100px) {
+  .pg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pg-output {
+    position: static;
+  }
+  .pg-empty {
+    min-height: 200px;
+  }
+}
+@media (max-width: 600px) {
+  .pg-form {
+    padding: 4px 20px 24px;
+  }
+  .pg-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pg-result,
+  .pg-empty {
+    padding: 22px;
+  }
+}
+
+/* A note from the maker */
+.maker {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 32px 64px;
+  align-items: start;
+}
+.maker h2 {
+  margin: 0;
+}
+.maker-text {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: var(--ink-2);
+  max-width: 60ch;
+}
+.maker-text p {
+  margin: 0 0 1.1em;
+}
+.maker-text .maker-sign {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 0.95rem;
+}
+.maker-sign b {
+  font: 700 1.15rem / 1.3 var(--display);
+  color: var(--ink);
+}
+.maker-sign span {
+  color: var(--ink-3);
+}
+@media (max-width: 960px) {
+  .maker {
     grid-template-columns: minmax(0, 1fr);
   }
 }

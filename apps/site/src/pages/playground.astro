@@ -7,11 +7,13 @@ import Base from "../layouts/Base.astro";
   title="Playground"
   description="Label your own AI answer with your own model key. Runs entirely in your browser."
 >
-  <p class="page-eyebrow">/// Bring your own key</p>
-  <h1>Playground</h1>
-  <p class="prose lead">
-    Paste an answer and its sources, pick a model and see every sentence labelled. It runs entirely
-    in your browser with your own key or a model on your own computer.
-  </p>
+  <header class="page-head">
+    <p class="page-eyebrow">/// Bring your own key</p>
+    <h1>Playground</h1>
+    <p class="lead">
+      Paste an answer and its sources, pick a model and see every sentence labelled. It runs
+      entirely in your browser with your own key or a model on your own computer.
+    </p>
+  </header>
   <Playground client:only="react" />
 </Base>
