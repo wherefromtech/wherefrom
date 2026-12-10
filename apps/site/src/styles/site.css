@@ -1492,12 +1492,15 @@ b[data-label="reasoning"] {
 .page-head {
   margin-bottom: 40px;
 }
+.page-head {
+  max-width: 740px;
+  margin-bottom: 48px;
+}
 .page-head h1 {
   font-weight: 900;
-  font-size: clamp(2.8rem, 6.4vw, 5.2rem);
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
   letter-spacing: -0.035em;
-  text-transform: uppercase;
-  line-height: 0.95;
+  line-height: 0.98;
 }
 .page-head .lead {
   margin-top: 22px;
@@ -1509,8 +1512,34 @@ b[data-label="reasoning"] {
   line-height: 0.98;
 }
 .prose h2 {
-  padding-top: 24px;
+  margin: 72px 0 16px;
+  padding-top: 28px;
   border-top: 1px solid var(--line);
+}
+.prose h3 {
+  margin: 40px 0 12px;
+}
+.prose h2 + h3 {
+  margin-top: 24px;
+}
+.prose p,
+.prose ul,
+.prose ol,
+.prose table,
+.prose .codewrap,
+.prose .note,
+.prose .example {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+.prose .codewrap pre {
+  margin: 0;
+}
+.prose .example {
+  margin-bottom: 28px;
+}
+.prose > :last-child {
+  margin-bottom: 0;
 }
 .prose h1 + .lead,
 .prose .lead {
@@ -1793,6 +1822,22 @@ form.pilot-form {
 }
 form.pilot-form {
   margin-top: 8px;
+  gap: 20px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 32px;
+}
+form.pilot-form .row {
+  gap: 20px;
+}
+form.pilot-form .button {
+  margin-top: 4px;
+}
+@media (max-width: 600px) {
+  form.pilot-form {
+    padding: 22px;
+  }
 }
 .consent {
   display: grid;
@@ -2365,5 +2410,14 @@ a.show-card:hover {
 @media (max-width: 960px) {
   .maker {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .prose h2 {
+    margin-top: 56px;
+  }
+  .page-head {
+    margin-bottom: 36px;
   }
 }
