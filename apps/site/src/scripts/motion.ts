@@ -73,3 +73,25 @@ for (const button of document.querySelectorAll<HTMLButtonElement>("button[data-c
     }, 1800);
   });
 }
+
+/* Footer clocks: local time in Bremen and San Francisco. */
+const clocks = document.querySelectorAll<HTMLElement>("[data-tz]");
+const tick = () => {
+  for (const el of clocks) {
+    const zone = el.dataset.tz;
+    if (!zone) continue;
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+      timeZone: zone,
+    }).formatToParts(new Date());
+    const hour = parts.find((p) => p.type === "hour")?.value ?? "--";
+    const minute = parts.find((p) => p.type === "minute")?.value ?? "--";
+    el.innerHTML = `${hour}<span class="tick">:</span>${minute}`;
+  }
+};
+if (clocks.length) {
+  tick();
+  setInterval(tick, 15000);
+}
