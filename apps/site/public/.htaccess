@@ -1,0 +1,46 @@
+# Apache settings for wherefrom.tech on all-inkl. The site is static; the only script is
+# api/pilot.php, which sends the pilot form by email.
+
+Options -Indexes -MultiViews
+DirectorySlash Off
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # HTTPS only, and no www.
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://wherefrom.tech%{REQUEST_URI} [R=301,L,NE]
+
+  # Hide dotfiles, such as the upload tool's state file. Certificate checks still work.
+  RewriteRule (^|/)\.(?!well-known/) - [F,L]
+
+  # One address per page: /docs/ goes to /docs.
+  RewriteCond %{THE_REQUEST} \s/(.+)/(\?\S*)?\s [NC]
+  RewriteRule ^ /%1 [R=301,L,NE]
+
+  # Serve /docs from docs/index.html.
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.+)$ $1/index.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Content-Security-Policy "frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+  Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 hour"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+# Built assets have a content hash in their name, so they can be cached for good.
+<If "%{REQUEST_URI} =~ m#^/_astro/#">
+  Header set Cache-Control "public, max-age=31536000, immutable"
+</If>
