@@ -4,7 +4,7 @@
     "title": "History: the Hanseatic League",
     "blurb": "A mostly sourced answer with one wrong founding year and a few unsupported extras.",
     "language": "en",
-    "labelledBy": "hand",
+    "labelledBy": "model",
     "sources": [
       {
         "id": "hanse-origins",
@@ -19,8 +19,6 @@
     ],
     "result": {
       "answer": "Here is a short overview of the Hanseatic League. The Hanseatic League was an association of merchant guilds and market towns in northern Europe. Lübeck became its leading city. At its peak, close to 200 towns belonged to the network. The league had no army of its own. Because it lacked a permanent government, the league depended on cooperation between towns. Its delegates first met as the Hanseatic Diet in 1356. The Diet met every year in Lübeck's town hall. Lübeck was founded in 1158. Historians often call it the first European free-trade area.",
-      "model": "hand-labelled",
-      "version": "0.0.0",
       "claims": [
         {
           "id": "c0",
@@ -41,14 +39,11 @@
             {
               "sourceId": "hanse-origins",
               "passageId": "hanse-origins#p0",
-              "quote": "Hanseatic League was an association of merchant guilds and market towns in northern Europe",
-              "context": {
-                "before": "The ",
-                "after": "."
-              }
+              "quote": "The Hanseatic League was an association of merchant guilds and market towns in northern Europe."
             }
           ],
-          "confidence": 1
+          "confidence": 0.98,
+          "rationale": "Passage p0 states this sentence almost verbatim."
         },
         {
           "id": "c2",
@@ -60,14 +55,11 @@
             {
               "sourceId": "hanse-origins",
               "passageId": "hanse-origins#p0",
-              "quote": "Lübeck, founded in 1143 and refounded in 1159, became its leading city",
-              "context": {
-                "before": "",
-                "after": "."
-              }
+              "quote": "Lübeck, founded in 1143 and refounded in 1159, became its leading city."
             }
           ],
-          "confidence": 1
+          "confidence": 0.98,
+          "rationale": "Passage p0 directly states Lübeck became the league's leading city."
         },
         {
           "id": "c3",
@@ -79,14 +71,15 @@
             {
               "sourceId": "hanse-origins",
               "passageId": "hanse-origins#p1",
-              "quote": "close to 200 towns",
+              "quote": "At its height the league linked close to 200 towns",
               "context": {
-                "before": "At its height the league linked ",
+                "before": "",
                 "after": ", from the Baltic coast to the North Sea."
               }
             }
           ],
-          "confidence": 1
+          "confidence": 0.95,
+          "rationale": "Passage p1 states close to 200 towns at the league's height, matching the paraphrase."
         },
         {
           "id": "c4",
@@ -98,14 +91,11 @@
             {
               "sourceId": "hanse-origins",
               "passageId": "hanse-origins#p2",
-              "quote": "league had no army and no",
-              "context": {
-                "before": "The ",
-                "after": " permanent government."
-              }
+              "quote": "The league had no army and no permanent government."
             }
           ],
-          "confidence": 1
+          "confidence": 0.97,
+          "rationale": "Passage p2 states the league had no army."
         },
         {
           "id": "c5",
@@ -117,14 +107,16 @@
             {
               "sourceId": "hanse-origins",
               "passageId": "hanse-origins#p2",
-              "quote": "league had no army and no permanent government",
-              "context": {
-                "before": "The ",
-                "after": "."
-              }
+              "quote": "The league had no army and no permanent government."
+            },
+            {
+              "sourceId": "hanse-origins",
+              "passageId": "hanse-origins#p2",
+              "quote": "Decisions of the Diet were not binding unless a town's own council agreed to them."
             }
           ],
-          "confidence": 1
+          "confidence": 0.7,
+          "rationale": "The lack of a permanent government is stated, but the conclusion that the league therefore depended on cooperation between towns is an inference from the non-binding decisions."
         },
         {
           "id": "c6",
@@ -136,14 +128,11 @@
             {
               "sourceId": "hanse-origins",
               "passageId": "hanse-origins#p2",
-              "quote": "Hanseatic Diet, a meeting of town delegates that first gathered in 1356",
-              "context": {
-                "before": "Its main body was the ",
-                "after": "."
-              }
+              "quote": "Its main body was the Hanseatic Diet, a meeting of town delegates that first gathered in 1356."
             }
           ],
-          "confidence": 1
+          "confidence": 0.95,
+          "rationale": "Passage p2 states the Diet of town delegates first gathered in 1356."
         },
         {
           "id": "c7",
@@ -152,7 +141,8 @@
           "text": "The Diet met every year in Lübeck's town hall.",
           "label": "reasoning",
           "evidence": [],
-          "confidence": 1
+          "confidence": 0.9,
+          "rationale": "No passage says the Diet met annually or in Lübeck's town hall; this comes from outside the sources."
         },
         {
           "id": "c8",
@@ -160,15 +150,9 @@
           "end": 491,
           "text": "Lübeck was founded in 1158.",
           "label": "reasoning",
-          "evidence": [
-            {
-              "sourceId": "hanse-origins",
-              "passageId": "hanse-origins#p0",
-              "quote": "Lübeck, founded in 1143 and refounded in 1159, became its leading city."
-            }
-          ],
-          "conflict": true,
-          "confidence": 1
+          "evidence": [],
+          "confidence": 0.95,
+          "rationale": "The passage gives different founding dates, so the 1158 date is contradicted."
         },
         {
           "id": "c9",
@@ -177,7 +161,8 @@
           "text": "Historians often call it the first European free-trade area.",
           "label": "reasoning",
           "evidence": [],
-          "confidence": 1
+          "confidence": 0.9,
+          "rationale": "No passage mentions historians calling the league the first European free-trade area."
         }
       ],
       "summary": {
@@ -185,7 +170,9 @@
         "interpreted": 1,
         "reasoning": 3,
         "none": 1
-      }
+      },
+      "model": "openai-compatible:deepseek/deepseek-v4.1-flash",
+      "version": "0.0.0"
     }
   },
   {
@@ -193,7 +180,7 @@
     "title": "Regulation: GDPR rights",
     "blurb": "The answer gets the breach deadline wrong. The source says 72 hours.",
     "language": "en",
-    "labelledBy": "hand",
+    "labelledBy": "model",
     "sources": [
       {
         "id": "gdpr-overview",
@@ -208,8 +195,6 @@
     ],
     "result": {
       "answer": "Under the GDPR, people can access the data held about them. They can also ask for it to be corrected and, in some cases, erased. Data portability lets people take their data with them in a portable format. Organisations must report certain breaches to the supervisory authority within 72 hours. Breaches must be reported within 48 hours of discovery. These rights give individuals more control over their personal data. Requests for access must be answered within one month. Every EU member state has at least one independent supervisory authority. Enforcement is therefore organised country by country rather than centrally. Is there a specific right you want to look at?",
-      "model": "hand-labelled",
-      "version": "0.0.0",
       "claims": [
         {
           "id": "c0",
@@ -228,7 +213,8 @@
               }
             }
           ],
-          "confidence": 1
+          "confidence": 0.97,
+          "rationale": "The passage directly states the right of access to one's data."
         },
         {
           "id": "c1",
@@ -240,14 +226,15 @@
             {
               "sourceId": "gdpr-rights",
               "passageId": "gdpr-rights#p0",
-              "quote": "corrected, to have it erased in certain cases",
+              "quote": "to have it corrected, to have it erased in certain cases",
               "context": {
-                "before": "People have the right to access their data, to have it ",
+                "before": "People have the right to access their data, ",
                 "after": " and to receive it in a portable format."
               }
             }
           ],
-          "confidence": 1
+          "confidence": 0.97,
+          "rationale": "The passage states the rights to correction and, in certain cases, erasure."
         },
         {
           "id": "c2",
@@ -259,14 +246,15 @@
             {
               "sourceId": "gdpr-rights",
               "passageId": "gdpr-rights#p0",
-              "quote": "People have the right to access their data, to have it corrected, to have it erased in certain cases and to receive it in a portable format",
+              "quote": "to receive it in a portable format",
               "context": {
-                "before": "",
+                "before": "People have the right to access their data, to have it corrected, to have it erased in certain cases and ",
                 "after": "."
               }
             }
           ],
-          "confidence": 1
+          "confidence": 0.9,
+          "rationale": "The passage states the right to receive data in a portable format, which the sentence paraphrases."
         },
         {
           "id": "c3",
@@ -278,14 +266,11 @@
             {
               "sourceId": "gdpr-rights",
               "passageId": "gdpr-rights#p0",
-              "quote": "Organisations must report certain personal data breaches to the supervisory authority within 72 hours",
-              "context": {
-                "before": "",
-                "after": " of becoming aware of them."
-              }
+              "quote": "Organisations must report certain personal data breaches to the supervisory authority within 72 hours of becoming aware of them."
             }
           ],
-          "confidence": 1
+          "confidence": 0.97,
+          "rationale": "The passage states the 72-hour breach reporting duty to the supervisory authority."
         },
         {
           "id": "c4",
@@ -293,15 +278,9 @@
           "end": 350,
           "text": "Breaches must be reported within 48 hours of discovery.",
           "label": "reasoning",
-          "evidence": [
-            {
-              "sourceId": "gdpr-rights",
-              "passageId": "gdpr-rights#p0",
-              "quote": "Organisations must report certain personal data breaches to the supervisory authority within 72 hours of becoming aware of them."
-            }
-          ],
-          "conflict": true,
-          "confidence": 1
+          "evidence": [],
+          "confidence": 0.95,
+          "rationale": "No passage mentions 48 hours, and the passage gives 72 hours instead."
         },
         {
           "id": "c5",
@@ -313,14 +292,11 @@
             {
               "sourceId": "gdpr-rights",
               "passageId": "gdpr-rights#p0",
-              "quote": "right to access their data",
-              "context": {
-                "before": "People have the ",
-                "after": ", to have it corrected, to have it erased in certain cases and to receive it in a portable format."
-              }
+              "quote": "People have the right to access their data, to have it corrected, to have it erased in certain cases and to receive it in a portable format."
             }
           ],
-          "confidence": 1
+          "confidence": 0.75,
+          "rationale": "It is a general conclusion drawn from the listed rights, not stated as such in any passage."
         },
         {
           "id": "c6",
@@ -329,7 +305,8 @@
           "text": "Requests for access must be answered within one month.",
           "label": "reasoning",
           "evidence": [],
-          "confidence": 1
+          "confidence": 0.9,
+          "rationale": "No passage mentions any one-month deadline for answering access requests."
         },
         {
           "id": "c7",
@@ -341,14 +318,11 @@
             {
               "sourceId": "gdpr-rights",
               "passageId": "gdpr-rights#p1",
-              "quote": "EU member state has at least one independent supervisory authority",
-              "context": {
-                "before": "Each ",
-                "after": " that enforces the regulation."
-              }
+              "quote": "Each EU member state has at least one independent supervisory authority that enforces the regulation."
             }
           ],
-          "confidence": 1
+          "confidence": 0.97,
+          "rationale": "The passage states verbatim that each member state has at least one independent supervisory authority."
         },
         {
           "id": "c8",
@@ -359,15 +333,16 @@
           "evidence": [
             {
               "sourceId": "gdpr-rights",
-              "passageId": "gdpr-rights#p0",
-              "quote": "Organisations",
+              "passageId": "gdpr-rights#p1",
+              "quote": "Each EU member state has at least one independent supervisory authority",
               "context": {
                 "before": "",
-                "after": " must report certain personal data breaches to the supervisory authority within 72 hours of becoming aware of them."
+                "after": " that enforces the regulation."
               }
             }
           ],
-          "confidence": 1
+          "confidence": 0.8,
+          "rationale": "The country-by-country enforcement conclusion follows from each member state having its own authority, but is not stated directly."
         },
         {
           "id": "c9",
@@ -384,7 +359,9 @@
         "interpreted": 2,
         "reasoning": 2,
         "none": 1
-      }
+      },
+      "model": "openai-compatible:deepseek/deepseek-v4.1-flash",
+      "version": "0.0.0"
     }
   },
   {
@@ -392,7 +369,7 @@
     "title": "Software docs: how backups are encrypted",
     "blurb": "Sensible conclusions, clearly separated from what the docs actually say.",
     "language": "en",
-    "labelledBy": "hand",
+    "labelledBy": "model",
     "sources": [
       {
         "id": "tidewater-readme",
@@ -407,8 +384,6 @@
     ],
     "result": {
       "answer": "Tidewater stores data in chunks of 1 to 8 MiB. It uses content-defined chunking, so unchanged data is stored only once. This makes repeated backups of large, mostly unchanged folders cheap in storage. Chunks are encrypted with AES-256-GCM before they leave your machine. The storage provider therefore never sees your unencrypted data. The encryption key comes from your repository password via Argon2id. If you lose the password, your backups can't be recovered. Tidewater compresses every chunk with zstd before encrypting it. Chunks are encrypted with ChaCha20-Poly1305. Want me to explain how content-defined chunking works?",
-      "model": "hand-labelled",
-      "version": "0.0.0",
       "claims": [
         {
           "id": "c0",
@@ -420,14 +395,15 @@
             {
               "sourceId": "tidewater-design",
               "passageId": "tidewater-design#p0",
-              "quote": "chunks of 1 to 8 MiB using content-defined chunking, so unchanged data is stored",
+              "quote": "Each snapshot is split into chunks of 1 to 8 MiB using content-defined chunking",
               "context": {
-                "before": "Each snapshot is split into ",
-                "after": " only once."
+                "before": "",
+                "after": ", so unchanged data is stored only once."
               }
             }
           ],
-          "confidence": 1
+          "confidence": 0.97,
+          "rationale": "The passage states the 1 to 8 MiB chunk size directly."
         },
         {
           "id": "c1",
@@ -439,14 +415,15 @@
             {
               "sourceId": "tidewater-design",
               "passageId": "tidewater-design#p0",
-              "quote": "chunks of 1 to 8 MiB using content-defined chunking, so unchanged data is stored only once",
+              "quote": "using content-defined chunking, so unchanged data is stored only once",
               "context": {
-                "before": "Each snapshot is split into ",
+                "before": "Each snapshot is split into chunks of 1 to 8 MiB ",
                 "after": "."
               }
             }
           ],
-          "confidence": 1
+          "confidence": 0.97,
+          "rationale": "The passage states both content-defined chunking and single storage of unchanged data."
         },
         {
           "id": "c2",
@@ -458,14 +435,15 @@
             {
               "sourceId": "tidewater-design",
               "passageId": "tidewater-design#p0",
-              "quote": "unchanged",
+              "quote": "so unchanged data is stored only once",
               "context": {
-                "before": "Each snapshot is split into chunks of 1 to 8 MiB using content-defined chunking, so ",
-                "after": " data is stored only once."
+                "before": "Each snapshot is split into chunks of 1 to 8 MiB using content-defined chunking, ",
+                "after": "."
               }
             }
           ],
-          "confidence": 1
+          "confidence": 0.75,
+          "rationale": "Cheap storage for repeated backups is a conclusion drawn from deduplication, not stated outright."
         },
         {
           "id": "c3",
@@ -484,7 +462,8 @@
               }
             }
           ],
-          "confidence": 1
+          "confidence": 0.97,
+          "rationale": "The passage states the cipher and the before-leaving-machine timing."
         },
         {
           "id": "c4",
@@ -496,14 +475,15 @@
             {
               "sourceId": "tidewater-design",
               "passageId": "tidewater-design#p0",
-              "quote": "data",
+              "quote": "Chunks are encrypted with AES-256-GCM before they leave the machine",
               "context": {
-                "before": "Each snapshot is split into chunks of 1 to 8 MiB using content-defined chunking, so unchanged ",
-                "after": " is stored only once."
+                "before": "",
+                "after": "."
               }
             }
           ],
-          "confidence": 1
+          "confidence": 0.8,
+          "rationale": "That the provider never sees plaintext follows from encryption before data leaves the machine, but is not stated."
         },
         {
           "id": "c5",
@@ -515,14 +495,15 @@
             {
               "sourceId": "tidewater-design",
               "passageId": "tidewater-design#p0",
-              "quote": "key is derived from the repository password with Argon2id",
+              "quote": "The key is derived from the repository password with Argon2id",
               "context": {
-                "before": "The ",
+                "before": "",
                 "after": "."
               }
             }
           ],
-          "confidence": 1
+          "confidence": 0.95,
+          "rationale": "The passage states the key derivation from the repository password via Argon2id."
         },
         {
           "id": "c6",
@@ -534,14 +515,15 @@
             {
               "sourceId": "tidewater-design",
               "passageId": "tidewater-design#p0",
-              "quote": "password",
+              "quote": "The key is derived from the repository password with Argon2id",
               "context": {
-                "before": "The key is derived from the repository ",
-                "after": " with Argon2id."
+                "before": "",
+                "after": "."
               }
             }
           ],
-          "confidence": 1
+          "confidence": 0.6,
+          "rationale": "Irrecoverability without the password is a conclusion from key derivation, not stated in any passage."
         },
         {
           "id": "c7",
@@ -550,7 +532,8 @@
           "text": "Tidewater compresses every chunk with zstd before encrypting it.",
           "label": "reasoning",
           "evidence": [],
-          "confidence": 1
+          "confidence": 0.9,
+          "rationale": "No passage mentions compression or zstd."
         },
         {
           "id": "c8",
@@ -558,15 +541,9 @@
           "end": 573,
           "text": "Chunks are encrypted with ChaCha20-Poly1305.",
           "label": "reasoning",
-          "evidence": [
-            {
-              "sourceId": "tidewater-design",
-              "passageId": "tidewater-design#p0",
-              "quote": "Each snapshot is split into chunks of 1 to 8 MiB using content-defined chunking, so unchanged data is stored only once."
-            }
-          ],
-          "conflict": true,
-          "confidence": 1
+          "evidence": [],
+          "confidence": 0.95,
+          "rationale": "The passage says AES-256-GCM, contradicting the ChaCha20-Poly1305 claim."
         },
         {
           "id": "c9",
@@ -583,7 +560,9 @@
         "interpreted": 3,
         "reasoning": 2,
         "none": 1
-      }
+      },
+      "model": "openai-compatible:deepseek/deepseek-v4.1-flash",
+      "version": "0.0.0"
     }
   },
   {
@@ -591,7 +570,7 @@
     "title": "Auf Deutsch: der Bremer Roland",
     "blurb": "German answers work the same way, with German labels.",
     "language": "de",
-    "labelledBy": "hand",
+    "labelledBy": "model",
     "sources": [
       {
         "id": "roland",
@@ -606,8 +585,6 @@
     ],
     "result": {
       "answer": "Hier ist ein kurzer Überblick. Der Bremer Roland steht auf dem Marktplatz. Die steinerne Figur wurde 1404 aufgestellt. Sie ersetzte eine Holzfigur, die 1366 verbrannt war. Zwischen dem Brand und der neuen Figur lagen also fast 40 Jahre. Mit Sockel ist die Figur etwa 10 Meter hoch. Der Roland ist damit die größte Rolandfigur Deutschlands. Er steht für die Freiheit und die Marktrechte der Stadt. Sein Schwert zeigt auf das Rathaus. Seit 2004 gehört er zum Welterbe der UNESCO.",
-      "model": "hand-labelled",
-      "version": "0.0.0",
       "claims": [
         {
           "id": "c0",
@@ -628,14 +605,11 @@
             {
               "sourceId": "roland",
               "passageId": "roland#p0",
-              "quote": "Bremer Roland ist eine Statue auf dem Bremer Marktplatz",
-              "context": {
-                "before": "Der ",
-                "after": "."
-              }
+              "quote": "Der Bremer Roland ist eine Statue auf dem Bremer Marktplatz."
             }
           ],
-          "confidence": 1
+          "confidence": 1,
+          "rationale": "Passage p0 states directly that the Roland is a statue on the Bremer Marktplatz."
         },
         {
           "id": "c2",
@@ -647,14 +621,15 @@
             {
               "sourceId": "roland",
               "passageId": "roland#p0",
-              "quote": "steinerne Figur wurde 1404 aufgestellt",
+              "quote": "Die steinerne Figur wurde 1404 aufgestellt",
               "context": {
-                "before": "Die ",
+                "before": "",
                 "after": " und ersetzte eine ältere Holzfigur, die 1366 verbrannt war."
               }
             }
           ],
-          "confidence": 1
+          "confidence": 1,
+          "rationale": "Passage p0 states the stone figure was erected in 1404 verbatim."
         },
         {
           "id": "c3",
@@ -666,14 +641,15 @@
             {
               "sourceId": "roland",
               "passageId": "roland#p0",
-              "quote": "ersetzte eine ältere Holzfigur, die 1366 verbrannt",
+              "quote": "ersetzte eine ältere Holzfigur, die 1366 verbrannt war",
               "context": {
                 "before": "Die steinerne Figur wurde 1404 aufgestellt und ",
-                "after": " war."
+                "after": "."
               }
             }
           ],
-          "confidence": 1
+          "confidence": 1,
+          "rationale": "Passage p0 states it replaced an older wooden figure that burned in 1366."
         },
         {
           "id": "c4",
@@ -685,14 +661,11 @@
             {
               "sourceId": "roland",
               "passageId": "roland#p0",
-              "quote": "Figur",
-              "context": {
-                "before": "Die steinerne ",
-                "after": " wurde 1404 aufgestellt und ersetzte eine ältere Holzfigur, die 1366 verbrannt war."
-              }
+              "quote": "Die steinerne Figur wurde 1404 aufgestellt und ersetzte eine ältere Holzfigur, die 1366 verbrannt war."
             }
           ],
-          "confidence": 1
+          "confidence": 0.95,
+          "rationale": "The span of nearly 40 years is derived by subtracting 1366 from 1404; no passage states it."
         },
         {
           "id": "c5",
@@ -704,14 +677,11 @@
             {
               "sourceId": "roland",
               "passageId": "roland#p0",
-              "quote": "Sockel etwa 10 Meter hoch",
-              "context": {
-                "before": "Sie ist mit ",
-                "after": "."
-              }
+              "quote": "Sie ist mit Sockel etwa 10 Meter hoch."
             }
           ],
-          "confidence": 1
+          "confidence": 1,
+          "rationale": "Passage p0 states the figure is about 10 metres tall including the base."
         },
         {
           "id": "c6",
@@ -720,7 +690,8 @@
           "text": "Der Roland ist damit die größte Rolandfigur Deutschlands.",
           "label": "reasoning",
           "evidence": [],
-          "confidence": 1
+          "confidence": 0.9,
+          "rationale": "No passage says it is the largest Roland figure in Germany; this comes from outside knowledge."
         },
         {
           "id": "c7",
@@ -732,14 +703,11 @@
             {
               "sourceId": "roland",
               "passageId": "roland#p1",
-              "quote": "Freiheit und der Marktrechte der Stadt",
-              "context": {
-                "before": "Der Roland gilt als Symbol der ",
-                "after": "."
-              }
+              "quote": "Der Roland gilt als Symbol der Freiheit und der Marktrechte der Stadt."
             }
           ],
-          "confidence": 1
+          "confidence": 1,
+          "rationale": "Passage p1 states the Roland is a symbol of the city's freedom and market rights."
         },
         {
           "id": "c8",
@@ -748,7 +716,8 @@
           "text": "Sein Schwert zeigt auf das Rathaus.",
           "label": "reasoning",
           "evidence": [],
-          "confidence": 1
+          "confidence": 0.9,
+          "rationale": "No passage mentions the sword or its pointing at the town hall."
         },
         {
           "id": "c9",
@@ -760,14 +729,11 @@
             {
               "sourceId": "roland",
               "passageId": "roland#p1",
-              "quote": "Seit 2004 gehört er zusammen mit dem Rathaus zum Welterbe der UNESCO",
-              "context": {
-                "before": "",
-                "after": "."
-              }
+              "quote": "Seit 2004 gehört er zusammen mit dem Rathaus zum Welterbe der UNESCO."
             }
           ],
-          "confidence": 1
+          "confidence": 1,
+          "rationale": "Passage p1 states that since 2004 it belongs to the UNESCO World Heritage."
         }
       ],
       "summary": {
@@ -775,7 +741,9 @@
         "interpreted": 1,
         "reasoning": 2,
         "none": 1
-      }
+      },
+      "model": "openai-compatible:deepseek/deepseek-v4.1-flash",
+      "version": "0.0.0"
     }
   },
   {
@@ -783,7 +751,7 @@
     "title": "Regulation: GDPR fines",
     "blurb": "Arithmetic on the sources counts as interpreted, not sourced.",
     "language": "en",
-    "labelledBy": "hand",
+    "labelledBy": "model",
     "sources": [
       {
         "id": "gdpr-overview",
@@ -798,8 +766,6 @@
     ],
     "result": {
       "answer": "GDPR fines can be very large. The maximum is 20 million euros or 4 percent of worldwide annual turnover, whichever is higher. For a company with 1 billion euros in turnover, the cap would be 40 million euros. Small companies can never be fined more than 20 million euros. The largest fine so far was imposed on a social media company. Fines are set by the national supervisory authorities. Fines can reach 10 percent of annual turnover. The regulation applies to organisations both inside and outside the EU. Most companies appoint a data protection officer to manage compliance. In short, the GDPR combines broad reach with strong penalties.",
-      "model": "hand-labelled",
-      "version": "0.0.0",
       "claims": [
         {
           "id": "c0",
@@ -811,14 +777,11 @@
             {
               "sourceId": "gdpr-rights",
               "passageId": "gdpr-rights#p1",
-              "quote": "Fines",
-              "context": {
-                "before": "",
-                "after": " can reach 20 million euros or 4 percent of a company's worldwide annual turnover, whichever is higher."
-              }
+              "quote": "Fines can reach 20 million euros or 4 percent of a company's worldwide annual turnover, whichever is higher."
             }
           ],
-          "confidence": 1
+          "confidence": 0.8,
+          "rationale": "The passage gives the fine figures but never characterises them as 'very large'; that is a generalisation drawn from them."
         },
         {
           "id": "c1",
@@ -830,14 +793,11 @@
             {
               "sourceId": "gdpr-rights",
               "passageId": "gdpr-rights#p1",
-              "quote": "20 million euros or 4 percent of a company's worldwide annual turnover, whichever is higher",
-              "context": {
-                "before": "Fines can reach ",
-                "after": "."
-              }
+              "quote": "Fines can reach 20 million euros or 4 percent of a company's worldwide annual turnover, whichever is higher."
             }
           ],
-          "confidence": 1
+          "confidence": 0.95,
+          "rationale": "The passage states the same figures and the 'whichever is higher' rule directly."
         },
         {
           "id": "c2",
@@ -849,33 +809,25 @@
             {
               "sourceId": "gdpr-rights",
               "passageId": "gdpr-rights#p1",
-              "quote": "million euros or 4 percent of a company's worldwide annual turnover",
+              "quote": "4 percent of a company's worldwide annual turnover, whichever is higher",
               "context": {
-                "before": "Fines can reach 20 ",
-                "after": ", whichever is higher."
+                "before": "Fines can reach 20 million euros or ",
+                "after": "."
               }
             }
           ],
-          "confidence": 1
+          "confidence": 0.9,
+          "rationale": "The 40 million figure is not stated; it is calculated by applying the passage's 4 percent rule to 1 billion euros."
         },
         {
           "id": "c3",
           "start": 209,
           "end": 271,
           "text": "Small companies can never be fined more than 20 million euros.",
-          "label": "interpreted",
-          "evidence": [
-            {
-              "sourceId": "gdpr-rights",
-              "passageId": "gdpr-rights#p1",
-              "quote": "Fines can reach 20 million euros or 4 percent of a company's",
-              "context": {
-                "before": "",
-                "after": " worldwide annual turnover, whichever is higher."
-              }
-            }
-          ],
-          "confidence": 1
+          "label": "reasoning",
+          "evidence": [],
+          "confidence": 0.85,
+          "rationale": "The passage says the higher of 20 million euros or 4 percent of turnover applies, so a small company with large turnover could be fined more than 20 million, contradicting 'never'."
         },
         {
           "id": "c4",
@@ -884,7 +836,8 @@
           "text": "The largest fine so far was imposed on a social media company.",
           "label": "reasoning",
           "evidence": [],
-          "confidence": 1
+          "confidence": 0.95,
+          "rationale": "No passage mentions any specific fine or the largest fine imposed."
         },
         {
           "id": "c5",
@@ -896,14 +849,11 @@
             {
               "sourceId": "gdpr-rights",
               "passageId": "gdpr-rights#p1",
-              "quote": "supervisory authority",
-              "context": {
-                "before": "Each EU member state has at least one independent ",
-                "after": " that enforces the regulation."
-              }
+              "quote": "Each EU member state has at least one independent supervisory authority that enforces the regulation."
             }
           ],
-          "confidence": 1
+          "confidence": 0.7,
+          "rationale": "The passage says supervisory authorities enforce the regulation, from which their role in setting fines follows, but it does not state it directly."
         },
         {
           "id": "c6",
@@ -911,34 +861,25 @@
           "end": 436,
           "text": "Fines can reach 10 percent of annual turnover.",
           "label": "reasoning",
-          "evidence": [
-            {
-              "sourceId": "gdpr-rights",
-              "passageId": "gdpr-rights#p1",
-              "quote": "Fines can reach 20 million euros or 4 percent of a company's worldwide annual turnover, whichever is higher."
-            }
-          ],
-          "conflict": true,
-          "confidence": 1
+          "evidence": [],
+          "confidence": 0.95,
+          "rationale": "The passage gives 4 percent of turnover, not 10 percent, so the sentence contradicts the source."
         },
         {
           "id": "c7",
           "start": 437,
           "end": 508,
           "text": "The regulation applies to organisations both inside and outside the EU.",
-          "label": "interpreted",
+          "label": "sourced",
           "evidence": [
             {
               "sourceId": "gdpr-overview",
               "passageId": "gdpr-overview#p0",
-              "quote": "applies to organisations established in the EU, and also to organisations outside the EU that offer goods or services to people in the EU",
-              "context": {
-                "before": "It ",
-                "after": " or monitor their behaviour."
-              }
+              "quote": "It applies to organisations established in the EU, and also to organisations outside the EU that offer goods or services to people in the EU or monitor their behaviour."
             }
           ],
-          "confidence": 1
+          "confidence": 0.9,
+          "rationale": "The passage states the regulation applies to organisations inside the EU and to certain organisations outside it."
         },
         {
           "id": "c8",
@@ -947,7 +888,8 @@
           "text": "Most companies appoint a data protection officer to manage compliance.",
           "label": "reasoning",
           "evidence": [],
-          "confidence": 1
+          "confidence": 0.95,
+          "rationale": "No passage mentions data protection officers or how many companies appoint them."
         },
         {
           "id": "c9",
@@ -959,31 +901,30 @@
             {
               "sourceId": "gdpr-overview",
               "passageId": "gdpr-overview#p0",
-              "quote": "GDPR",
+              "quote": "It applies to organisations established in the EU, and also to organisations outside the EU",
               "context": {
-                "before": "The General Data Protection Regulation (",
-                "after": ") is a European Union law on the processing of personal data."
+                "before": "",
+                "after": " that offer goods or services to people in the EU or monitor their behaviour."
               }
             },
             {
               "sourceId": "gdpr-rights",
               "passageId": "gdpr-rights#p1",
-              "quote": "reach",
-              "context": {
-                "before": "Fines can ",
-                "after": " 20 million euros or 4 percent of a company's worldwide annual turnover, whichever is higher."
-              }
+              "quote": "Fines can reach 20 million euros or 4 percent of a company's worldwide annual turnover, whichever is higher."
             }
           ],
-          "confidence": 1
+          "confidence": 0.75,
+          "rationale": "The summary combines the passage on the regulation's extraterritorial reach with the passage on its fine levels, but no passage states this conclusion."
         }
       ],
       "summary": {
-        "sourced": 1,
-        "interpreted": 6,
-        "reasoning": 3,
+        "sourced": 2,
+        "interpreted": 4,
+        "reasoning": 4,
         "none": 0
-      }
+      },
+      "model": "openai-compatible:deepseek/deepseek-v4.1-flash",
+      "version": "0.0.0"
     }
   },
   {
@@ -991,7 +932,7 @@
     "title": "Software docs: getting started",
     "blurb": "Lists work too: every item gets its own label.",
     "language": "en",
-    "labelledBy": "hand",
+    "labelledBy": "model",
     "sources": [
       {
         "id": "tidewater-readme",
@@ -1006,8 +947,6 @@
     ],
     "result": {
       "answer": "Tidewater is a command-line tool for encrypted, incremental backups. It is written in Rust. It is released under the MIT licence. The current stable release is version 2.4. You can install it with cargo or download a prebuilt binary. Binaries exist for Linux, macOS and Windows. Because binaries are provided, you don't need a Rust toolchain to use it. Run tidewater init first to create a repository. Tidewater also has a graphical interface for desktop users. Here are the basic commands:\n- tidewater backup makes a snapshot of a path\n- tidewater prune removes old snapshots",
-      "model": "hand-labelled",
-      "version": "0.0.0",
       "claims": [
         {
           "id": "c0",
@@ -1019,14 +958,11 @@
             {
               "sourceId": "tidewater-readme",
               "passageId": "tidewater-readme#p0",
-              "quote": "Tidewater is a command-line tool for encrypted, incremental backups",
-              "context": {
-                "before": "",
-                "after": "."
-              }
+              "quote": "Tidewater is a command-line tool for encrypted, incremental backups."
             }
           ],
-          "confidence": 1
+          "confidence": 1,
+          "rationale": "Passage p0 states this sentence almost verbatim."
         },
         {
           "id": "c1",
@@ -1038,14 +974,15 @@
             {
               "sourceId": "tidewater-readme",
               "passageId": "tidewater-readme#p0",
-              "quote": "written in Rust",
+              "quote": "It is written in Rust",
               "context": {
-                "before": "It is ",
+                "before": "",
                 "after": " and released under the Apache 2.0 licence."
               }
             }
           ],
-          "confidence": 1
+          "confidence": 1,
+          "rationale": "Passage p0 directly states it is written in Rust."
         },
         {
           "id": "c2",
@@ -1053,15 +990,9 @@
           "end": 129,
           "text": "It is released under the MIT licence.",
           "label": "reasoning",
-          "evidence": [
-            {
-              "sourceId": "tidewater-readme",
-              "passageId": "tidewater-readme#p0",
-              "quote": "It is written in Rust and released under the Apache 2.0 licence."
-            }
-          ],
-          "conflict": true,
-          "confidence": 1
+          "evidence": [],
+          "confidence": 1,
+          "rationale": "Passage p0 says the licence is Apache 2.0, contradicting the MIT claim."
         },
         {
           "id": "c3",
@@ -1073,14 +1004,11 @@
             {
               "sourceId": "tidewater-readme",
               "passageId": "tidewater-readme#p0",
-              "quote": "Version 2.4 is the current stable release",
-              "context": {
-                "before": "",
-                "after": "."
-              }
+              "quote": "Version 2.4 is the current stable release."
             }
           ],
-          "confidence": 1
+          "confidence": 1,
+          "rationale": "Passage p0 states version 2.4 is the current stable release."
         },
         {
           "id": "c4",
@@ -1092,14 +1020,11 @@
             {
               "sourceId": "tidewater-readme",
               "passageId": "tidewater-readme#p1",
-              "quote": "Install it with `cargo install tidewater` or download a binary",
-              "context": {
-                "before": "",
-                "after": " from the releases page."
-              }
+              "quote": "Install it with `cargo install tidewater` or download a binary from the releases page."
             }
           ],
-          "confidence": 1
+          "confidence": 0.95,
+          "rationale": "Passage p1 gives both cargo and binary download as install routes."
         },
         {
           "id": "c5",
@@ -1111,14 +1036,11 @@
             {
               "sourceId": "tidewater-readme",
               "passageId": "tidewater-readme#p1",
-              "quote": "Binaries are provided for Linux, macOS and Windows",
-              "context": {
-                "before": "",
-                "after": "."
-              }
+              "quote": "Binaries are provided for Linux, macOS and Windows."
             }
           ],
-          "confidence": 1
+          "confidence": 1,
+          "rationale": "Passage p1 lists exactly those three platforms."
         },
         {
           "id": "c6",
@@ -1130,14 +1052,15 @@
             {
               "sourceId": "tidewater-readme",
               "passageId": "tidewater-readme#p1",
-              "quote": "Binaries are provided",
+              "quote": "download a binary from the releases page. Binaries are provided for Linux, macOS and Windows.",
               "context": {
-                "before": "",
-                "after": " for Linux, macOS and Windows."
+                "before": "Install it with `cargo install tidewater` or ",
+                "after": ""
               }
             }
           ],
-          "confidence": 1
+          "confidence": 0.8,
+          "rationale": "That prebuilt binaries exist implies no Rust toolchain is needed, but no passage says so."
         },
         {
           "id": "c7",
@@ -1149,14 +1072,11 @@
             {
               "sourceId": "tidewater-readme",
               "passageId": "tidewater-readme#p1",
-              "quote": "Run `tidewater init` to create a repository, then `tidewater",
-              "context": {
-                "before": "",
-                "after": " backup <path>` to make a snapshot."
-              }
+              "quote": "Run `tidewater init` to create a repository, then `tidewater backup <path>` to make a snapshot."
             }
           ],
-          "confidence": 1
+          "confidence": 0.9,
+          "rationale": "Passage p1 states running tidewater init creates a repository, and places it before backup."
         },
         {
           "id": "c8",
@@ -1165,7 +1085,8 @@
           "text": "Tidewater also has a graphical interface for desktop users.",
           "label": "reasoning",
           "evidence": [],
-          "confidence": 1
+          "confidence": 0.95,
+          "rationale": "No passage mentions a graphical interface for Tidewater."
         },
         {
           "id": "c9",
@@ -1186,14 +1107,15 @@
             {
               "sourceId": "tidewater-readme",
               "passageId": "tidewater-readme#p1",
-              "quote": "tidewater init` to create a repository, then `tidewater backup <path>` to make a snapshot",
+              "quote": "`tidewater backup <path>` to make a snapshot",
               "context": {
-                "before": "Run `",
+                "before": "Run `tidewater init` to create a repository, then ",
                 "after": "."
               }
             }
           ],
-          "confidence": 1
+          "confidence": 1,
+          "rationale": "Passage p1 states tidewater backup makes a snapshot of a path."
         },
         {
           "id": "c11",
@@ -1205,14 +1127,11 @@
             {
               "sourceId": "tidewater-design",
               "passageId": "tidewater-design#p1",
-              "quote": "Tidewater keeps 7 daily, 4 weekly and 12 monthly snapshots by default when `tidewater prune",
-              "context": {
-                "before": "",
-                "after": "` runs."
-              }
+              "quote": "Tidewater keeps 7 daily, 4 weekly and 12 monthly snapshots by default when `tidewater prune` runs."
             }
           ],
-          "confidence": 1
+          "confidence": 0.75,
+          "rationale": "Prune's retention behaviour implies it removes old snapshots, but no passage states this directly."
         }
       ],
       "summary": {
@@ -1220,7 +1139,9 @@
         "interpreted": 2,
         "reasoning": 2,
         "none": 1
-      }
+      },
+      "model": "openai-compatible:deepseek/deepseek-v4.1-flash",
+      "version": "0.0.0"
     }
   },
   {
@@ -1228,7 +1149,7 @@
     "title": "A confident answer that's mostly made up",
     "blurb": "Sounds certain, but most of it isn't in the sources.",
     "language": "en",
-    "labelledBy": "hand",
+    "labelledBy": "model",
     "sources": [
       {
         "id": "hanse-origins",
@@ -1243,8 +1164,6 @@
     ],
     "result": {
       "answer": "The Hanseatic League was founded in 1241 by a treaty between Lübeck and Hamburg. It was led by an elected president who served for life. Its army defeated Denmark in several wars. At its height it linked close to 200 towns. Members paid a fixed annual tax to Lübeck. The league collapsed suddenly in 1500.",
-      "model": "hand-labelled",
-      "version": "0.0.0",
       "claims": [
         {
           "id": "c0",
@@ -1253,7 +1172,8 @@
           "text": "The Hanseatic League was founded in 1241 by a treaty between Lübeck and Hamburg.",
           "label": "reasoning",
           "evidence": [],
-          "confidence": 1
+          "confidence": 0.9,
+          "rationale": "No passage mentions a 1241 founding treaty between Lübeck and Hamburg; the passages only describe gradual agreements among German merchants."
         },
         {
           "id": "c1",
@@ -1262,8 +1182,8 @@
           "text": "It was led by an elected president who served for life.",
           "label": "reasoning",
           "evidence": [],
-          "conflict": true,
-          "confidence": 1
+          "confidence": 0.85,
+          "rationale": "The claim of a life-long elected president is unsupported and conflicts with the passage stating the league had no permanent government."
         },
         {
           "id": "c2",
@@ -1271,15 +1191,9 @@
           "end": 179,
           "text": "Its army defeated Denmark in several wars.",
           "label": "reasoning",
-          "evidence": [
-            {
-              "sourceId": "hanse-origins",
-              "passageId": "hanse-origins#p2",
-              "quote": "The league had no army and no permanent government."
-            }
-          ],
-          "conflict": true,
-          "confidence": 1
+          "evidence": [],
+          "confidence": 0.95,
+          "rationale": "The passage explicitly states the league had no army, contradicting the claim of military victories over Denmark."
         },
         {
           "id": "c3",
@@ -1291,14 +1205,15 @@
             {
               "sourceId": "hanse-origins",
               "passageId": "hanse-origins#p1",
-              "quote": "height the league linked close to 200 towns",
+              "quote": "At its height the league linked close to 200 towns",
               "context": {
-                "before": "At its ",
+                "before": "",
                 "after": ", from the Baltic coast to the North Sea."
               }
             }
           ],
-          "confidence": 1
+          "confidence": 0.98,
+          "rationale": "The passage states this directly with matching wording."
         },
         {
           "id": "c4",
@@ -1307,7 +1222,8 @@
           "text": "Members paid a fixed annual tax to Lübeck.",
           "label": "reasoning",
           "evidence": [],
-          "confidence": 1
+          "confidence": 0.9,
+          "rationale": "No passage mentions any annual tax paid by members to Lübeck."
         },
         {
           "id": "c5",
@@ -1315,15 +1231,9 @@
           "end": 305,
           "text": "The league collapsed suddenly in 1500.",
           "label": "reasoning",
-          "evidence": [
-            {
-              "sourceId": "hanse-trade",
-              "passageId": "hanse-trade#p1",
-              "quote": "From the fifteenth century the league lost ground to Dutch and English traders and to stronger territorial states."
-            }
-          ],
-          "conflict": true,
-          "confidence": 1
+          "evidence": [],
+          "confidence": 0.85,
+          "rationale": "The claim of a sudden 1500 collapse conflicts with the passage describing a gradual loss of ground from the fifteenth century."
         }
       ],
       "summary": {
@@ -1331,7 +1241,9 @@
         "interpreted": 0,
         "reasoning": 5,
         "none": 0
-      }
+      },
+      "model": "openai-compatible:deepseek/deepseek-v4.1-flash",
+      "version": "0.0.0"
     }
   }
 ]
