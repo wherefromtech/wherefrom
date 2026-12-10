@@ -5,8 +5,8 @@ in the repository. npm only lets you set up a trusted publisher for a package th
 exists, so the very first release is published from a maintainer's machine. Every release after
 that is automatic.
 
-The packages are `@wherefromtech/core`, `@wherefromtech/react`, `@wherefromtech/mcp` and the
-CLI `wherefrom`.
+The packages are `@wherefromtech/core`, `@wherefromtech/react`, `@wherefromtech/cli` and
+`@wherefromtech/mcp`. The CLI's command is `wherefrom`.
 
 ## First release (once)
 

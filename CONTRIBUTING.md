@@ -31,7 +31,7 @@ pnpm verify
 ## Labels and prompts
 
 Label definitions and judge prompts decide what users see, so changes there need evidence: run
-`npx wherefrom eval` before and after, and paste both results into the pull request. A prompt change
+`npx @wherefromtech/cli eval` before and after, and paste both results into the pull request. A prompt change
 is at least a minor version bump.
 
 ## Code of conduct

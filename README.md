@@ -78,7 +78,7 @@ import "@wherefromtech/react/styles.css";
 
 - **Bring your own model.** Any OpenAI-compatible API (OpenRouter, OpenAI, Ollama, LM Studio), Anthropic, or the Vercel AI SDK.
 - **Checks against your sources only.** It judges whether the sources you pass in support a sentence, not whether it is true. It is not a fact-checker and doesn't search the web. See [evaluation limits](https://wherefrom.tech/limits).
-- **Measured.** A hand-checked test set of 122 sentences in English and German, and `npx wherefrom eval` to score any model on it. Published results live on [wherefrom.tech/eval](https://wherefrom.tech/eval).
+- **Measured.** A hand-checked test set of 122 sentences in English and German, and `npx @wherefromtech/cli eval` to score any model on it. Published results live on [wherefrom.tech/eval](https://wherefrom.tech/eval).
 - **Plain JSON out.** Store the result next to the answer and render it later without another model call.
 - **Expert review.** Experts can confirm, reject or correct each label. Reviews stay in the JSON, become test cases for your own documents, and confirmed sentences can be fed back in as sources. First version; see the [roadmap](https://wherefrom.tech/roadmap#review).
 - **Accessible.** Labels never rely on colour alone; everything works by keyboard and screen reader. English and German built in.
@@ -91,7 +91,7 @@ hand-checked test set in [`eval/`](./eval). To reproduce them:
 
 ```sh
 pnpm install && pnpm build && node eval/build.mjs
-npx wherefrom eval --model <model-id> --out eval/results/<name>.json
+npx @wherefromtech/cli eval --model <model-id> --out eval/results/<name>.json
 ```
 
 ## Packages
@@ -100,7 +100,7 @@ npx wherefrom eval --model <model-id> --out eval/results/<name>.json
 | ------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | [`@wherefromtech/core`](./packages/core)          | `labelAnswer`, model adapters, splitter, retrieval and validation. No dependencies. |
 | [`@wherefromtech/react`](./packages/react)        | `<ProvenanceText>` component and `useProvenance` hook                               |
-| [`wherefrom`](./packages/cli)                     | CLI: `npx wherefrom eval` and `npx wherefrom label`                                 |
+| [`@wherefromtech/cli`](./packages/cli)            | CLI: `npx @wherefromtech/cli eval` and `npx @wherefromtech/cli label`               |
 | [`@wherefromtech/mcp`](./packages/mcp)            | MCP server with a `label_answer` tool                                               |
 | [`skills/wherefrom`](./skills/wherefrom/SKILL.md) | Agent skill: `npx skills add wherefromtech/wherefrom`                               |
 

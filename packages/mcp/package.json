@@ -44,7 +44,7 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
     "@wherefromtech/core": "workspace:^",
-    "wherefrom": "workspace:^",
+    "@wherefromtech/cli": "workspace:^",
     "zod": "^4.6.7"
   },
   "publishConfig": {
