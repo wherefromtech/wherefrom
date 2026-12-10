@@ -166,34 +166,36 @@ export default function Playground() {
   };
 
   return (
-    <div>
-      <form className="playground panel" onSubmit={run}>
-        <p className="pg-step">01 · Model</p>
-        <div className="row">
-          <div className="field">
-            <label htmlFor="pg-provider">Provider</label>
-            <select
-              id="pg-provider"
-              value={provider}
-              onChange={(e) => setProvider(e.target.value as ProviderId)}
-            >
-              {(Object.keys(PROVIDERS) as ProviderId[]).map((id) => (
-                <option key={id} value={id}>
-                  {PROVIDERS[id].name}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="field">
-            <label htmlFor="pg-model">Model</label>
-            <input
-              id="pg-model"
-              value={model}
-              placeholder={config.modelHint}
-              onChange={(e) => setModel(e.target.value)}
-              autoComplete="off"
-              spellCheck={false}
-            />
+    <div className="pg">
+      <form className="pg-form" onSubmit={run}>
+        <fieldset className="pg-group">
+          <legend className="pg-step">01 · Model</legend>
+          <div className="pg-row">
+            <div className="field">
+              <label htmlFor="pg-provider">Provider</label>
+              <select
+                id="pg-provider"
+                value={provider}
+                onChange={(e) => setProvider(e.target.value as ProviderId)}
+              >
+                {(Object.keys(PROVIDERS) as ProviderId[]).map((id) => (
+                  <option key={id} value={id}>
+                    {PROVIDERS[id].name}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="field">
+              <label htmlFor="pg-model">Model</label>
+              <input
+                id="pg-model"
+                value={model}
+                placeholder={config.modelHint}
+                onChange={(e) => setModel(e.target.value)}
+                autoComplete="off"
+                spellCheck={false}
+              />
+            </div>
           </div>
           {config.needsKey ? (
             <div className="field">
@@ -208,48 +210,50 @@ export default function Playground() {
               />
             </div>
           ) : null}
-        </div>
-        <p className="small muted" style={{ margin: 0 }}>
-          {config.note} Nothing is stored, logged or sent to wherefrom.tech.
-        </p>
+          <p className="pg-hint">
+            {config.note} Nothing is stored, logged or sent to wherefrom.tech.
+          </p>
+        </fieldset>
 
-        <p className="pg-step">02 · Answer and sources</p>
-        <div className="field">
-          <label htmlFor="pg-answer">AI answer</label>
-          <textarea
-            id="pg-answer"
-            value={answer}
-            onChange={(e) => setAnswer(e.target.value)}
-            placeholder="Paste the answer your assistant gave."
-          />
-        </div>
-
-        {sources.map((source, index) => (
-          <div className="field" key={source.id}>
-            <label htmlFor={`pg-source-${index}`}>Source {index + 1}</label>
-            <input
-              aria-label={`Source ${index + 1} title`}
-              value={source.title}
-              placeholder="Title (optional)"
-              onChange={(e) => updateSource(index, { title: e.target.value })}
-              style={{ marginBottom: 6 }}
-            />
+        <fieldset className="pg-group">
+          <legend className="pg-step">02 · Answer</legend>
+          <div className="field">
+            <label htmlFor="pg-answer">AI answer</label>
             <textarea
-              id={`pg-source-${index}`}
-              value={source.text}
-              onChange={(e) => updateSource(index, { text: e.target.value })}
-              placeholder="Paste the text the answer was built from."
+              id="pg-answer"
+              value={answer}
+              rows={6}
+              onChange={(e) => setAnswer(e.target.value)}
+              placeholder="Paste the answer your assistant gave."
             />
           </div>
-        ))}
+        </fieldset>
 
-        <div className="cta" style={{ margin: 0 }}>
-          <button className="button" type="submit" disabled={busy}>
-            {busy ? "Labelling…" : "Label the answer"}
-          </button>
+        <fieldset className="pg-group">
+          <legend className="pg-step">03 · Sources</legend>
+          {sources.map((source, index) => (
+            <div className="pg-source" key={source.id}>
+              <label className="pg-source-label" htmlFor={`pg-source-${index}`}>
+                Source {index + 1}
+              </label>
+              <input
+                aria-label={`Source ${index + 1} title`}
+                value={source.title}
+                placeholder="Title (optional)"
+                onChange={(e) => updateSource(index, { title: e.target.value })}
+              />
+              <textarea
+                id={`pg-source-${index}`}
+                value={source.text}
+                rows={5}
+                onChange={(e) => updateSource(index, { text: e.target.value })}
+                placeholder="Paste the text the answer was built from."
+              />
+            </div>
+          ))}
           {sources.length < 5 ? (
             <button
-              className="button secondary"
+              className="pg-add"
               type="button"
               onClick={() =>
                 setSources((list) => [
@@ -258,19 +262,19 @@ export default function Playground() {
                 ])
               }
             >
-              Add a source
+              + Add a source
             </button>
           ) : null}
+        </fieldset>
+
+        <div className="pg-actions">
+          <button className="button" type="submit" disabled={busy}>
+            {busy ? "Labelling…" : "Label the answer"}
+          </button>
           <button className="button secondary" type="button" onClick={loadExample}>
             Load an example
           </button>
         </div>
-        {busy ? (
-          <p className="live-status pg-busy">
-            <span className="live-dot" />
-            Checking every sentence against your sources
-          </p>
-        ) : null}
         {error ? (
           <p className="error" role="alert">
             {error}
@@ -278,10 +282,10 @@ export default function Playground() {
         ) : null}
       </form>
 
-      <div aria-live="polite">
+      <div className="pg-output" aria-live="polite">
         {result ? (
-          <section className="stage result" ref={resultRef}>
-            <span className="stage-label">03 · Result · {result.model}</span>
+          <section className="pg-result result" ref={resultRef}>
+            <span className="stage-label">04 · Result · {result.model}</span>
             <ProvenanceText
               result={result}
               cardMode="panel"
@@ -292,17 +296,38 @@ export default function Playground() {
                 title: s.title || s.id,
               }))}
             />
-            <p className="small" style={{ marginBottom: 0 }}>
+            <div className="pg-result-foot">
               <button className="button secondary" type="button" onClick={download}>
                 Download the result as JSON
               </button>
-            </p>
-            <p className="small muted" style={{ marginBottom: 0 }}>
-              Open a sentence to confirm, reject or correct its label. Your reviews go into the
-              downloaded JSON and stay in this page only.
-            </p>
+              <p className="pg-hint">
+                Open a sentence to confirm, reject or correct its label. Your reviews go into the
+                downloaded JSON and stay in this page only.
+              </p>
+            </div>
           </section>
-        ) : null}
+        ) : (
+          <div className="pg-empty">
+            <span className="stage-label">04 · Result</span>
+            {busy ? (
+              <p className="live-status">
+                <span className="live-dot" />
+                Checking every sentence against your sources
+              </p>
+            ) : (
+              <>
+                <p className="pg-empty-title">Your labelled answer appears here.</p>
+                <p className="pg-hint">
+                  Fill in the model, the answer and at least one source, or{" "}
+                  <button className="pg-link" type="button" onClick={loadExample}>
+                    load an example
+                  </button>{" "}
+                  to see how it works.
+                </p>
+              </>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );
