@@ -1,0 +1,53 @@
+name: Deploy site
+
+# Builds the website and uploads it to the web host over encrypted FTP (FTPS).
+# Needs three repository secrets: FTP_SERVER, FTP_USERNAME and FTP_PASSWORD. The FTP user should
+# only have access to the site's folder. Until they're set, the job is skipped.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and upload
+    runs-on: ubuntu-latest
+    env:
+      HAS_FTP: ${{ secrets.FTP_SERVER != '' }}
+      ASTRO_TELEMETRY_DISABLED: "1"
+    steps:
+      - name: Skip without FTP secrets
+        if: env.HAS_FTP != 'true'
+        run: echo "FTP secrets are not set, so nothing is uploaded."
+      - uses: actions/checkout@v4
+        if: env.HAS_FTP == 'true'
+      - uses: pnpm/action-setup@v4
+        if: env.HAS_FTP == 'true'
+      - uses: actions/setup-node@v4
+        if: env.HAS_FTP == 'true'
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - if: env.HAS_FTP == 'true'
+        run: pnpm install --frozen-lockfile
+      - if: env.HAS_FTP == 'true'
+        run: pnpm build && pnpm build:site
+      - name: Upload
+        if: env.HAS_FTP == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          security: strict
+          local-dir: ./apps/site/dist/
+          server-dir: ./

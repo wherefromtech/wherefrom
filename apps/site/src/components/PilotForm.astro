@@ -1,7 +1,7 @@
 ---
-// Netlify Forms picks this form up from the built HTML (form detection must be on for the
-// site), stores submissions and shows them in the Netlify dashboard. Both language versions
-// post to the same form, "pilot"; the hidden `lang` field says which page it came from.
+// Posts to public/api/pilot.php, which emails the submission and redirects to the thank-you
+// page, or back here with ?error=1 (?fehler=1 in German). The role options must match the list
+// in that script.
 type Props = { lang: "en" | "de" };
 const { lang } = Astro.props;
 const de = lang === "de";
@@ -23,7 +23,10 @@ const t = de
       privacy: "Datenschutzerklärung",
       privacyHref: "/datenschutz",
       submit: "Interesse melden",
-      action: "/de/pilot/danke",
+      anchor: "formular",
+      errorParam: "fehler",
+      error:
+        "Das hat nicht geklappt. Bitte prüfen Sie Name, E-Mail und die Einwilligung, oder schreiben Sie an info@wherefrom.net.",
     }
   : {
       name: "Name",
@@ -41,19 +44,15 @@ const t = de
       privacy: "Privacy policy",
       privacyHref: "/privacy",
       submit: "Register interest",
-      action: "/pilot/thanks",
+      anchor: "form",
+      errorParam: "error",
+      error:
+        "That didn't go through. Please check your name, email and the consent box, or write to info@wherefrom.net.",
     };
 ---
 
-<form
-  name="pilot"
-  method="POST"
-  action={t.action}
-  data-netlify="true"
-  netlify-honeypot="company-website"
-  class="pilot-form"
->
-  <input type="hidden" name="form-name" value="pilot" />
+<form id={t.anchor} method="POST" action="/api/pilot.php" class="pilot-form">
+  <p class="error" role="alert" hidden data-form-error={t.errorParam}>{t.error}</p>
   <input type="hidden" name="lang" value={lang} />
   <p class="honeypot" aria-hidden="true">
     <label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off" /></label>
@@ -95,3 +94,9 @@ const t = de
     <button class="button" type="submit">{t.submit}</button>
   </div>
 </form>
+
+<script is:inline>
+  for (const el of document.querySelectorAll("[data-form-error]")) {
+    if (new URLSearchParams(location.search).has(el.dataset.formError)) el.hidden = false;
+  }
+</script>
