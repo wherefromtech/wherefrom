@@ -119,10 +119,10 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for how to propose changes.
 ## Where it came from
 
 Wherefrom grew out of a provenance system that Aleks Boskovski first built as a personal project.
-Heavily adapted versions of it run in production in three products: [Alchemyst](https://alchemyst.one),
-for food R&D and regulatory research; [Vitayo](https://vitayo.tech), a health and fitness coach; and
-Benetiq, for German tax and benefit rules. Wherefrom is its standalone, model-agnostic, open-source
-version.
+Heavily adapted versions of it run in production in three products:
+[Alchemyst](https://alchemyst.one), for food R&D and regulatory research;
+[Vitayo](https://vitayo.tech), a health and fitness coach; and [Benetiq](https://benetiq.com), for
+German tax and benefit rules. Wherefrom is its standalone, model-agnostic, open-source version.
 
 ## License
 
