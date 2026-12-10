@@ -47,6 +47,8 @@ export function parseJudgements(output: unknown): RawJudgement[] {
 /** Parses JSON from a model reply, tolerating code fences and text around the object. */
 export function safeJson(text: string): unknown {
   const trimmed = text
+    // Reasoning models may put their thinking in the reply itself.
+    .replace(/<think>[\s\S]*?<\/think>/gi, "")
     .trim()
     .replace(/^```(?:json)?\s*/i, "")
     .replace(/```$/, "")

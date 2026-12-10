@@ -12,7 +12,8 @@ export type OpenAICompatibleOptions = {
   model: string;
   /**
    * How to ask for JSON. `json_schema` (default) enforces the schema where the server supports
-   * it; use `json_object` or `none` for servers that don't.
+   * it; use `json_object` or `none` for servers that don't. With those two, the schema is added
+   * to the system message instead, so the model still knows the shape to return.
    */
   responseFormat?: "json_schema" | "json_object" | "none";
   temperature?: number;
@@ -31,7 +32,7 @@ export function openaiCompatible(options: OpenAICompatibleOptions): ModelAdapter
     async complete(messages: ChatMessage[], schema: JsonSchema): Promise<unknown> {
       const body: Record<string, unknown> = {
         model: options.model,
-        messages,
+        messages: format === "json_schema" ? messages : withSchemaInstruction(messages, schema),
         temperature: options.temperature ?? 0,
       };
       if (format === "json_schema") {
@@ -196,6 +197,16 @@ export function aiSdk(options: AiSdkOptions): ModelAdapter {
       return object;
     },
   };
+}
+
+/** For servers without schema support: spell the schema out in the system message. */
+function withSchemaInstruction(messages: ChatMessage[], schema: JsonSchema): ChatMessage[] {
+  const instruction = `Reply with one JSON object and nothing else, no code fence and no text around it. It must match this JSON Schema:\n${JSON.stringify(schema)}`;
+  const index = messages.findIndex((m) => m.role === "system");
+  if (index === -1) return [{ role: "system", content: instruction }, ...messages];
+  return messages.map((m, i) =>
+    i === index ? { ...m, content: `${m.content}\n\n${instruction}` } : m,
+  );
 }
 
 function truncated(): WherefromError {

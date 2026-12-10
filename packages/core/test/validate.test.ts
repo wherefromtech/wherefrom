@@ -82,6 +82,7 @@ describe("parseJudgements", () => {
     );
     expect(safeJson('Sure! {"a": 1} Done.')).toEqual({ a: 1 });
     expect(safeJson("nope")).toBeUndefined();
+    expect(safeJson('<think>maybe {"x": 2}</think>{"a": 1}')).toEqual({ a: 1 });
   });
 });
 

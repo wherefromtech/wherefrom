@@ -60,6 +60,31 @@ describe("openaiCompatible", () => {
     });
   });
 
+  it("sends no response_format in none mode and puts the schema in the system message", async () => {
+    const { fetch, captured } = fakeFetch(200, {
+      choices: [{ message: { content: '<think>Let me see.</think>\n{"claims":[]}' } }],
+    });
+    const model = openaiCompatible({
+      baseURL: "http://localhost:1234/v1",
+      model: "local",
+      responseFormat: "none",
+      fetch,
+    });
+    expect(await model.complete(messages, schema)).toEqual({ claims: [] });
+    const body = JSON.parse(captured[0]?.init.body as string);
+    expect(body.response_format).toBeUndefined();
+    expect(body.messages).toHaveLength(2);
+    expect(body.messages[0].content).toContain("rules");
+    expect(body.messages[0].content).toContain(JSON.stringify(schema));
+    expect(body.messages[1].content).toBe("claims");
+  });
+
+  it("leaves the messages alone in json_schema mode", async () => {
+    const { fetch, captured } = fakeFetch(200, { choices: [{ message: { content: "{}" } }] });
+    await openaiCompatible({ baseURL: "https://x", model: "m", fetch }).complete(messages, schema);
+    expect(JSON.parse(captured[0]?.init.body as string).messages).toEqual(messages);
+  });
+
   it("raises a WherefromError on HTTP errors and on non-JSON replies", async () => {
     const failing = openaiCompatible({
       baseURL: "https://x",
