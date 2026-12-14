@@ -573,6 +573,20 @@ main.home {
   margin: 0;
   justify-content: flex-end;
 }
+.hero .watch {
+  flex-basis: 100%;
+  text-align: right;
+  font-size: 0.9rem;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+.hero .watch span {
+  color: var(--interpreted);
+  margin-right: 4px;
+}
+.hero .watch:hover {
+  color: var(--ink);
+}
 
 /* Hero stage and live demo */
 .stage {
@@ -2016,6 +2030,9 @@ a:focus-visible {
   }
   .hero .cta {
     justify-content: flex-start;
+  }
+  .hero .watch {
+    text-align: left;
   }
   .pipe {
     gap: 24px;
