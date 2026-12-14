@@ -1,6 +1,6 @@
 {
   "name": "@wherefromtech/react",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "React component that shows where every sentence of an AI answer comes from: sourced, interpreted or AI reasoning.",
   "license": "MIT",
   "author": "Aleksandar Boskovski",

@@ -1,6 +1,6 @@
 {
   "name": "@wherefromtech/core",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Label every sentence of an AI answer as sourced, interpreted or AI reasoning, linked to the passage behind it.",
   "license": "MIT",
   "author": "Aleksandar Boskovski",
