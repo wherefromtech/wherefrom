@@ -1,6 +1,6 @@
 {
   "name": "@wherefromtech/cli",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Command line for Wherefrom: label AI answers and measure label accuracy against a hand-checked test set.",
   "license": "MIT",
   "author": "Aleksandar Boskovski",

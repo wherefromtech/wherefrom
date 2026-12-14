@@ -1,6 +1,6 @@
 {
   "name": "@wherefromtech/mcp",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "MCP server for Wherefrom: a label_answer tool that shows where every sentence of an AI answer comes from.",
   "license": "MIT",
   "author": "Aleksandar Boskovski",
