@@ -1,0 +1,88 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  title="Wherefrom in 90 seconds"
+  description="A 90-second animated overview of Wherefrom: how it labels every sentence of an AI answer, checks the model in code and lets experts have the last word."
+>
+  <div class="demo-page">
+    <p class="page-eyebrow">/// Overview</p>
+    <h1>Wherefrom in 90 seconds.</h1>
+    <p class="lead">
+      How Wherefrom labels every sentence of an AI answer, checks the model's work in code and lets
+      experts have the last word.
+    </p>
+
+    <figure class="demo-video">
+      <video
+        controls
+        playsinline
+        preload="metadata"
+        poster="/media/wherefrom-overview.jpg"
+        aria-describedby="demo-summary"
+      >
+        <source src="/media/wherefrom-overview.mp4" type="video/mp4" />
+        <a href="/media/wherefrom-overview.mp4">Download the video (MP4, 8 MB)</a>
+      </video>
+      <figcaption>Animated overview with music. The on-screen text tells the whole story, so it works muted too.</figcaption>
+    </figure>
+
+    <section id="demo-summary" class="demo-summary" aria-label="What the video shows">
+      <h2>What the video shows</h2>
+      <ol>
+        <li><strong>The problem.</strong> An AI answer about GDPR rights. Every sentence sounds equally sure, and one is wrong.</li>
+        <li><strong>Split, find, judge.</strong> Wherefrom splits the answer into sentences, finds the passages behind each one, and one model call proposes a label and a quote.</li>
+        <li><strong>Verify.</strong> The model claims "within 48 hours" is sourced. Code can't find that quote in the source, which says 72 hours, so the sentence is flagged as AI reasoning.</li>
+        <li><strong>Expert review.</strong> An expert confirms the flag. Reviews become test cases, and confirmed sentences can be reused as sources.</li>
+        <li><strong>For developers.</strong> A few lines of code, any model, your own key. Accuracy is measured on a published test set: macro-F1 0.94 and 0.92 with two models.</li>
+        <li><strong>Where it comes from.</strong> Grown out of a provenance system first built as a personal project and adapted for Alchemyst, Benetiq and Vitayo.</li>
+      </ol>
+      <p class="demo-links">
+        <a class="button" href="/playground">Try the playground</a>
+        <a class="button secondary" href="/docs">Read the docs</a>
+      </p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .demo-page {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .demo-video {
+    margin: 2.5rem 0 0;
+  }
+  .demo-video video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 18px;
+    border: 1px solid var(--line, #2b303c);
+    background: #0f1115;
+  }
+  .demo-video figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    opacity: 0.7;
+  }
+  .demo-summary {
+    max-width: 760px;
+    margin-top: 3rem;
+  }
+  .demo-summary ol {
+    margin-top: 1rem;
+    padding-left: 1.25rem;
+    line-height: 1.6;
+  }
+  .demo-summary li + li {
+    margin-top: 0.5rem;
+  }
+  .demo-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+</style>

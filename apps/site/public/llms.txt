@@ -18,6 +18,7 @@ Labels:
 - [Expert review](https://wherefrom.tech/docs#review): confirm, reject or correct labels; reviews stored in the result, exported as test cases, or reused as verified sources
 - [How it compares](https://wherefrom.tech/compare): model citations, cloud grounding checks, eval libraries, citation components
 - [Examples](https://wherefrom.tech/gallery): labelled answers
+- [Overview video](https://wherefrom.tech/demo): a 90-second animated overview, with a text summary
 - [Schnellstart auf Deutsch](https://wherefrom.tech/de)
 
 ## Packages
