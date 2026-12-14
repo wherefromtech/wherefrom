@@ -3,7 +3,8 @@
   "changelog": [
     "@changesets/changelog-github",
     {
-      "repo": "wherefromtech/wherefrom"
+      "repo": "wherefromtech/wherefrom",
+      "disableThanks": true
     }
   ],
   "commit": false,
