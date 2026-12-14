@@ -12,3 +12,6 @@ export type GalleryItem = {
 };
 
 export const gallery = data as GalleryItem[];
+
+/** A model name for display: drops the adapter prefix, e.g. "openai-compatible:". */
+export const modelName = (model: string) => model.replace(/^[a-z-]+:(?=.)/, "");

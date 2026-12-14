@@ -6,7 +6,7 @@ import Pipeline from "../components/Pipeline.astro";
 import Showcase from "../components/Showcase.astro";
 import Threads from "../components/Threads.astro";
 import Ticker from "../components/Ticker.astro";
-import { gallery } from "../data/gallery";
+import { gallery, modelName } from "../data/gallery";
 import { allChecked, totalSentences } from "../data/testset";
 import Base from "../layouts/Base.astro";
 
@@ -71,7 +71,7 @@ const models = [
           <section class="stage" aria-label="Live example">
             <HeroDemo client:load result={demo.result} sources={demo.sources} />
             <p class="stage-foot">
-              {demo.labelledBy === "model" ? `Labelled by ${demo.result.model}.` : "Hand-labelled example."}{" "}
+              {demo.labelledBy === "model" ? `Labelled by ${modelName(demo.result.model)}.` : "Hand-labelled example."}{" "}
               Point at any marked sentence to see the quote.{" "}
               <a href="/gallery">More examples →</a>
             </p>

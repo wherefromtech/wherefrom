@@ -1,6 +1,6 @@
 ---
 import Example from "../components/Example.tsx";
-import { gallery } from "../data/gallery";
+import { gallery, modelName } from "../data/gallery";
 import Base from "../layouts/Base.astro";
 
 const byHand = gallery.some((g) => g.labelledBy === "hand");
@@ -31,7 +31,7 @@ const byHand = gallery.some((g) => g.labelledBy === "hand");
         <header class="example-head">
           <h2>{item.title}</h2>
           <span class="badge">
-            {item.labelledBy === "model" ? item.result.model : "hand-labelled"}
+            {item.labelledBy === "model" ? modelName(item.result.model) : "hand-labelled"}
           </span>
           <p>{item.blurb}</p>
         </header>
