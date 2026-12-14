@@ -6,7 +6,14 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!**/dist", "!**/node_modules", "!**/.changeset/*.md", "!**/pnpm-lock.yaml"]
+    "includes": [
+      "**",
+      "!**/dist",
+      "!**/node_modules",
+      "!**/.changeset/*.md",
+      "!**/pnpm-lock.yaml",
+      "!eval/results"
+    ]
   },
   "formatter": {
     "enabled": true,
