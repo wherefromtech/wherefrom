@@ -34,15 +34,15 @@ openaiCompatible({ baseURL: "https://openrouter.ai/api/v1", apiKey, model: "open
 
 // Local models: no key needed
 openaiCompatible({ baseURL: "http://localhost:11434/v1", model: "qwen3:8b", responseFormat: "json_object" }); // Ollama
-openaiCompatible({ baseURL: "http://localhost:1234/v1", model: "your-model" });                            // LM Studio
+openaiCompatible({ baseURL: "http://localhost:1234/v1", model: "your-model", responseFormat: "none" });       // LM Studio
 
 // Anthropic
 anthropic({ apiKey, model: "your-model-id" });
 
-// Vercel AI SDK: pass generateObject and jsonSchema from the "ai" package
-import { generateObject, jsonSchema } from "ai";
+// Vercel AI SDK 6 and 7: pass these three from the "ai" package
+import { generateText, jsonSchema, Output } from "ai";
 import { openai } from "@ai-sdk/openai";
-aiSdk({ model: openai("gpt-4.1-mini"), generateObject, jsonSchema });
+aiSdk({ model: openai("gpt-4.1-mini"), generateText, Output, jsonSchema });
 
 // Or your own: anything with a name and complete(messages, schema)
 const custom = { name: "my-model", complete: async (messages, schema) => ({ claims: [] }) };`;
@@ -74,13 +74,35 @@ type ProvenanceResult = {
 const options = `labelAnswer({
   answer, sources, model,
   options: {
-    topK: 5,                 // candidate passages per sentence
+    sendWholeUnder: 12000,   // sources up to this many characters are sent whole; 0 always searches
+    topK: 5,                 // candidate passages per sentence, for longer sources
+    retrieve: undefined,     // your own search for longer sources, see below
     language: "auto",        // "en", "de" or "auto"
     maxClaimsPerCall: 40,    // long answers are split into several calls
     retries: 1,              // extra attempts when the reply can't be used
     chunk: { maxSentences: 3, maxChars: 400 },
   },
 });`;
+
+const retrieve = `// Your own search instead of keywords, for example with embeddings.
+const result = await labelAnswer({
+  answer, sources, model,
+  options: {
+    // Gets one sentence, returns the best passages or their ids, best first.
+    retrieve: async (sentence, { passages, topK }) => myIndex.search(sentence, topK),
+  },
+});
+// chunkSources(sources) gives you the same passages, with stable ids, to embed ahead of time.`;
+
+const streaming = `// Server (AI SDK 7): stream the answer, then check it and send the labels after it.
+writer.merge(toUIMessageStream({ stream: answer.stream, sendStart: false, sendFinish: false }));
+const text = await answer.text;
+writer.write({ type: "data-provenance", id: "provenance", data: {} });
+const result = await labelAnswer({ answer: text, sources, model });
+writer.write({ type: "data-provenance", id: "provenance", data: { result } });
+
+// Client: one component for all three stages.
+<ProvenanceText answer={text} checking={isChecking} result={result} sources={sources} />`;
 
 const saved = `import { parseProvenanceResult } from "@wherefromtech/core";
 
@@ -160,6 +182,8 @@ const mcp = `{
       <a href="#models">Models</a>
       <a href="#result">The result</a>
       <a href="#options">Options</a>
+      <a href="#streaming">Streaming answers</a>
+      <a href="#markdown">Markdown answers</a>
       <a href="#saved">Saved results</a>
       <a href="#review">Expert review</a>
       <a href="#theming">Theming</a>
@@ -217,11 +241,37 @@ const mcp = `{
     <p>
       Code checks the model's work before you see it: a quote that isn't in its passage is
       removed, a sourced or interpreted sentence with no quote left becomes reasoning, and a
-      sourced sentence whose numbers don't all appear in its passages becomes interpreted.
+      sourced sentence whose numbers or dates don't match the quoted evidence becomes
+      interpreted. "4 days" and "four days", "1.2 million" and "1,2 Mio.", or "25 May 2018" and
+      "2018-05-25" count as the same, in English and German.
     </p>
 
     <h2 id="options">Options</h2>
     <CodeBlock code={options} lang="ts" />
+    <p>
+      Short sources go to the model whole, so nothing depends on finding the right passage first.
+      Longer ones are searched by keywords, which can miss a passage in another language or in
+      very different words. If that matters for you, plug in the search your app already has:
+    </p>
+    <CodeBlock code={retrieve} lang="ts" />
+
+    <h2 id="streaming">Streaming answers</h2>
+    <p>
+      Let the answer stream as usual and label it once it's complete. The reader never waits for
+      the check, and the labels appear in place.
+    </p>
+    <CodeBlock code={streaming} lang="tsx" />
+    <p>
+      The full app is in{" "}
+      <a href="https://github.com/wherefromtech/wherefrom/tree/main/examples/nextjs-ai-sdk">examples/nextjs-ai-sdk</a>.
+    </p>
+
+    <h2 id="markdown">Markdown answers</h2>
+    <p>
+      The component shows headings, lists, tables, bold, italic, code, links and quotes as such.
+      Each table row gets one label, and so does each list item. Headings, code blocks and a
+      table's header get none. HTML in an answer is shown as text and never interpreted.
+    </p>
 
     <h2 id="saved">Saved results</h2>
     <CodeBlock code={saved} lang="ts" />
@@ -231,6 +281,10 @@ const mcp = `{
       <thead><tr><th>Prop</th><th>What it does</th></tr></thead>
       <tbody>
         <tr><td><code>result</code></td><td>The result from <code>labelAnswer</code>, or saved JSON of one.</td></tr>
+        <tr><td><code>answer</code></td><td>The plain answer, shown until there is a <code>result</code>, for example while it streams.</td></tr>
+        <tr><td><code>checking</code></td><td>Says below the text that the answer is being checked. Default false.</td></tr>
+        <tr><td><code>format</code></td><td><code>"markdown"</code> (default), or <code>"text"</code> to show the answer's characters as they are.</td></tr>
+        <tr><td><code>headingLevel</code></td><td>The level the answer's top heading gets on your page, 2 to 6. Default 3.</td></tr>
         <tr><td><code>sources</code></td><td>Titles and links for the source ids, shown in the card.</td></tr>
         <tr><td><code>locale</code></td><td><code>"en"</code> or <code>"de"</code>. Override any string with <code>strings</code>.</td></tr>
         <tr><td><code>cardMode</code></td><td><code>"popover"</code> (default) opens the card under the sentence; <code>"panel"</code> shows it in a column beside the answer, good for chat layouts.</td></tr>
@@ -286,7 +340,7 @@ const mcp = `{
 
     <h2 id="privacy">Privacy</h2>
     <ul>
-      <li>The library sends the answer and the candidate passages to the model you configure, and nowhere else.</li>
+      <li>The library sends the answer and your sources, or the best-matching passages of long ones, to the model you configure, and nowhere else.</li>
       <li>No telemetry, no accounts, no hosted service.</li>
       <li>The <a href="/playground">playground</a> calls your provider straight from your browser; your key never reaches wherefrom.tech.</li>
     </ul>
@@ -302,11 +356,12 @@ const mcp = `{
     <p>No. Only the sources you pass in are checked.</p>
     <h3>How much does it cost to run?</h3>
     <p>
-      One model call per answer, with only the best-matching passages in the prompt. With a small
+      One model call per answer. Up to about 3,000 tokens of sources are sent whole; from longer
+      ones, only the best-matching passages. With a small
       hosted model that's usually a fraction of a cent; with a local model it's free.
     </p>
     <h3>Can I use it with streaming answers?</h3>
-    <p>Label the answer once it's complete. Streaming labels are on the <a href="/roadmap">roadmap</a>.</p>
+    <p>Yes. The answer streams as usual and the labels appear when it's complete. See <a href="#streaming">Streaming answers</a>.</p>
     <h3>Which languages work?</h3>
     <p>English and German are built in and tested. Other languages often work, but aren't measured yet.</p>
   </div>

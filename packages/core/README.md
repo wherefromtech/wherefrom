@@ -24,7 +24,8 @@ const result = await labelAnswer({
 ```
 
 Adapters: `openaiCompatible` (OpenAI, OpenRouter, Ollama, LM Studio), `anthropic` and `aiSdk`.
-The building blocks are exported too: `splitSentences`, `chunkSources`, `Bm25Index`,
+Short sources are sent to the model whole; longer ones are searched by keywords, or by your own
+search with `options.retrieve`. The building blocks are exported too: `splitSentences`, `chunkSources`, `Bm25Index`,
 `findCandidates`, `validateClaim`, `parseProvenanceResult` and `toRuns`.
 
 Docs: [wherefrom.tech](https://wherefrom.tech) · Code: [github.com/wherefromtech/wherefrom](https://github.com/wherefromtech/wherefrom) · MIT

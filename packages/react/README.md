@@ -23,6 +23,8 @@ const result = await labelAnswer({ answer, sources, model }); // on your server
 />;
 ```
 
+- Shows Markdown answers formatted: headings, lists, tables, code and links. HTML is never interpreted.
+- Works with streaming: pass `answer` while it arrives, `checking` while it's being checked, then `result`.
 - Works with saved results: `result` is plain JSON, so label once and render forever.
 - Labels never rely on colour alone: each has its own mark and underline style.
 - Keyboard and screen-reader friendly; English and German built in, every string overridable.
