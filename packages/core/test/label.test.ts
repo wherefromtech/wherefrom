@@ -175,15 +175,126 @@ describe("labelAnswer", () => {
     expect(result.claims[0]).toMatchObject({ label: "reasoning", confidence: 0 });
   });
 
-  it("labels claims with no matching passage as reasoning without calling the model", async () => {
-    const { model, calls } = fakeModel(goodReply);
-    const result = await labelAnswer({
-      answer: "Quantum chromodynamics describes quarks.",
-      sources,
-      model,
+  describe("when keyword search finds nothing", () => {
+    const german = [
+      {
+        id: "vertrag",
+        text: "Die Gewährleistungsfrist beträgt fünf Jahre ab Abnahme. Mängel sind schriftlich zu melden.",
+      },
+    ];
+    const reply = {
+      claims: [
+        {
+          id: "c0",
+          label: "sourced",
+          evidence: [
+            {
+              passageId: "vertrag#p0",
+              quote: "Die Gewährleistungsfrist beträgt fünf Jahre ab Abnahme",
+            },
+          ],
+          conflict: false,
+          rationale: "Stated in German.",
+          confidence: 0.95,
+        },
+      ],
+    };
+    const english = "The warranty period runs for five years from acceptance.";
+    const long = (id: string) => ({ id, text: "Der Vertrag regelt die Lieferung. ".repeat(600) });
+
+    it("still asks the model, so an English answer can be sourced from German text", async () => {
+      const { model, calls } = fakeModel(reply);
+      const result = await labelAnswer({ answer: english, sources: german, model });
+      expect(calls).toHaveLength(1);
+      expect(result.claims[0]?.label).toBe("sourced");
+      expect(result.claims[0]?.confidence).toBe(0.95);
     });
-    expect(calls).toHaveLength(0);
-    expect(result.claims[0]?.label).toBe("reasoning");
+
+    it("judges against the start of each source when they are too long to send", async () => {
+      const { model, calls } = fakeModel(reply);
+      const result = await labelAnswer({
+        answer: english,
+        sources: [...german, long("anhang")],
+        model,
+      });
+      const prompt = calls[0]?.messages[1]?.content ?? "";
+      expect(prompt).toContain("[vertrag#p0]");
+      expect(prompt).toContain("[anhang#p0]");
+      expect(prompt.length).toBeLessThan(20_000);
+      expect(result.claims[0]?.label).toBe("sourced");
+    });
+
+    it("says so, with low confidence, when that turns up no support", async () => {
+      const { model } = fakeModel({
+        claims: [{ ...reply.claims[0], label: "reasoning", evidence: [] }],
+      });
+      const result = await labelAnswer({
+        answer: english,
+        sources: [...german, long("anhang")],
+        model,
+      });
+      expect(result.claims[0]?.label).toBe("reasoning");
+      expect(result.claims[0]?.confidence).toBe(0.5);
+      expect(result.claims[0]?.rationale).toContain("only part of them");
+    });
+
+    it("doesn't call the model when there is no source text at all", async () => {
+      const { model, calls } = fakeModel(reply);
+      const result = await labelAnswer({
+        answer: english,
+        sources: [{ id: "x", text: " " }],
+        model,
+      });
+      expect(calls).toHaveLength(0);
+      expect(result.claims[0]?.label).toBe("reasoning");
+    });
+  });
+
+  describe("choosing passages", () => {
+    const many = [
+      { id: "a", text: "The plant makes oat drinks.\n\nBremen lies on the Weser.\n\nIt rained." },
+    ];
+    const answer = "The plant makes oat drinks.";
+    const passagesIn = (calls: { messages: ChatMessage[] }[]) =>
+      (calls[0]?.messages[1]?.content ?? "").match(/^\[a#p\d\]/gm);
+
+    it("sends short sources whole and searches longer ones", async () => {
+      const whole = fakeModel(goodReply);
+      await labelAnswer({ answer, sources: many, model: whole.model });
+      expect(passagesIn(whole.calls)).toEqual(["[a#p0]", "[a#p1]", "[a#p2]"]);
+
+      const searched = fakeModel(goodReply);
+      await labelAnswer({
+        answer,
+        sources: many,
+        model: searched.model,
+        options: { sendWholeUnder: 0 },
+      });
+      expect(passagesIn(searched.calls)).toEqual(["[a#p0]"]);
+    });
+
+    it("uses the app's own search for longer sources, by passage or id", async () => {
+      const { model, calls } = fakeModel(goodReply);
+      const retrieve = vi.fn(async (_: string, { passages }: { passages: { id: string }[] }) => [
+        "a#p2",
+        passages[1] as never,
+        "unknown",
+      ]);
+      await labelAnswer({ answer, sources: many, model, options: { sendWholeUnder: 0, retrieve } });
+      expect(retrieve).toHaveBeenCalledWith(answer, expect.objectContaining({ topK: 5 }));
+      expect(passagesIn(calls)).toEqual(["[a#p2]", "[a#p1]"]);
+    });
+
+    it("falls back to keyword search when the app's search finds nothing", async () => {
+      const { model, calls } = fakeModel(goodReply);
+      await labelAnswer({
+        answer,
+        sources: many,
+        model,
+        options: { sendWholeUnder: 0, retrieve: () => [] },
+      });
+      expect(passagesIn(calls)).toEqual(["[a#p0]"]);
+    });
   });
 
   it("retries once when the reply is unusable, then succeeds", async () => {

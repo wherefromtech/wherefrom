@@ -1,3 +1,5 @@
+import { unsupportedNumbers } from "./numbers";
+import { splitSentences } from "./split";
 import type { Claim, Evidence, Label, Passage } from "./types";
 
 /** What the judge returned for one claim, before validation. */
@@ -146,49 +148,21 @@ function canonical(text: string): string {
     .replace(/\s+/g, " ");
 }
 
-const NUMBER = /\d+(?:[.,  ']\d+)*/g;
-
 /**
- * All the values a number token could mean, so "1,000" (English), "1.000" (German) and "1000"
- * match each other, and "3.5" matches "3,5".
+ * Numbers and dates in the claim that none of the passages contain. Digits, scales ("1.2
+ * million"), spelled-out numbers and dates are compared by value, in English and German.
  */
-export function numberReadings(token: string): Set<string> {
-  const readings = new Set<string>();
-  const add = (value: number) => {
-    if (Number.isFinite(value)) readings.add(String(value));
-  };
-  // Thin spaces, no-break spaces and apostrophes only ever group thousands.
-  const plain = /^\d{1,3}([  ']\d{3})+([.,]\d+)?$/.test(token)
-    ? token.replace(/[  ']/g, "")
-    : token;
-
-  if (/^\d+$/.test(plain)) add(Number(plain));
-  // Dot or comma as decimal mark: "3.5", "3,5".
-  if (/^\d+[.,]\d+$/.test(plain)) add(Number(plain.replace(",", ".")));
-  // English thousands: "1,000", "12,500.75".
-  if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(plain)) add(Number(plain.replace(/,/g, "")));
-  // German thousands: "1.000", "12.500,75".
-  if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(plain)) {
-    add(Number(plain.replace(/\./g, "").replace(",", ".")));
-  }
-  if (readings.size === 0) readings.add(plain);
-  return readings;
-}
-
-/** Number tokens in a text, each with its possible readings. */
-function extractNumbers(text: string): { token: string; readings: Set<string> }[] {
-  return [...text.matchAll(NUMBER)].map((m) => ({ token: m[0], readings: numberReadings(m[0]) }));
-}
-
-/** Numbers in the claim that none of the passages contain. */
 export function missingNumbers(claimText: string, passageTexts: string[]): string[] {
-  const available = new Set<string>();
-  for (const text of passageTexts) {
-    for (const n of extractNumbers(text)) for (const r of n.readings) available.add(r);
-  }
-  return extractNumbers(claimText)
-    .filter((n) => ![...n.readings].some((r) => available.has(r)))
-    .map((n) => n.token);
+  const text = passageTexts.join("\n");
+  return unsupportedNumbers(claimText, { quotes: text, sentences: text, passages: text });
+}
+
+/** The full sentences of a passage that a character range touches. */
+function sentencesAround(passageText: string, range: { start: number; end: number }): string {
+  return splitSentences(passageText)
+    .filter((s) => s.start < range.end && s.end > range.start)
+    .map((s) => s.text)
+    .join(" ");
 }
 
 type ValidateInput = {
@@ -201,7 +175,7 @@ type ValidateInput = {
  * Turns the judge's raw answer into a trustworthy claim:
  * 1. Evidence pointing at unknown passages, or quotes that don't appear in the passage, is dropped.
  * 2. "sourced" or "interpreted" with no evidence left becomes "reasoning".
- * 3. "sourced" whose numbers or dates don't all appear in its passages becomes "interpreted".
+ * 3. "sourced" whose numbers or dates don't match its evidence becomes "interpreted".
  * 4. A conflict is always shown as "reasoning" with the contradicting quote as evidence.
  */
 export function validateClaim({ claim, judgement, passages }: ValidateInput): Claim {
@@ -220,6 +194,7 @@ export function validateClaim({ claim, judgement, passages }: ValidateInput): Cl
   const notes = new Set<string>();
   const evidence: Evidence[] = [];
   const seen = new Set<string>();
+  const cited = { quotes: [] as string[], sentences: [] as string[], passages: [] as string[] };
   for (const item of judgement.evidence) {
     const passage = passages.get(item.passageId);
     const range = passage ? locateQuoteRange(passage.text, item.quote) : undefined;
@@ -232,6 +207,9 @@ export function validateClaim({ claim, judgement, passages }: ValidateInput): Cl
     if (seen.has(key)) continue;
     seen.add(key);
     const context = quoteContext(passage.text, range);
+    cited.quotes.push(quote);
+    cited.sentences.push(sentencesAround(passage.text, range));
+    cited.passages.push(passage.text);
     evidence.push({
       sourceId: passage.sourceId,
       passageId: passage.id,
@@ -249,14 +227,15 @@ export function validateClaim({ claim, judgement, passages }: ValidateInput): Cl
     label = "reasoning";
     notes.add("no verifiable quote supports it, so it counts as AI reasoning");
   } else if (label === "sourced") {
-    const cited = evidence.map((e) => (passages.get(e.passageId) as Passage).text);
-    const missing = missingNumbers(claim.text, cited);
+    const missing = unsupportedNumbers(claim.text, {
+      quotes: cited.quotes.join("\n"),
+      sentences: cited.sentences.join("\n"),
+      passages: cited.passages.join("\n"),
+    });
     if (missing.length > 0) {
       label = "interpreted";
       const list = missing.map((n) => `"${n}"`).join(", ");
-      notes.add(
-        `${list} ${missing.length === 1 ? "doesn't" : "don't"} appear in the cited passages`,
-      );
+      notes.add(`${list} ${missing.length === 1 ? "doesn't" : "don't"} match the quoted evidence`);
     }
   }
 

@@ -54,3 +54,11 @@ describe("chunkSources", () => {
     expect(passages.map((p) => p.id)).toEqual(["a#p0", "b#p0"]);
   });
 });
+
+it("cuts code in a source into lines, so it doesn't become one oversized passage", () => {
+  const code = Array.from({ length: 60 }, (_, i) => `const value${i} = compute(${i});`).join("\n");
+  const text = `Intro.\n\n\`\`\`js\n${code}\n\`\`\``;
+  const passages = chunkSource({ id: "docs", text });
+  expect(Math.max(...passages.map((p) => p.text.length))).toBeLessThan(400);
+  for (const p of passages) expect(text.slice(p.start, p.end)).toBe(p.text);
+});

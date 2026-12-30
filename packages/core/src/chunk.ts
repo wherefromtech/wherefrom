@@ -1,5 +1,5 @@
 import { WherefromError } from "./errors";
-import { splitSentences } from "./split";
+import { splitSource } from "./split";
 import type { Language, Passage, Source } from "./types";
 
 export type ChunkOptions = {
@@ -17,7 +17,7 @@ export type ChunkOptions = {
 export function chunkSource(source: Source, options: ChunkOptions = {}): Passage[] {
   const maxSentences = options.maxSentences ?? 3;
   const maxChars = options.maxChars ?? 400;
-  const sentences = splitSentences(source.text, { language: options.language ?? "auto" });
+  const sentences = splitSource(source.text, { language: options.language ?? "auto" });
   const passages: Passage[] = [];
 
   let groupStart = -1;
