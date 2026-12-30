@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
+import { numberReadings } from "../src/numbers";
 import {
   locateQuote,
   locateQuoteRange,
   missingNumbers,
-  numberReadings,
   parseJudgements,
   quoteContext,
   safeJson,

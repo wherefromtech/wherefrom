@@ -1,7 +1,7 @@
 import { Bm25Index, type Bm25Options, type ScoredPassage } from "./bm25";
 import { type ChunkOptions, chunkSources } from "./chunk";
 import { splitAnswer } from "./split";
-import type { ClaimCandidate, Language, Source } from "./types";
+import type { ClaimCandidate, Language, Passage, Source } from "./types";
 
 export type CandidateOptions = {
   /** Passages kept per claim. Default 5. */
@@ -34,7 +34,7 @@ export function searchCandidates(
   answer: string,
   sources: Source[],
   options: CandidateOptions = {},
-): { results: ClaimWithCandidates[]; index: Bm25Index } {
+): { results: ClaimWithCandidates[]; index: Bm25Index; passages: Passage[] } {
   const language = options.language ?? "auto";
   const passages = chunkSources(sources, { ...options.chunk, language });
   const index = new Bm25Index(passages, options.bm25);
@@ -44,5 +44,5 @@ export function searchCandidates(
     claim,
     candidates: claim.checkable ? index.search(claim.text, topK) : [],
   }));
-  return { results, index };
+  return { results, index, passages };
 }

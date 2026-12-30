@@ -211,3 +211,54 @@ describe("isCheckable, German sign-offs", () => {
     expect(isCheckable("Viel Spaß beim Entdecken!")).toBe(false);
   });
 });
+
+describe("Markdown answers", () => {
+  const answer = `## Pricing overview
+
+Our plan costs **€49 per month**. It includes:
+
+- Unlimited users
+- 10 GB storage
+- Extras
+
+| Plan | Price |
+| --- | ---: |
+| Basic | €19 |
+| Pro | €49 |
+
+\`\`\`js
+const x = fetch("/api"); // call the API.
+\`\`\`
+
+### Revenue up 12% in 2024
+That's all.`;
+  const claims = splitAnswer(answer);
+
+  it("labels table rows and short list items, and skips headings, headers and code", () => {
+    expect(claims.filter((c) => c.checkable).map((c) => c.text)).toEqual([
+      "Our plan costs **€49 per month**.",
+      "Unlimited users",
+      "10 GB storage",
+      "| Basic | €19 |",
+      "| Pro | €49 |",
+      "Revenue up 12% in 2024",
+    ]);
+    expect(claims.filter((c) => c.text.includes("fetch"))).toHaveLength(1);
+  });
+
+  it("keeps offsets pointing into the answer", () => {
+    for (const c of claims) expect(answer.slice(c.start, c.end)).toBe(c.text);
+  });
+
+  it("copes with a table without outer pipes and an unclosed code block, as while streaming", () => {
+    expect(splitAnswer("Plan | Price\n--- | ---\nBasic | €19").map((c) => c.checkable)).toEqual([
+      false,
+      true,
+    ]);
+    expect(splitAnswer("It works like this.\n```js\nlet a = 1;").map((c) => c.checkable)).toEqual([
+      true,
+      false,
+    ]);
+    expect(splitAnswer("Use a | b here.\nIt is fine.")).toHaveLength(2);
+  });
+});

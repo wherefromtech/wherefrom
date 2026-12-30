@@ -14,7 +14,7 @@ export {
 } from "./candidates";
 export { type ChunkOptions, chunkSource, chunkSources } from "./chunk";
 export { WherefromError, type WherefromErrorCode } from "./errors";
-export { type LabelInput, type LabelOptions, labelAnswer, summarize } from "./label";
+export { type LabelInput, type LabelOptions, labelAnswer, type Retrieve, summarize } from "./label";
 
 export { detectLanguage } from "./language";
 export {
