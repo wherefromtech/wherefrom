@@ -8,7 +8,7 @@
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "^3.0.98",
-    "@wherefromtech/core": "^0.1.0",
+    "@wherefromtech/core": "^0.2.0",
     "ai": "^7.0.187",
     "zod": "^4.6.7"
   },
