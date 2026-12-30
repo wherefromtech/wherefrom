@@ -10,6 +10,10 @@ export type Strings = {
   conflictLabel: string;
   noEvidence: string;
   openLink: string;
+  /** For a link in the answer itself; `{text}` is its text. */
+  openLinkTo: string;
+  /** Shown while `checking` is set. */
+  checking: string;
   close: string;
   whyLabel: string;
   panelHint: string;
@@ -64,6 +68,8 @@ export const STRINGS: Record<Locale, Strings> = {
     conflictLabel: "Contradicted by a source",
     noEvidence: "No passage in the sources supports this sentence.",
     openLink: "Go to source",
+    openLinkTo: "Open link: {text}",
+    checking: "Checking this answer against its sources…",
     close: "Close",
     whyLabel: "Why",
     panelHint: "Point at, tap or tab to a marked sentence to see where it comes from.",
@@ -106,6 +112,8 @@ export const STRINGS: Record<Locale, Strings> = {
     conflictLabel: "Widerspricht einer Quelle",
     noEvidence: "Keine Stelle in den Quellen stützt diesen Satz.",
     openLink: "Zur Quelle",
+    openLinkTo: "Link öffnen: {text}",
+    checking: "Antwort wird mit den Quellen abgeglichen…",
     close: "Schließen",
     whyLabel: "Warum",
     panelHint:

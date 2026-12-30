@@ -8,6 +8,7 @@ import {
   reviewedLabel,
 } from "@wherefromtech/core";
 import {
+  Fragment,
   type KeyboardEvent,
   type ReactNode,
   useCallback,
@@ -18,14 +19,32 @@ import {
   useState,
 } from "react";
 import { Mark } from "./mark";
+import { type Leaf, type MarkdownBlock, parseMarkdown } from "./markdown";
 import { fill, type Locale, STRINGS, type StringOverrides, type Strings } from "./strings";
 import { provenanceView } from "./use-provenance";
 
 export type SourceInfo = { id: string; title?: string; url?: string };
 
 export type ProvenanceTextProps = {
-  /** A result from `labelAnswer`, or saved JSON of one. */
-  result: ProvenanceResult;
+  /** A result from `labelAnswer`, or saved JSON of one. Leave it out while there is none yet. */
+  result?: ProvenanceResult | null;
+  /**
+   * The plain answer, shown until there is a `result`, for example while it is still streaming.
+   * It is formatted the same way, so only the marks are new when the labels arrive.
+   */
+  answer?: string;
+  /** Says that the answer is being checked, below the text. Default false. */
+  checking?: boolean;
+  /**
+   * `markdown` (default) shows headings, lists, tables, bold, code and links as such. `text`
+   * shows the answer's characters as they are. HTML is never interpreted.
+   */
+  format?: "markdown" | "text";
+  /**
+   * The level the answer's top heading gets on the page, so the outline has no gaps. Default 3:
+   * an answer under an `<h2>`. Its look doesn't change.
+   */
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
   /** Titles and links for the source ids in the result's evidence. */
   sources?: SourceInfo[];
   locale?: Locale;
@@ -60,7 +79,11 @@ const SHOWN: Exclude<Label, "none">[] = ["sourced", "interpreted", "reasoning"];
  * click, tap or keyboard. Labels use a shape and a line style as well as colour.
  */
 export function ProvenanceText({
-  result,
+  result: given,
+  answer = "",
+  checking = false,
+  format = "markdown",
+  headingLevel = 3,
   sources,
   locale = "en",
   strings,
@@ -81,7 +104,14 @@ export function ProvenanceText({
     }),
     [locale, strings],
   );
+  const result = useMemo(() => given ?? unlabelled(answer), [given, answer]);
   const view = useMemo(() => provenanceView(result), [result]);
+  const blocks = useMemo(
+    () => (format === "markdown" ? parseMarkdown(result.answer) : undefined),
+    [format, result.answer],
+  );
+  const levels = useMemo(() => headingLevels(blocks ?? []), [blocks]);
+  const claimsInOrder = useMemo(() => inOrder(view.claims), [view.claims]);
 
   // Reviews made here are kept until the result itself changes, so the component works
   // without the app storing them; onReview hands each one over for saving.
@@ -126,8 +156,11 @@ export function ProvenanceText({
     if (panel || !open?.pinned) return;
     const onPointerDown = (event: PointerEvent) => {
       const target = event.target as Node;
-      const holder = rootRef.current?.querySelector(`[data-claim-holder="${CSS.escape(open.id)}"]`);
-      if (holder && !holder.contains(target)) setOpen(null);
+      const holders = [
+        ...(rootRef.current?.querySelectorAll(`[data-claim-holder="${CSS.escape(open.id)}"]`) ??
+          []),
+      ];
+      if (holders.length > 0 && !holders.some((holder) => holder.contains(target))) setOpen(null);
     };
     document.addEventListener("pointerdown", onPointerDown);
     return () => document.removeEventListener("pointerdown", onPointerDown);
@@ -148,13 +181,39 @@ export function ProvenanceText({
     }
   };
 
-  const renderClaim = (claim: Claim, text: string, key: number): ReactNode => {
-    if (claim.label === "none") return <span key={key}>{text}</span>;
+  /** Claims whose button is already on the page in this render: one that spans table cells gets one. */
+  const started = new Set<string>();
+
+  const renderClaim = (claim: Claim, leaves: Leaf[], key: number): ReactNode => {
+    if (claim.label === "none") return <span key={key}>{leaves.map(renderLeaf)}</span>;
     const cardId = `${baseId}-card-${claim.id}`;
     const isOpen = open?.id === claim.id;
     const review = latestReview(reviewed, claim.id);
     const shown = displayLabel(claim, review);
-    const [, head = text, lastWord = "", trailing = ""] = /^([\s\S]*?)(\S*)(\s*)$/.exec(text) ?? [];
+    if (started.has(claim.id)) {
+      return (
+        <span
+          key={key}
+          className="wf-claim"
+          data-label={shown}
+          data-conflict={claim.conflict ? "true" : undefined}
+          data-open={isOpen ? "true" : undefined}
+          data-claim-holder={claim.id}
+        >
+          {/* biome-ignore lint/a11y/noStaticElementInteractions: a second place to click; the claim's button and keyboard do the same. */}
+          {/* biome-ignore lint/a11y/useKeyWithClickEvents: see above. */}
+          <span className="wf-claim-text" onClick={() => toggle(claim.id)}>
+            {leaves.map(renderLeafInClaim)}
+          </span>
+        </span>
+      );
+    }
+    started.add(claim.id);
+    const before = leaves.slice(0, -1);
+    const last = leaves[leaves.length - 1] as Leaf;
+    const [, head = last.text, lastWord = "", trailing = ""] =
+      /^([\s\S]*?)(\S*)(\s*)$/.exec(last.text) ?? [];
+    const links = leaves.filter((leaf) => leaf.style.href);
     const reviewSr = review
       ? `, ${review.verdict === "confirmed" ? t.review.srConfirmed : review.verdict === "rejected" ? t.review.srRejected : t.review.srChanged}`
       : "";
@@ -186,10 +245,11 @@ export function ProvenanceText({
           onClick={() => toggle(claim.id)}
           onKeyDown={(event) => onKeyDown(event, claim.id)}
         >
-          {head}
+          {before.map(renderLeafInClaim)}
+          {head ? renderLeafInClaim({ ...last, text: head }, -1) : null}
           {/* The last word and the marks share a no-wrap span, so a mark never starts a line. */}
           <span className="wf-tail">
-            {lastWord}
+            {lastWord ? renderLeafInClaim({ ...last, text: lastWord }, -1) : null}
             <span className="wf-marks">
               <Mark label={shown} className="wf-claim-mark" />
               {review ? <ReviewMark verdict={review.verdict} /> : null}
@@ -202,6 +262,19 @@ export function ProvenanceText({
             {reviewSr})
           </span>
         </span>
+        {/* A link can't sit inside the sentence's button, so it follows it. */}
+        {links.map((leaf) => (
+          <a
+            key={leaf.start}
+            className="wf-link-out"
+            href={leaf.style.href}
+            target="_blank"
+            rel="noreferrer noopener"
+            aria-label={fill(t.openLinkTo, { text: leaf.text })}
+          >
+            ↗
+          </a>
+        ))}
         {isOpen && !panel ? (
           <ClaimCard
             id={cardId}
@@ -217,6 +290,90 @@ export function ProvenanceText({
         ) : null}
       </span>
     );
+  };
+
+  /** Text with the claims in it marked. A claim can start or end in the middle of a bold run. */
+  const renderInline = (leaves: Leaf[]): ReactNode[] =>
+    groupByClaim(leaves, claimsInOrder).map((group, index) =>
+      group.claim ? (
+        renderClaim(group.claim, group.leaves, index)
+      ) : (
+        // biome-ignore lint/suspicious/noArrayIndexKey: groups are positional and never reorder.
+        <span key={index}>{group.leaves.map(renderLeaf)}</span>
+      ),
+    );
+
+  const renderBlock = (block: MarkdownBlock, key: number): ReactNode => {
+    switch (block.type) {
+      case "paragraph":
+        return <p key={key}>{renderInline(block.leaves)}</p>;
+      case "heading": {
+        const level = Math.min(6, headingLevel + levels.indexOf(block.level));
+        const Heading = `h${level}` as "h2" | "h3" | "h4" | "h5" | "h6";
+        return (
+          <Heading key={key} className="wf-heading" data-level={block.level}>
+            {renderInline(block.leaves)}
+          </Heading>
+        );
+      }
+      case "list": {
+        const items = block.items.map((item, index) => (
+          // biome-ignore lint/suspicious/noArrayIndexKey: items are positional and never reorder.
+          <li key={index}>
+            {renderInline(item.leaves)}
+            {item.children.map(renderBlock)}
+          </li>
+        ));
+        return block.ordered ? (
+          <ol key={key} start={block.from}>
+            {items}
+          </ol>
+        ) : (
+          <ul key={key}>{items}</ul>
+        );
+      }
+      case "quote":
+        return <blockquote key={key}>{block.children.map(renderBlock)}</blockquote>;
+      case "code":
+        return (
+          // biome-ignore lint/a11y/noNoninteractiveTabindex: long lines scroll, so the block must be reachable by keyboard.
+          <pre key={key} tabIndex={0}>
+            <code>{block.text}</code>
+          </pre>
+        );
+      case "rule":
+        return <hr key={key} />;
+      case "table":
+        return (
+          <div key={key} className="wf-table">
+            <table>
+              <thead>
+                <tr>
+                  {block.header.map((cell, index) => (
+                    // biome-ignore lint/suspicious/noArrayIndexKey: cells are positional.
+                    <th key={index} scope="col" style={{ textAlign: block.align.at(index) }}>
+                      {renderInline(cell)}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {block.rows.map((row, rowIndex) => (
+                  // biome-ignore lint/suspicious/noArrayIndexKey: rows are positional.
+                  <tr key={rowIndex}>
+                    {row.map((cell, index) => (
+                      // biome-ignore lint/suspicious/noArrayIndexKey: cells are positional.
+                      <td key={index} style={{ textAlign: block.align.at(index) }}>
+                        {renderInline(cell)}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        );
+    }
   };
 
   // Counts follow the labels as shown, so an expert's corrections are reflected.
@@ -249,16 +406,23 @@ export function ProvenanceText({
       data-wf-theme={theme === "auto" ? undefined : theme}
       data-card-mode={panel ? "panel" : undefined}
     >
-      <div className="wf-answer">
-        {view.runs.map((run, index) =>
-          run.kind === "text" ? (
-            // biome-ignore lint/suspicious/noArrayIndexKey: runs are positional and never reorder.
-            <span key={index}>{run.text}</span>
-          ) : (
-            renderClaim(run.claim, run.text, index)
-          ),
-        )}
+      <div className="wf-answer" data-format={format}>
+        {blocks
+          ? blocks.map((block, index) => renderBlock(block, index))
+          : renderInline([
+              { start: 0, end: result.answer.length, text: result.answer, style: PLAIN },
+            ])}
       </div>
+      {checking ? (
+        <div className="wf-checking" role="status">
+          <span className="wf-checking-dots" aria-hidden="true">
+            <Mark label="sourced" />
+            <Mark label="interpreted" />
+            <Mark label="reasoning" />
+          </span>
+          {t.checking}
+        </div>
+      ) : null}
       {panel ? (
         <div className="wf-panel" aria-live="polite">
           {openClaim ? (
@@ -308,6 +472,94 @@ export function ProvenanceText({
       ) : null}
     </div>
   );
+}
+
+const PLAIN: Leaf["style"] = {};
+
+/** What is shown before there is a result: the answer, with nothing marked. */
+function unlabelled(answer: string): ProvenanceResult {
+  return {
+    answer,
+    claims: [],
+    summary: { sourced: 0, interpreted: 0, reasoning: 0, none: 0 },
+    model: "",
+    version: "",
+  };
+}
+
+/** The heading levels an answer uses, top first. Answers often start at `##` or skip a level. */
+function headingLevels(blocks: MarkdownBlock[]): number[] {
+  const levels = new Set<number>();
+  const visit = (block: MarkdownBlock) => {
+    if (block.type === "heading") levels.add(block.level);
+    if (block.type === "quote") block.children.forEach(visit);
+    if (block.type === "list") for (const item of block.items) item.children.forEach(visit);
+  };
+  blocks.forEach(visit);
+  return [...levels].sort((a, b) => a - b);
+}
+
+/** Claims by position. One that overlaps the claim before it is left out, never drawn twice. */
+function inOrder(claims: Claim[]): Claim[] {
+  const out: Claim[] = [];
+  for (const claim of [...claims].sort((a, b) => a.start - b.start)) {
+    if (claim.start >= (out[out.length - 1]?.end ?? 0)) out.push(claim);
+  }
+  return out;
+}
+
+/** Cuts text runs where claims start and end, and groups them by claim, in order. */
+function groupByClaim(leaves: Leaf[], claims: Claim[]): { claim?: Claim; leaves: Leaf[] }[] {
+  const groups: { claim?: Claim; leaves: Leaf[] }[] = [];
+  const add = (claim: Claim | undefined, leaf: Leaf) => {
+    const group = groups[groups.length - 1];
+    if (group && group.claim === claim) group.leaves.push(leaf);
+    else groups.push({ ...(claim ? { claim } : {}), leaves: [leaf] });
+  };
+  for (const leaf of leaves) {
+    let at = leaf.start;
+    // An escaped character is one visible character for two in the answer, so it isn't cut.
+    const whole = leaf.br || leaf.text.length !== leaf.end - leaf.start;
+    while (at < leaf.end) {
+      const claim = claims.find((c) => c.start <= at && at < c.end);
+      const next = claim ? claim.end : (claims.find((c) => c.start > at)?.start ?? leaf.end);
+      const end = whole ? leaf.end : Math.min(next, leaf.end);
+      add(
+        claim,
+        whole
+          ? leaf
+          : { ...leaf, start: at, end, text: leaf.text.slice(at - leaf.start, end - leaf.start) },
+      );
+      at = end;
+    }
+  }
+  return groups;
+}
+
+function renderLeaf(leaf: Leaf, index: number): ReactNode {
+  const { href } = leaf.style;
+  const text = styled(leaf);
+  if (!href) return <Fragment key={index}>{text}</Fragment>;
+  return (
+    <a key={index} className="wf-link" href={href} target="_blank" rel="noreferrer noopener">
+      {text}
+    </a>
+  );
+}
+
+function renderLeafInClaim(leaf: Leaf, index: number): ReactNode {
+  return <Fragment key={index}>{styled(leaf)}</Fragment>;
+}
+
+function styled(leaf: Leaf): ReactNode {
+  if (leaf.br) return <br />;
+  const { strong, em, del, code } = leaf.style;
+  let node: ReactNode = leaf.text;
+  if (code) node = <code>{node}</code>;
+  if (del) node = <del>{node}</del>;
+  if (em) node = <em>{node}</em>;
+  if (strong) node = <strong>{node}</strong>;
+  return node;
 }
 
 /** The label a sentence is drawn with: an expert's correction, unless they set it to `none`. */
