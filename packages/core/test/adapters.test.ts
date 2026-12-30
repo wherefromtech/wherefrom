@@ -149,7 +149,23 @@ describe("anthropic", () => {
 });
 
 describe("aiSdk", () => {
-  it("passes messages and the wrapped schema to generateObject", async () => {
+  it("asks generateText for structured output", async () => {
+    const seen: Record<string, unknown>[] = [];
+    const model = aiSdk({
+      model: { modelId: "gpt-test" },
+      generateText: async (options: Record<string, unknown>) => {
+        seen.push(options);
+        return { output: { claims: [] } };
+      },
+      Output: { object: (o: unknown) => ({ output: o }) },
+      jsonSchema: (s) => ({ wrapped: s }),
+    });
+    expect(await model.complete(messages, schema)).toEqual({ claims: [] });
+    expect(seen[0]?.output).toEqual({ output: { schema: { wrapped: schema } } });
+    expect(seen[0]?.messages).toEqual([{ role: "user", content: "rules\n\nclaims" }]);
+  });
+
+  it("still takes generateObject, for AI SDK 5", async () => {
     const seen: Record<string, unknown>[] = [];
     const model = aiSdk({
       model: { modelId: "gpt-test" },

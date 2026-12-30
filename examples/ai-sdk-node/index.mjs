@@ -2,7 +2,7 @@
 // Run: cp .env.example .env, add your key, npm install, npm start
 import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
 import { aiSdk, labelAnswer } from "@wherefromtech/core";
-import { generateObject, jsonSchema } from "ai";
+import { generateText, jsonSchema, Output } from "ai";
 
 const provider = createOpenAICompatible({
   name: "openrouter",
@@ -13,7 +13,8 @@ const provider = createOpenAICompatible({
 
 const model = aiSdk({
   model: provider(process.env.MODEL ?? "openai/gpt-4.1-mini"),
-  generateObject,
+  generateText,
+  Output,
   jsonSchema,
 });
 

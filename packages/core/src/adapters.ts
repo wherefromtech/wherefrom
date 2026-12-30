@@ -153,21 +153,41 @@ export function anthropic(options: AnthropicOptions): ModelAdapter {
   };
 }
 
-/** The parts of the Vercel AI SDK this adapter needs, passed in so Wherefrom doesn't depend on it. */
-export type AiSdkOptions = {
+type AiSdkBase = {
   /** A model from any AI SDK provider, e.g. `openai("gpt-4.1-mini")`. */
   // biome-ignore lint/suspicious/noExplicitAny: the AI SDK's model type isn't imported on purpose.
   model: any;
-  /** `generateObject` from the `ai` package. */
-  // biome-ignore lint/suspicious/noExplicitAny: see above.
-  generateObject: (options: any) => Promise<{ object: unknown }>;
   /** `jsonSchema` from the `ai` package. */
   jsonSchema: (schema: JsonSchema) => unknown;
 };
 
+/** The parts of the Vercel AI SDK this adapter needs, passed in so Wherefrom doesn't depend on it. */
+export type AiSdkOptions = AiSdkBase &
+  (
+    | {
+        /** `generateText` from the `ai` package, version 6 or newer. */
+        // biome-ignore lint/suspicious/noExplicitAny: see above.
+        generateText: (options: any) => Promise<{ output: unknown }>;
+        /** `Output` from the `ai` package. */
+        // biome-ignore lint/suspicious/noExplicitAny: see above.
+        Output: { object: (options: any) => unknown };
+        generateObject?: undefined;
+      }
+    | {
+        /**
+         * `generateObject` from the `ai` package. Only for version 5: later versions deprecate
+         * it, so pass `generateText` and `Output` there.
+         */
+        // biome-ignore lint/suspicious/noExplicitAny: see above.
+        generateObject: (options: any) => Promise<{ object: unknown }>;
+        generateText?: undefined;
+        Output?: undefined;
+      }
+  );
+
 /**
  * Pass-through for the Vercel AI SDK:
- * `aiSdk({ model: openai("gpt-4.1-mini"), generateObject, jsonSchema })`.
+ * `aiSdk({ model: openai("gpt-4.1-mini"), generateText, Output, jsonSchema })`.
  */
 export function aiSdk(options: AiSdkOptions): ModelAdapter {
   const id =
@@ -188,11 +208,17 @@ export function aiSdk(options: AiSdkOptions): ModelAdapter {
       const merged = rest.map((m, i) =>
         i === first && system ? { role: m.role, content: `${system}\n\n${m.content}` } : m,
       );
+      const call = { model: options.model, messages: merged, temperature: 0 };
+      if (options.generateText) {
+        const { output } = await options.generateText({
+          ...call,
+          output: options.Output.object({ schema: options.jsonSchema(schema) }),
+        });
+        return output;
+      }
       const { object } = await options.generateObject({
-        model: options.model,
+        ...call,
         schema: options.jsonSchema(schema),
-        messages: merged,
-        temperature: 0,
       });
       return object;
     },
