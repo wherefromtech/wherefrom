@@ -24,9 +24,9 @@ import Base from "../layouts/Base.astro";
 
     <h2>Where it can go wrong</h2>
     <ul>
-      <li><strong>Retrieval misses.</strong> Passages are found by keyword ranking. A sentence that shares no words with its source (heavy paraphrase, a different language) can miss its passage. It then borrows the passages of the sentence before it, or of the whole answer, but may still be under-labelled.</li>
+      <li><strong>Search misses, in long sources.</strong> Sources up to about 12,000 characters are sent to the model whole. In longer ones, passages are found by keywords, so a sentence in another language or in very different words can miss its passage and be labelled AI reasoning although a source supports it. Apps can plug in their own search to avoid this.</li>
       <li><strong>The model judges.</strong> The label comes from the model you choose. Code verifies quotes and numbers, but it can't verify the model's reading of meaning.</li>
-      <li><strong>Number checks are literal.</strong> "120 staff" and "a hundred and twenty staff" don't match, so the second is labelled interpreted at best.</li>
+      <li><strong>Number checks compare values, not meaning.</strong> Code catches a number or date that differs from the quoted evidence, also when it's written in words. It can't catch two numbers swapped within one quote, a wrong unit, or a wrong calculation in an interpreted sentence. There, only the model's judgement counts.</li>
       <li><strong>Splitting.</strong> Unusual abbreviations or formatting can split a sentence in the wrong place.</li>
     </ul>
 
@@ -34,7 +34,7 @@ import Base from "../layouts/Base.astro";
     <ul>
       <li>It is small: twelve answers and 122 sentences, written for the purpose. Real answers are messier.</li>
       <li>Only English and German are measured.</li>
-      <li>Long documents, tables, code and PDFs with layout are not in it.</li>
+      <li>Markdown answers, sources in another language, long documents, tables and PDFs with layout are not in it. They work, but how well isn't measured yet.</li>
       <li>Results differ by model and change when providers update their models.</li>
     </ul>
 

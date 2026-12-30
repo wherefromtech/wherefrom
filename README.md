@@ -61,10 +61,11 @@ import "@wherefromtech/react/styles.css";
 
 ## Examples
 
-| Example                                          | What it shows                                                                                                                                                               |
-| ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`examples/nextjs-chat`](./examples/nextjs-chat) | Chat over documents in Next.js: retrieve, answer, label, render. [Open in StackBlitz](https://stackblitz.com/github/wherefromtech/wherefrom/tree/main/examples/nextjs-chat) |
-| [`examples/ai-sdk-node`](./examples/ai-sdk-node) | Labelling through the Vercel AI SDK, printed in the terminal. [Open in StackBlitz](https://stackblitz.com/github/wherefromtech/wherefrom/tree/main/examples/ai-sdk-node)    |
+| Example                                              | What it shows                                                                                                                                                                                            |
+| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`examples/nextjs-ai-sdk`](./examples/nextjs-ai-sdk) | Streaming chat with the Vercel AI SDK: the answer streams as usual, then the labels appear. [Open in StackBlitz](https://stackblitz.com/github/wherefromtech/wherefrom/tree/main/examples/nextjs-ai-sdk) |
+| [`examples/nextjs-chat`](./examples/nextjs-chat)     | Chat over documents in Next.js: retrieve, answer, label, render. [Open in StackBlitz](https://stackblitz.com/github/wherefromtech/wherefrom/tree/main/examples/nextjs-chat)                              |
+| [`examples/ai-sdk-node`](./examples/ai-sdk-node)     | Labelling through the Vercel AI SDK, printed in the terminal. [Open in StackBlitz](https://stackblitz.com/github/wherefromtech/wherefrom/tree/main/examples/ai-sdk-node)                                 |
 
 ## How it works
 

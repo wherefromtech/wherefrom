@@ -48,7 +48,7 @@ const provenance = await labelAnswer({
 ```
 
 Adapters: `openaiCompatible` (OpenAI, OpenRouter, Ollama, LM Studio, vLLM), `anthropic`, and
-`aiSdk({ model, generateObject, jsonSchema })` for apps on the Vercel AI SDK. A small, cheap model
+`aiSdk({ model, generateText, Output, jsonSchema })` for apps on the Vercel AI SDK (version 6 or newer). A small, cheap model
 is usually enough. Use the same environment variables the app already has for its keys.
 
 The result is plain JSON. Store it next to the answer (a JSON column or field) so it never has to
@@ -68,6 +68,10 @@ import "@wherefromtech/react/styles.css";
 Replace the component that currently prints the answer text. Pass `sources` with `id`, `title`
 and `url` so the cards can link to them. Use `locale="de"` for German UIs. Theme with the
 `--wf-*` CSS variables to match the app's design.
+
+If the answer streams, render the same component from the start: pass `answer` while it arrives,
+`checking` while `labelAnswer` runs, and `result` once it's there. Markdown is formatted by the
+component, so it also replaces the app's Markdown renderer for these answers.
 
 Other frameworks: use `toRuns(result)` from `@wherefromtech/core` to get the answer as labelled runs
 and render them with the app's own markup. Keep a visible label or icon per sentence, not colour

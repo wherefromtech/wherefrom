@@ -12,7 +12,7 @@ Labels:
 
 ## Docs
 
-- [Docs](https://wherefrom.tech/docs): install, labelAnswer, adapters, result format, React component, CLI, agents
+- [Docs](https://wherefrom.tech/docs): install, labelAnswer, adapters, result format, streaming, Markdown, your own search, React component, CLI, agents
 - [Accuracy](https://wherefrom.tech/eval): published per-label precision, recall and macro-F1, and how to reproduce them
 - [Evaluation limits](https://wherefrom.tech/limits): what the labels don't mean
 - [Expert review](https://wherefrom.tech/docs#review): confirm, reject or correct labels; reviews stored in the result, exported as test cases, or reused as verified sources
@@ -24,7 +24,7 @@ Labels:
 ## Packages
 
 - [@wherefromtech/core](https://www.npmjs.com/package/@wherefromtech/core): `labelAnswer({ answer, sources, model })` returns a ProvenanceResult (plain JSON); `addReview`, `reviewsToCase`, `verifiedSources` for expert review
-- [@wherefromtech/react](https://www.npmjs.com/package/@wherefromtech/react): `<ProvenanceText result sources locale reviewer onReview />` and `useProvenance(result)`
+- [@wherefromtech/react](https://www.npmjs.com/package/@wherefromtech/react): `<ProvenanceText result answer checking sources locale reviewer onReview />` and `useProvenance(result)`
 - [@wherefromtech/cli](https://www.npmjs.com/package/@wherefromtech/cli): CLI, `npx @wherefromtech/cli eval` and `npx @wherefromtech/cli label`
 - [@wherefromtech/mcp](https://www.npmjs.com/package/@wherefromtech/mcp): MCP server with a `label_answer` tool
 

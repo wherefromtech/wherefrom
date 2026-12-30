@@ -17,6 +17,17 @@ import Base from "../layouts/Base.astro";
     <ol class="timeline">
       <li data-state="now" data-reveal>
         <span class="tl-tag">Now · shipped</span>
+        <h2>v0.2</h2>
+        <ul>
+      <li>Answers and sources in different languages: short sources always reach the model whole</li>
+      <li>Number and date checks that read words, scales and formats in English and German</li>
+      <li>Markdown answers: formatted, with a label per table row and list item</li>
+      <li>Streaming chats: the answer streams as usual, then the labels appear</li>
+      <li>Current Vercel AI SDK, and a way to plug in your own search</li>
+    </ul>
+      </li>
+      <li data-state="now" data-reveal>
+        <span class="tl-tag">Shipped</span>
         <h2>v0.1</h2>
         <ul>
       <li>Core library with OpenAI-compatible, Anthropic and Vercel AI SDK adapters</li>
@@ -28,18 +39,18 @@ import Base from "../layouts/Base.astro";
       </li>
       <li data-state="next" data-reveal>
         <span class="tl-tag">Next</span>
-        <h2>v0.2</h2>
+        <h2>v0.3</h2>
         <ul>
-      <li>Streaming: label sentences as they arrive</li>
-      <li>Optional embedding retrieval for heavy paraphrase and cross-language sources</li>
-      <li>A larger, community-extended test set and more languages</li>
-      <li>Python package, if enough people ask for it</li>
+      <li>Every gold label in the test set checked by a person</li>
+      <li>A larger test set: tables, long documents, mixed languages, interviews, and sources with hidden instructions</li>
+      <li>A clearer line between interpreted and AI reasoning, where most mistakes happen today</li>
     </ul>
       </li>
       <li data-state="later" data-reveal>
         <span class="tl-tag">Then</span>
         <h2>v1.0</h2>
         <ul>
+      <li>If people ask for it: labels while the answer is still streaming, a Python package, more languages</li>
       <li>Stable result format and API</li>
       <li>Components for Vue and Svelte</li>
       <li>A browser extension for answers in tools you don't control</li>
