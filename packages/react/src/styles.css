@@ -72,8 +72,110 @@
   --wf-focus: #8e9bff;
 }
 
-.wf-answer {
+.wf-answer[data-format="text"] {
   white-space: pre-wrap;
+}
+
+/* Formatted answers. Sizes are relative, so the answer keeps the look of the page around it. */
+.wf-answer[data-format="markdown"] > :first-child {
+  margin-top: 0;
+}
+.wf-answer[data-format="markdown"] > :last-child {
+  margin-bottom: 0;
+}
+.wf-answer[data-format="markdown"] :is(p, ul, ol, blockquote, pre, hr, .wf-table) {
+  margin: 0 0 1em;
+  max-width: none;
+}
+.wf-answer[data-format="markdown"] :is(ul, ol) {
+  padding-left: 1.5em;
+}
+.wf-answer[data-format="markdown"] li {
+  margin: 0.2em 0;
+}
+.wf-answer[data-format="markdown"] li > :is(ul, ol, p) {
+  margin: 0.2em 0 0;
+}
+.wf-answer .wf-heading {
+  margin: 1.4em 0 0.5em;
+  font-size: 1.05em;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.wf-answer .wf-heading[data-level="1"] {
+  font-size: 1.3em;
+}
+.wf-answer .wf-heading[data-level="2"] {
+  font-size: 1.15em;
+}
+.wf-answer[data-format="markdown"] blockquote {
+  padding-left: 1em;
+  border-left: 3px solid var(--wf-card-border);
+}
+.wf-answer[data-format="markdown"] blockquote > :last-child {
+  margin-bottom: 0;
+}
+.wf-answer[data-format="markdown"] :is(code, pre) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+.wf-answer[data-format="markdown"] pre {
+  padding: 0.9em 1em;
+  overflow-x: auto;
+  border: 1px solid var(--wf-card-border);
+  border-radius: 8px;
+  line-height: 1.55;
+}
+.wf-answer[data-format="markdown"] pre code {
+  font-size: 1em;
+}
+.wf-answer[data-format="markdown"] hr {
+  border: 0;
+  border-top: 1px solid var(--wf-card-border);
+}
+.wf-answer table {
+  width: 100%;
+  border-collapse: collapse;
+  line-height: 1.6;
+}
+.wf-answer :is(th, td) {
+  padding: 0.5em 0.9em 0.5em 0;
+  border-bottom: 1px solid var(--wf-card-border);
+  text-align: left;
+  vertical-align: top;
+}
+.wf-answer th {
+  font-weight: 600;
+}
+.wf-link {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+.wf-link-out {
+  color: var(--wf-sourced);
+  text-decoration: none;
+  margin-right: 0.3em;
+}
+.wf-link:focus-visible,
+.wf-link-out:focus-visible,
+.wf-answer pre:focus-visible {
+  outline: 2px solid var(--wf-focus);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* While an answer is being checked. */
+.wf-checking {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  font-size: 0.8125rem;
+  color: var(--wf-muted);
+}
+.wf-checking-dots {
+  display: inline-flex;
+  gap: 5px;
 }
 
 .wf-claim {
@@ -490,7 +592,7 @@
 .wf-root[data-card-mode="panel"] > .wf-answer {
   grid-area: answer;
 }
-.wf-root[data-card-mode="panel"] > .wf-legend {
+.wf-root[data-card-mode="panel"] > :is(.wf-legend, .wf-checking) {
   grid-area: legend;
 }
 .wf-panel {
@@ -520,6 +622,10 @@
 
 /* On narrow screens a popover card becomes a sheet at the bottom of the screen. */
 @media (max-width: 600px) {
+  /* Wide tables scroll here. On larger screens that would cut off the card of a cell. */
+  .wf-table {
+    overflow-x: auto;
+  }
   .wf-claim .wf-card {
     position: fixed;
     top: auto;
@@ -534,6 +640,20 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .wf-checking-dots > .wf-mark {
+    animation: wf-pulse 1.2s ease-in-out infinite;
+  }
+  .wf-checking-dots > .wf-mark:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+  .wf-checking-dots > .wf-mark:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+  @keyframes wf-pulse {
+    50% {
+      opacity: 0.25;
+    }
+  }
   .wf-card {
     animation: wf-in 140ms ease-out;
   }
